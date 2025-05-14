@@ -13,14 +13,14 @@ const storeTypes = [
     label: "Restaurants",
     href: "/restaurants",
     icon: (
-      <svg width="40" height="40" fill="none" viewBox="0 0 24 24" stroke="#1a1a1a"><path d="M8 2v10M8 12c0 4 4 4 4 0V2" strokeWidth="2"/><rect x="16" y="2" width="2" height="10" rx="1" strokeWidth="2"/></svg>
+      <svg width="40" height="40" fill="none" viewBox="0 0 24 24" stroke="#1a1a1a"><path d="M8 2v8M8 12v8" strokeWidth="2" strokeLinecap="round"/><path d="M6 2v8M6 12v8" strokeWidth="2" strokeLinecap="round"/><path d="M18 2c-1.104 0-2 .896-2 2 0 1.657 2 3 2 5v11" strokeWidth="2" strokeLinecap="round"/></svg>
     ),
   },
   {
     label: "Services",
     href: "/services",
     icon: (
-      <svg width="40" height="40" fill="none" viewBox="0 0 24 24" stroke="#1a1a1a"><path d="M12 8v4l3 3" strokeWidth="2"/><circle cx="12" cy="12" r="10" strokeWidth="2"/></svg>
+      <svg width="40" height="40" fill="none" viewBox="0 0 24 24" stroke="#1a1a1a"><path d="M22 19.07l-2.13-2.13a3 3 0 0 0-4.24 0l-1.06 1.06a3 3 0 0 0 0 4.24l2.13 2.13a2 2 0 0 0 2.83 0l2.13-2.13a2 2 0 0 0 0-2.83z" strokeWidth="2"/><path d="M14.12 14.12l-1.06-1.06a3 3 0 0 1 0-4.24l1.06-1.06a3 3 0 0 1 4.24 0l1.06 1.06a3 3 0 0 1 0 4.24l-1.06 1.06" strokeWidth="2"/></svg>
     ),
   },
   {
@@ -49,12 +49,12 @@ const storeTypes = [
 const StoreTypes = () => {
   return (
     <div className="max-w-[1170px] w-full mx-auto px-4 sm:px-8 xl:px-0">
-      <div className="flex flex-col sm:flex-row gap-4 justify-center items-center py-6">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 justify-center items-center py-6">
         {storeTypes.map((type) => (
           <Link
             key={type.label}
             href={type.href}
-            className="flex flex-col items-center rounded-lg p-6 w-60 shadow hover:brightness-95 transition cursor-pointer"
+            className="flex flex-col items-center rounded-lg p-6 shadow hover:brightness-95 transition cursor-pointer w-full"
             style={{ background: '#D9D9D9' }}
           >
             <span className="mb-3 text-gray-700">{type.icon}</span>
