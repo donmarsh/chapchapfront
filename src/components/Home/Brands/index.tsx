@@ -118,17 +118,14 @@ const Brands = () => {
 
           <Swiper
             ref={sliderRef}
-            slidesPerView={6}
+            slidesPerView={4}
             breakpoints={{
-              // when window width is >= 640px
               0: {
-                slidesPerView: 2,
+                slidesPerView: 4,
               },
               1000: {
-                slidesPerView: 4,
-                // spaceBetween: 4,
+                slidesPerView: 6,
               },
-              // when window width is >= 768px
               1200: {
                 slidesPerView: 6,
               },
