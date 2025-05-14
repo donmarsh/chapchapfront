@@ -1,1 +1,1 @@
-ChapChap Mall Redesign
+ChapChap Mall Front End Update
