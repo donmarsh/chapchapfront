@@ -49,7 +49,7 @@ const storeTypes = [
 const StoreTypes = () => {
   return (
     <div className="max-w-[1170px] w-full mx-auto px-4 sm:px-8 xl:px-0">
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 justify-center items-center py-6">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 justify-center items-center py-6">
         {storeTypes.map((type) => (
           <Link
             key={type.label}
