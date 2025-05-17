@@ -24,7 +24,7 @@ export async function GET(
   } catch (error) {
     console.error("Error fetching store details:", error);
     return NextResponse.json(
-      { error: "Failed to fetch store details" },
+      { error: `Failed to fetch store details: ${error}` },
       { status: 500 }
     );
   }
