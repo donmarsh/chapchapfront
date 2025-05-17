@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 async function getHomeData() {
   try {
     // Use absolute URL for server-side fetch
-    const host = process.env.HOST_URL || 'http://localhost:3000';
+    const host = process.env.NEXT_PUBLIC_HOST_URL;
     const apiUrl = `${host}/api/home`;
     
     const res = await fetch(apiUrl, { 
@@ -19,7 +19,7 @@ async function getHomeData() {
     });
     
     if (!res.ok) {
-      throw new Error('Failed to fetch home data');
+      throw new Error(`Failed to fetch home data ${res.statusText}`);
     }
     const data = await res.json();
 
@@ -32,26 +32,31 @@ async function getHomeData() {
     const { brands, featuredProducts, banners, categories } = data;
     if (!Array.isArray(brands) || !Array.isArray(featuredProducts) || 
         !Array.isArray(banners) || !Array.isArray(categories)) {
-     
+    
       throw new Error('Missing required data arrays');
     }
 
+    //logger.info('Data validation successful');
     return data;
   } catch (error) {
+    //logger.error('Error in getHomeData', error);
     throw error;
   }
 }
 
 export default async function HomePage() {
   try {
+    //logger.info('Starting to fetch home data');
     
     const { brands, featuredProducts, banners, categories } = await getHomeData();
+    //logger.info("here2");
     // Server-side logging with data validation
     
 
     // Log sample items
     
 
+    //logger.info('Rendering Home component with data');
     return (
       <main>
         <Home 
@@ -64,6 +69,7 @@ export default async function HomePage() {
     );
   } catch (error) {
     // Server-side error logging
+    //logger.error('Error in HomePage', error);
     return (
       <main>
         <div className="text-center py-10">
