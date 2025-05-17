@@ -1,7 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
 import Home from "@/components/Home";
-import logger from "@/utils/logger";
 
 export const metadata: Metadata = {
   title: "Home | ChapChap Mall",
@@ -11,9 +10,8 @@ export const metadata: Metadata = {
 async function getHomeData() {
   try {
     // Use absolute URL for server-side fetch
-    const protocol = process.env.NODE_ENV === 'development' ? 'http' : 'https';
-    const host = process.env.VERCEL_URL || process.env.NEXT_PUBLIC_VERCEL_URL || 'localhost:3000';
-    const apiUrl = `${protocol}://${host}/api/home`;
+    const host = process.env.HOST_URL || 'http://localhost:3000';
+    const apiUrl = `${host}/api/home`;
     
     const res = await fetch(apiUrl, { 
       cache: "no-store",
@@ -38,27 +36,22 @@ async function getHomeData() {
       throw new Error('Missing required data arrays');
     }
 
-    //logger.info('Data validation successful');
     return data;
   } catch (error) {
-    //logger.error('Error in getHomeData', error);
     throw error;
   }
 }
 
 export default async function HomePage() {
   try {
-    //logger.info('Starting to fetch home data');
     
     const { brands, featuredProducts, banners, categories } = await getHomeData();
-    //logger.info("here2");
     // Server-side logging with data validation
     
 
     // Log sample items
     
 
-    //logger.info('Rendering Home component with data');
     return (
       <main>
         <Home 
@@ -71,7 +64,6 @@ export default async function HomePage() {
     );
   } catch (error) {
     // Server-side error logging
-    //logger.error('Error in HomePage', error);
     return (
       <main>
         <div className="text-center py-10">

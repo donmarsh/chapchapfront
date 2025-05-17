@@ -1,7 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
 import Home from "@/components/Home";
-import logger from "@/utils/logger";
 
 export const metadata: Metadata = {
   title: "Home | ChapChap Mall",
@@ -10,27 +9,22 @@ export const metadata: Metadata = {
 
 async function getHomeData() {
   try {
-    //logger.info('Fetching data from API');
     // Use absolute URL for server-side fetch
-    const protocol = process.env.NODE_ENV === 'development' ? 'http' : 'https';
-    const host = process.env.VERCEL_URL || process.env.NEXT_PUBLIC_VERCEL_URL || 'localhost:3000';
-    const apiUrl = `${protocol}://${host}/api/home`;
+    const host = process.env.HOST_URL || 'http://localhost:3000';
+    const apiUrl = `${host}/api/home`;
     
-    //logger.info('API URL', { apiUrl });
     const res = await fetch(apiUrl, { 
       cache: "no-store",
       next: { revalidate: 0 }
     });
     
     if (!res.ok) {
-      //logger.info('API response not ok', { status: res.status });
       throw new Error('Failed to fetch home data');
     }
     const data = await res.json();
 
     // Validate data structure
     if (!data || typeof data !== 'object') {
-      //logger.error('Invalid data structure', { type: typeof data });
       throw new Error('Invalid data structure received from API');
     }
 

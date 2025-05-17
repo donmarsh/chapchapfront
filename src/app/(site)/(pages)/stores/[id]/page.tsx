@@ -7,9 +7,8 @@ import logger from "@/utils/logger";
 async function getStoreData(id: string): Promise<{ store: Store; products: Product[] }> {
   try {
     // Fetch store details
-    const protocol = process.env.NODE_ENV === 'development' ? 'http' : 'https';
-    const host = process.env.VERCEL_URL || process.env.NEXT_PUBLIC_VERCEL_URL || 'localhost:3000';
-    const storeUrl = `${protocol}://${host}/api/stores/${id}`;
+    const host = process.env.HOST_URL || 'http://localhost:3000';
+    const storeUrl = `${host}/api/stores/${id}`;
     const storeResponse = await fetch(`${storeUrl}`, {
       cache: 'no-store'
     });
@@ -21,7 +20,7 @@ async function getStoreData(id: string): Promise<{ store: Store; products: Produ
     const store = await storeResponse.json();
 
     // Fetch store products
-    const productsUrl = `${protocol}://${host}/api/products?store=${id}`;
+    const productsUrl = `${host}/api/products?store=${id}`;
     const productsResponse = await fetch(`${productsUrl}`, {
       cache: 'no-store'
     });
