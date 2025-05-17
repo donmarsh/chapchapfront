@@ -32,18 +32,11 @@ async function getStoreData(id: string): Promise<{ store: Store; products: Produ
 
     const products = await productsResponse.json();
 
-    logger.info('Store data fetched successfully', {
-      storeId: id,
-      storeName: store.name,
-      productCount: products.length
-    });
+   
 
     return { store, products };
   } catch (error) {
-    logger.error('Error fetching store data:', {
-      storeId: id,
-      error: error instanceof Error ? error.message : 'Unknown error'
-    });
+   
     throw error;
   }
 }

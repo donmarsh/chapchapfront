@@ -5,7 +5,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
 
 export async function GET() {
   try {
-    logger.info("[API] Fetching data from:", API_URL);
+    //logger.info("[API] Fetching data from:", API_URL);
     
     // Fetch all data in parallel
     const [brandsResponse, featuredProductsResponse, bannersResponse, categoriesResponse] = await Promise.all([
@@ -34,7 +34,7 @@ export async function GET() {
       categories
     });
   } catch (error) {
-    logger.error("[API] Error fetching home data:", error);
+    //logger.error("[API] Error fetching home data:", error);
     return NextResponse.json(
       { error: "Failed to fetch home data" },
       { status: 500 }
