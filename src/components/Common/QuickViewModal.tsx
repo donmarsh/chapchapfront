@@ -326,10 +326,10 @@ const QuickViewModal = () => {
 
                   <span className="flex items-center gap-2">
                     <span className="font-semibold text-dark text-xl xl:text-heading-4">
-                      ${product.net_price}
+                      KES {product.net_price}
                     </span>
                     <span className="font-medium text-dark-4 text-lg xl:text-2xl line-through">
-                      ${product.gross_price}
+                      KES {product.gross_price}
                     </span>
                   </span>
                 </div>

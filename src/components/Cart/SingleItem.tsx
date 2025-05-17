@@ -10,6 +10,7 @@ import Image from "next/image";
 
 const SingleItem = ({ item }) => {
   const [quantity, setQuantity] = useState(item.quantity);
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
   const dispatch = useDispatch<AppDispatch>();
 
@@ -37,7 +38,12 @@ const SingleItem = ({ item }) => {
         <div className="flex items-center justify-between gap-5">
           <div className="w-full flex items-center gap-5.5">
             <div className="flex items-center justify-center rounded-[5px] bg-gray-2 max-w-[80px] w-full h-17.5">
-              <Image width={200} height={200} src={item.imgs?.thumbnails[0]} alt="product" />
+              <Image 
+                width={200} 
+                height={200} 
+                src={item.imgs?.[0]?.url ? `${API_URL}${item.imgs[0].url}` : '/images/placeholder.png'} 
+                alt="product" 
+              />
             </div>
 
             <div>

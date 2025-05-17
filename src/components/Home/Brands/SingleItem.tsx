@@ -4,7 +4,7 @@ import Image from "next/image";
 
 const SingleItem = ({ item }: { item: Brand }) => {
   return (
-    <a href="#" className="group flex flex-col items-center">
+    <a href={`/products?brand=${item.name}`} className="group flex flex-col items-center">
       <div className="max-w-[130px] w-full bg-[#F2F3F8] h-32.5 rounded-full flex items-center justify-center mb-4">
         {item.logo ? (
           <Image 

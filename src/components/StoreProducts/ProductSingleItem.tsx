@@ -105,7 +105,7 @@ const ProductSingleItem = ({ item }: ProductSingleItemProps) => {
 
       {/* Product Info */}
       <div className="p-4">
-        <Link href={`/shop/${item.id}`}>
+        <Link href={`/products/${item.id}`}>
           <h3 className="text-lg font-semibold text-dark mb-2 hover:text-blue transition-colors">
             {item.name}
           </h3>

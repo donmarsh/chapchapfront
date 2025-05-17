@@ -1,0 +1,61 @@
+import React from 'react';
+import ProductView from '@/components/Product';
+import { Product } from '@/types/product';
+
+async function getProducts(searchParams: { [key: string]: string | string[] | undefined }) {
+    const params = new URLSearchParams();
+    Object.entries(searchParams).forEach(([key, value]) => {
+      if (Array.isArray(value)) {
+        value.forEach((v) => params.append(key, v));
+      } else if (value) {
+        params.append(key, value);
+      }
+    });
+  
+  const API_URL = process.env.NEXT_PUBLIC_HOST_URL;
+
+  const queryString = params.toString();
+  const res = await fetch(`${API_URL}/api/products${queryString ? `?${queryString}` : ''}`, { 
+    cache: 'no-store' 
+  });
+  
+  if (!res.ok) {
+    throw new Error('Failed to fetch products');
+  }
+  
+  return res.json();
+}
+
+type PageProps = {
+    searchParams: Promise<{ [key: string]: string | string[] }>;
+}
+
+export default async function ProductsPage({ searchParams }: PageProps) {
+    const params = await searchParams;
+  const products = await getProducts(params);
+
+  return (
+    <div className="container mx-auto px-4 py-8">
+      {/* Page Header */}
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold text-dark mb-2">Products</h1>
+        <p className="text-dark-4">
+          Showing {products.length} products
+        </p>
+      </div>
+
+      {/* Products Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {products.length > 0 ? (
+          products.map((product) => (
+            <ProductView key={product.id} item={product} />
+          ))
+        ) : (
+          <div className="col-span-full text-center py-12">
+            <p className="text-gray-500 text-lg">No products found.</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

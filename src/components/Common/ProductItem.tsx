@@ -178,8 +178,8 @@ const ProductItem = ({ item }: { item: Product }) => {
       </h3>
 
       <span className="flex items-center gap-2 font-medium text-lg">
-        <span className="text-dark">${item.net_price}</span>
-        <span className="text-dark-4 line-through">${item.gross_price}</span>
+        <span className="text-dark">KES {item.net_price}</span>
+        <span className="text-dark-4 line-through">KES {item.gross_price}</span>
       </span>
     </div>
   );
