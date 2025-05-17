@@ -1,6 +1,10 @@
 export type Brand = {
     name: string;
     id: number;
-    image_url: string;
+    logo: string;
+    description: string;
+    created_at: string;
+    updated_at:string;
+    
   };
   

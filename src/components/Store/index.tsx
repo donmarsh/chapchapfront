@@ -1,8 +1,8 @@
 "use client";
 import React from "react";
 import { Store } from "@/types/store";
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
 
@@ -16,11 +16,13 @@ const StoreItem = ({ store }: { store: Store }) => {
       <h3 className="font-medium text-dark ease-out duration-200 hover:text-blue mb-1.5">{store.name}</h3>
       <p className="text-custom-sm text-gray-600 mb-4">{store.address}</p>
 
-      <button
-        className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-orange hover:bg-orange-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange"
-            >
-              View Products
+      <Link href={`/stores/${store.id}`}>
+        <button
+          className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-orange hover:bg-orange-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange"
+        >
+          View Products
         </button>
+      </Link>
     </div>
   );
 };

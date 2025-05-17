@@ -11,6 +11,8 @@ import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
 import Link from "next/link";
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+
 const ProductItem = ({ item }: { item: Product }) => {
   const { openModal } = useModalContext();
 
@@ -26,6 +28,9 @@ const ProductItem = ({ item }: { item: Product }) => {
     dispatch(
       addItemToCart({
         ...item,
+        title: item.name,
+        price: item.gross_price,
+        discountedPrice: item.net_price,
         quantity: 1,
       })
     );
@@ -35,6 +40,9 @@ const ProductItem = ({ item }: { item: Product }) => {
     dispatch(
       addItemToWishlist({
         ...item,
+        title: item.name,
+        price: item.gross_price,
+        discountedPrice: item.net_price,
         status: "available",
         quantity: 1,
       })
@@ -45,10 +53,19 @@ const ProductItem = ({ item }: { item: Product }) => {
     dispatch(updateproductDetails({ ...item }));
   };
 
+  // Get the first image URL
+  const firstImageUrl = item.images?.[0]?.url ? `${API_URL}${item.images[0].url}` : '/images/placeholder.png';
+
   return (
     <div className="group">
       <div className="relative overflow-hidden flex items-center justify-center rounded-lg bg-[#F6F7FB] min-h-[270px] mb-4">
-        <Image src={item.imgs.previews[0]} alt="" width={250} height={250} />
+        <Image 
+          src={firstImageUrl} 
+          alt={item.name || 'Product image'} 
+          width={250} 
+          height={250}
+          className="object-contain"
+        />
 
         <div className="absolute left-0 bottom-0 translate-y-full w-full flex items-center justify-center gap-2.5 pb-5 ease-linear duration-200 group-hover:translate-y-0">
           <button
@@ -85,7 +102,7 @@ const ProductItem = ({ item }: { item: Product }) => {
 
           <button
             onClick={() => handleAddToCart()}
-            className="inline-flex font-medium text-custom-sm py-[7px] px-5 rounded-[5px] bg-blue text-white ease-out duration-200 hover:bg-blue-dark"
+            className="inline-flex font-medium text-custom-sm py-[7px] px-5 rounded-[5px] bg-orange text-white ease-out duration-200 hover:bg-orange-dark"
           >
             Add to cart
           </button>
@@ -149,19 +166,20 @@ const ProductItem = ({ item }: { item: Product }) => {
           />
         </div>
 
-        <p className="text-custom-sm">({item.reviews})</p>
+        <p className="text-custom-sm">({0})</p>
+        {/* <p className="text-custom-sm">({item.reviews || 0})</p> */}
       </div>
 
       <h3
         className="font-medium text-dark ease-out duration-200 hover:text-blue mb-1.5"
         onClick={() => handleProductDetails()}
       >
-        <Link href="/shop-details"> {item.title} </Link>
+        <Link href="/shop-details"> {item.name} </Link>
       </h3>
 
       <span className="flex items-center gap-2 font-medium text-lg">
-        <span className="text-dark">${item.discountedPrice}</span>
-        <span className="text-dark-4 line-through">${item.price}</span>
+        <span className="text-dark">${item.net_price}</span>
+        <span className="text-dark-4 line-through">${item.gross_price}</span>
       </span>
     </div>
   );

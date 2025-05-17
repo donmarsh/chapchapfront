@@ -1,68 +1,57 @@
-"use client";
-import React, { useState } from "react";
 import Link from "next/link";
+import React from "react";
 
 const ForgotPassword = () => {
-  const [email, setEmail] = useState("");
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // TODO: Implement password reset logic
-    console.log("Password reset requested for:", email);
-  };
-
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8">
-        <div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-            Forgot your password?
-          </h2>
-          <p className="mt-2 text-center text-sm text-gray-600">
-            Enter your email address and we will send you a link to reset your password.
-          </p>
-        </div>
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-          <div className="rounded-md shadow-sm -space-y-px">
+    <>
+      <section className="overflow-hidden py-20 bg-gray-2 pt-30">
+        <div className="max-w-[1170px] w-full mx-auto px-4 sm:px-8 xl:px-0">
+          <div className="max-w-[570px] w-full mx-auto rounded-xl bg-white shadow-1 p-4 sm:p-7.5 xl:p-11">
+            <div className="text-center mb-11">
+              <h2 className="font-semibold text-xl sm:text-2xl xl:text-heading-5 text-dark mb-1.5">
+                Forgot Your Password
+              </h2>
+              <p>Enter your email below</p>
+            </div>
+
             <div>
-              <label htmlFor="email-address" className="sr-only">
-                Email address
-              </label>
-              <input
-                id="email-address"
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-                className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-orange focus:border-orange focus:z-10 sm:text-sm"
-                placeholder="Email address"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
+              <form>
+                <div className="mb-5">
+                  <label htmlFor="email" className="block mb-2.5">
+                    Email
+                  </label>
+
+                  <input
+                    type="email"
+                    name="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    className="rounded-lg border border-gray-3 bg-gray-1 placeholder:text-dark-5 w-full py-3 px-5 outline-none duration-200 focus:border-transparent focus:shadow-input focus:ring-2 focus:ring-blue/20"
+                  />
+                </div>
+
+                
+
+                <button
+                  type="submit"
+                  className="w-full flex justify-center font-medium text-white bg-orange py-3 px-6 rounded-lg ease-out duration-200 hover:bg-orange-dark mt-7.5"
+                >
+                  Reset your password
+                </button>
+
+                <Link
+                  href="/signin"
+                  className="block text-center text-dark-4 mt-4.5 ease-out duration-200 hover:text-orange"
+                >
+                  Back to sign in
+                </Link>
+              </form>
             </div>
           </div>
-
-          <div>
-            <button
-              type="submit"
-              className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-orange hover:bg-orange-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange"
-            >
-              Send reset link
-            </button>
-          </div>
-
-          <div className="text-sm text-center">
-            <Link
-              href="/signin"
-              className="font-medium text-orange hover:text-orange-dark"
-            >
-              Back to sign in
-            </Link>
-          </div>
-        </form>
-      </div>
-    </div>
+        </div>
+      </section>
+    </>
   );
 };
 
-export default ForgotPassword; 
+export default ForgotPassword;

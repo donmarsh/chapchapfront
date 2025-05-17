@@ -1,15 +1,36 @@
 import React from "react";
-import Image from "next/image";
-import Link from "next/link";
 import ProductItem from "@/components/Common/ProductItem";
-import shopData from "@/components/Shop/shopData";
+import { Product } from "@/types/product";
+import Link from "next/link";
 
-const FeaturedProducts = () => {
+interface FeaturedProductsProps {
+  products?: Product[];
+}
+
+const FeaturedProducts = ({ products = [] }: FeaturedProductsProps) => {
+  if (!products || products.length === 0) {
+    return (
+      <section className="overflow-hidden pt-15">
+        <div className="max-w-[1170px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap -mx-4">
+            <div className="w-full px-4">
+              <div className="text-center">
+                <h2 className="font-bold text-3xl sm:text-4xl md:text-[45px] text-dark mb-4">
+                  Featured Products
+                </h2>
+                <p className="text-gray-600">No featured products available at the moment.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="overflow-hidden pt-15">
-      <div className="max-w-[1170px] w-full mx-auto px-4 sm:px-8 xl:px-0">
-        {/* <!-- section title --> */}
-        <div className="mb-7 flex items-center justify-between">
+      <div className="max-w-[1170px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mb-7 flex items-center justify-between">
           <div>
             <span className="flex items-center gap-2.5 font-medium text-dark mb-1.5">
               <svg
@@ -46,9 +67,8 @@ const FeaturedProducts = () => {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-7.5 gap-y-9">
-          {/* <!-- New Arrivals item --> */}
-          {shopData.map((item, key) => (
-            <ProductItem item={item} key={key} />
+          {products.map((product) => (
+            <ProductItem item={product} key={product.id} />
           ))}
         </div>
       </div>

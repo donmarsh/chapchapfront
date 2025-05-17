@@ -39,8 +39,9 @@ export default function RootLayout({
                 <ModalProvider>
                   <PreviewSliderProvider>
                     <Header />
-                    {children}
-
+                    <main className="pt-24">
+                      {children}
+                    </main>
                     <QuickViewModal />
                     <CartSidebarModal />
                     <PreviewSliderModal />

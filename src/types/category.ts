@@ -1,5 +1,8 @@
 export type Category = {
-  title: string;
+  name: string;
   id: number;
-  img: string;
+  image_url: string;
+  created_at: string;
+  updated_at: string;
+  deleted_at: string | null;
 };

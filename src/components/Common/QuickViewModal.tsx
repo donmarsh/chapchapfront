@@ -9,31 +9,32 @@ import Image from "next/image";
 import { usePreviewSlider } from "@/app/context/PreviewSliderContext";
 import { resetQuickView } from "@/redux/features/quickView-slice";
 import { updateproductDetails } from "@/redux/features/product-details";
+import { Product } from "@/types/product";
 
 const QuickViewModal = () => {
   const { isModalOpen, closeModal } = useModalContext();
   const { openPreviewModal } = usePreviewSlider();
   const [quantity, setQuantity] = useState(1);
-
-  const dispatch = useDispatch<AppDispatch>();
-
-  // get the product data
-  const product = useAppSelector((state) => state.quickViewReducer.value);
-
   const [activePreview, setActivePreview] = useState(0);
 
-  // preview modal
+  const dispatch = useDispatch<AppDispatch>();
+  const product = useAppSelector((state) => state.quickViewReducer.value);
+  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+
   const handlePreviewSlider = () => {
     dispatch(updateproductDetails(product));
-
     openPreviewModal();
   };
 
-  // add to cart
   const handleAddToCart = () => {
+    if (!product) return;
+
     dispatch(
       addItemToCart({
-        ...product,
+        id: product.id,
+        title: product.name,
+        price: product.gross_price,
+        discountedPrice: product.net_price,
         quantity,
       })
     );
@@ -42,7 +43,6 @@ const QuickViewModal = () => {
   };
 
   useEffect(() => {
-    // closing modal while clicking outside
     function handleClickOutside(event) {
       if (!event.target.closest(".modal-content")) {
         closeModal();
@@ -55,10 +55,11 @@ const QuickViewModal = () => {
 
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
-
       setQuantity(1);
     };
   }, [isModalOpen, closeModal]);
+
+  if (!product) return null;
 
   return (
     <div
@@ -94,22 +95,24 @@ const QuickViewModal = () => {
             <div className="max-w-[526px] w-full">
               <div className="flex gap-5">
                 <div className="flex flex-col gap-5">
-                  {product.imgs.thumbnails?.map((img, key) => (
-                    <button
-                      onClick={() => setActivePreview(key)}
-                      key={key}
-                      className={`flex items-center justify-center w-20 h-20 overflow-hidden rounded-lg bg-gray-1 ease-out duration-200 hover:border-2 hover:border-blue ${
-                        activePreview === key && "border-2 border-blue"
-                      }`}
-                    >
-                      <Image
-                        src={img || ""}
-                        alt="thumbnail"
-                        width={61}
-                        height={61}
-                        className="aspect-square"
-                      />
-                    </button>
+                  {product.images?.map((img, key) => (
+                    img.url && (
+                      <button
+                        onClick={() => setActivePreview(key)}
+                        key={key}
+                        className={`flex items-center justify-center w-20 h-20 overflow-hidden rounded-lg bg-gray-1 ease-out duration-200 hover:border-2 hover:border-blue ${
+                          activePreview === key && "border-2 border-blue"
+                        }`}
+                      >
+                        <Image
+                          src={`${API_URL}${img.url}`}
+                          alt="thumbnail"
+                          width={61}
+                          height={61}
+                          className="aspect-square"
+                        />
+                      </button>
+                    )
                   ))}
                 </div>
 
@@ -136,25 +139,36 @@ const QuickViewModal = () => {
                         />
                       </svg>
                     </button>
-
-                    <Image
-                      src={product?.imgs?.previews?.[activePreview]}
-                      alt="products-details"
-                      width={400}
-                      height={400}
-                    />
+                    {product.images[activePreview]?.url ? (
+                      <Image
+                        src={`${API_URL}${product.images[activePreview].url}`}
+                        alt="products-details"
+                        width={400}
+                        height={400}
+                      />
+                    ) : (
+                      <div className="flex items-center justify-center w-full h-full text-gray-400">
+                        No image available
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
             </div>
 
             <div className="max-w-[445px] w-full">
-              <span className="inline-block text-custom-xs font-medium text-white py-1 px-3 bg-green mb-6.5">
-                SALE 20% OFF
-              </span>
+              {product.discount > 0 && (
+                <span className="inline-block text-custom-xs font-medium text-white py-1 px-3 bg-green mb-6.5">
+                  {product.discount_type === 'percentage' ? (
+                    `SALE ${product.discount}% OFF`
+                  ) : (
+                    `SALE $${product.discount} OFF`
+                  )}
+                </span>
+              )}
 
               <h3 className="font-semibold text-xl xl:text-heading-5 text-dark mb-4">
-                {product.title}
+                {product.name}
               </h3>
 
               <div className="flex flex-wrap items-center gap-5 mb-6">
@@ -302,10 +316,7 @@ const QuickViewModal = () => {
                 </div>
               </div>
 
-              <p>
-                Lorem Ipsum is simply dummy text of the printing and typesetting
-                industry. Lorem Ipsum has.
-              </p>
+              <p>{product.description}</p>
 
               <div className="flex flex-wrap justify-between gap-5 mt-6 mb-7.5">
                 <div>
@@ -315,10 +326,10 @@ const QuickViewModal = () => {
 
                   <span className="flex items-center gap-2">
                     <span className="font-semibold text-dark text-xl xl:text-heading-4">
-                      ${product.discountedPrice}
+                      ${product.net_price}
                     </span>
                     <span className="font-medium text-dark-4 text-lg xl:text-2xl line-through">
-                      ${product.price}
+                      ${product.gross_price}
                     </span>
                   </span>
                 </div>
@@ -394,14 +405,14 @@ const QuickViewModal = () => {
                 <button
                   disabled={quantity === 0 && true}
                   onClick={() => handleAddToCart()}
-                  className={`inline-flex font-medium text-white bg-blue py-3 px-7 rounded-md ease-out duration-200 hover:bg-blue-dark
+                  className={`inline-flex font-medium text-white bg-orange py-3 px-7 rounded-md ease-out duration-200 hover:bg-orange-dark
                   `}
                 >
                   Add to Cart
                 </button>
 
                 <button
-                  className={`inline-flex items-center gap-2 font-medium text-white bg-dark py-3 px-6 rounded-md ease-out duration-200 hover:bg-opacity-95 `}
+                  className={`inline-flex items-center gap-2 font-medium text-white bg-green py-3 px-6 rounded-md ease-out duration-200 hover:bg-opacity-95 `}
                 >
                   <svg
                     className="fill-current"

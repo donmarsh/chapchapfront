@@ -1,4 +1,6 @@
 "use client";
+import React from "react";
+import { Category } from "@/types/category";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { useCallback, useRef, useEffect } from "react";
 import data from "./categoryData";
@@ -9,7 +11,11 @@ import "swiper/css/navigation";
 import "swiper/css";
 import SingleItem from "./SingleItem";
 
-const Categories = () => {
+interface CategoriesProps {
+  categories?: Category[];
+}
+
+const Categories = ({ categories = [] }: CategoriesProps) => {
   const sliderRef = useRef(null);
 
   const handlePrev = useCallback(() => {
@@ -27,6 +33,25 @@ const Categories = () => {
       sliderRef.current.swiper.init();
     }
   }, []);
+
+  if (!categories || categories.length === 0) {
+    return (
+      <section className="overflow-hidden pt-15">
+        <div className="max-w-[1170px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap -mx-4">
+            <div className="w-full px-4">
+              <div className="text-center">
+                <h2 className="font-bold text-3xl sm:text-4xl md:text-[45px] text-dark mb-4">
+                  Categories
+                </h2>
+                <p className="text-gray-600">No categories available at the moment.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="overflow-hidden pt-17.5">
@@ -132,9 +157,9 @@ const Categories = () => {
               },
             }}
           >
-            {data.map((item, key) => (
-              <SwiperSlide key={key}>
-                <SingleItem item={item} />
+            {categories.map((category) => (
+              <SwiperSlide key={category.id}>
+                <SingleItem item={category} />
               </SwiperSlide>
             ))}
           </Swiper>

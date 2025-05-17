@@ -7,15 +7,36 @@ type InitialState = {
 
 const initialState = {
   value: {
-    title: "",
-    reviews: 0,
-    price: 0,
-    discountedPrice: 0,
-    img: "",
     id: 0,
-    images: [],
-    imgs: { thumbnails: [], previews: [] },
-  } as Product,
+    sub_category_id: 0,
+    category_id: 0,
+    store_id: 0,
+    name: "",
+    gross_price: 0,
+    discount: 0,
+    discount_type: "",
+    net_price: 0,
+    quantity: 0,
+    description: "",
+    attributes: {},
+    created_at: "",
+    modified_at: "",
+    deleted_at: null,
+    is_featured: false,
+    product_categories: {
+      id: 0,
+      name: ""
+    },
+    product_sub_categories: {
+      id: 0,
+      name: ""
+    },
+    stores: {
+      id: 0,
+      name: ""
+    },
+    images: []
+  } as unknown as Product,
 } as InitialState;
 
 export const quickView = createSlice({

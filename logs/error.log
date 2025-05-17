@@ -1,0 +1,163 @@
+[2025-05-16T12:18:02.156Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-16T12:18:02.157Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-16T12:19:37.521Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-16T12:19:37.521Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-16T12:20:12.480Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-16T12:20:12.480Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-16T12:20:21.072Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-16T12:20:21.072Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-16T12:20:52.612Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-16T12:20:52.612Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-16T12:20:55.780Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-16T12:20:55.780Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-16T12:21:34.127Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-16T12:21:34.127Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-16T12:21:38.796Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-16T12:21:38.796Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-16T12:22:54.141Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-16T12:22:54.141Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-16T12:23:05.582Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-16T12:23:05.582Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-16T12:23:06.790Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-16T12:23:06.790Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-16T12:24:43.813Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-16T12:24:43.813Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-16T12:25:00.091Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-16T12:25:00.091Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-16T12:25:09.301Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-16T12:25:09.301Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-16T12:26:12.636Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-16T12:26:12.636Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-16T12:28:10.230Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-16T12:28:10.230Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-16T12:32:09.707Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-16T12:32:09.707Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-16T12:35:03.291Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-16T12:35:03.291Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-16T12:35:28.603Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-16T12:35:28.604Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-16T12:36:30.370Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-16T12:36:30.370Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-16T12:36:38.674Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-16T12:36:38.674Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-16T12:37:07.096Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-16T12:37:07.096Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-16T12:37:08.798Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-16T12:37:08.798Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-16T12:38:28.292Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-16T12:38:28.292Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-16T12:38:31.134Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-16T12:38:31.135Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-17T09:39:32.357Z] [ERROR] [API] Error fetching home data:
+Data: {}
+[2025-05-17T09:39:32.370Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-17T09:39:32.370Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-17T09:39:32.498Z] [ERROR] [API] Error fetching home data:
+Data: {}
+[2025-05-17T09:39:32.507Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-17T09:39:32.507Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-17T09:57:54.051Z] [ERROR] [API] Error fetching home data:
+Data: {}
+[2025-05-17T09:57:54.060Z] [ERROR] Error in getHomeData
+Data: {}
+[2025-05-17T09:57:54.060Z] [ERROR] Error in HomePage
+Data: {}
+[2025-05-17T11:33:09.783Z] [ERROR] Error fetching store data:
+Data: {
+  "storeId": "1",
+  "error": "Failed to parse URL from /api/stores/1"
+}
+[2025-05-17T12:43:59.670Z] [ERROR] Error in getHomeData
+Data: {
+  "description": "Route /home couldn't be rendered statically because it used revalidate: 0 fetch https://localhost:3000/api/home /home. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  "digest": "DYNAMIC_SERVER_USAGE"
+}
+[2025-05-17T12:43:59.670Z] [ERROR] Error in HomePage
+Data: {
+  "description": "Route /home couldn't be rendered statically because it used revalidate: 0 fetch https://localhost:3000/api/home /home. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  "digest": "DYNAMIC_SERVER_USAGE"
+}
+[2025-05-17T12:43:59.688Z] [ERROR] Error in getHomeData
+Data: {
+  "description": "Route / couldn't be rendered statically because it used revalidate: 0 fetch https://localhost:3000/api/home /. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  "digest": "DYNAMIC_SERVER_USAGE"
+}
+[2025-05-17T12:43:59.688Z] [ERROR] Error in HomePage
+Data: {
+  "description": "Route / couldn't be rendered statically because it used revalidate: 0 fetch https://localhost:3000/api/home /. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  "digest": "DYNAMIC_SERVER_USAGE"
+}
+[2025-05-17T12:48:51.677Z] [ERROR] Error in getHomeData
+Data: {
+  "description": "Route /home couldn't be rendered statically because it used revalidate: 0 fetch https://localhost:3000/api/home /home. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  "digest": "DYNAMIC_SERVER_USAGE"
+}
+[2025-05-17T12:48:51.677Z] [ERROR] Error in HomePage
+Data: {
+  "description": "Route /home couldn't be rendered statically because it used revalidate: 0 fetch https://localhost:3000/api/home /home. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  "digest": "DYNAMIC_SERVER_USAGE"
+}
+[2025-05-17T12:48:51.694Z] [ERROR] Error in getHomeData
+Data: {
+  "description": "Route / couldn't be rendered statically because it used revalidate: 0 fetch https://localhost:3000/api/home /. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  "digest": "DYNAMIC_SERVER_USAGE"
+}
+[2025-05-17T12:48:51.694Z] [ERROR] Error in HomePage
+Data: {
+  "description": "Route / couldn't be rendered statically because it used revalidate: 0 fetch https://localhost:3000/api/home /. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  "digest": "DYNAMIC_SERVER_USAGE"
+}

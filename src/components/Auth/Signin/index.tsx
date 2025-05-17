@@ -1,4 +1,3 @@
-import Breadcrumb from "@/components/Common/Breadcrumb";
 import Link from "next/link";
 import React from "react";
 
@@ -48,17 +47,17 @@ const Signin = () => {
 
                 <button
                   type="submit"
-                  className="w-full flex justify-center font-medium text-white bg-dark py-3 px-6 rounded-lg ease-out duration-200 hover:bg-blue mt-7.5"
+                  className="w-full flex justify-center font-medium text-white bg-orange py-3 px-6 rounded-lg ease-out duration-200 hover:bg-orange-dark mt-7.5"
                 >
                   Sign in to account
                 </button>
 
-                <a
-                  href="#"
-                  className="block text-center text-dark-4 mt-4.5 ease-out duration-200 hover:text-dark"
+                <Link
+                  href="/forgot-password"
+                  className="block text-center text-dark-4 mt-4.5 ease-out duration-200 hover:text-orange"
                 >
                   Forgot your password?
-                </a>
+                </Link>
 
                 
 
@@ -66,7 +65,7 @@ const Signin = () => {
                   Don&apos;t have an account?
                   <Link
                     href="/signup"
-                    className="text-dark ease-out duration-200 hover:text-blue pl-2"
+                    className="text-dark ease-out duration-200 hover:text-orange pl-2"
                   >
                     Sign Up Now!
                   </Link>

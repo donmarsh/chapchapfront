@@ -1,9 +1,9 @@
 {
-  "name": "next-commerce-community",
-  "version": "0.1.0",
+  "name": "chapchap-mall-customer",
+  "version": "0.5.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
+    "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
