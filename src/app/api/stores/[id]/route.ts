@@ -9,11 +9,7 @@ export async function GET(
   const { id } = await params;
   try {
     const url = `${API_URL}/stores/${id}`;
-    const response = await fetch(url, {
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
+    const response = await fetch(url);
 
     if (!response.ok) {
       throw new Error(`API responded with status: ${response.status}`);

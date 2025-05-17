@@ -8,11 +8,7 @@ export async function GET(request: Request) {
     const queryString = searchParams.toString();
     const url = `${API_URL}/stores${queryString ? `?${queryString}` : ""}`;
 
-    const response = await fetch(url, {
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
+    const response = await fetch(url);
 
     if (!response.ok) {
       throw new Error(`API responded with status: ${response.status}`);
