@@ -2,12 +2,11 @@ import React from "react";
 import StoreProducts from "@/components/StoreProducts";
 import { Store } from "@/types/store";
 import { Product } from "@/types/product";
-import logger from "@/utils/logger";
 
 async function getStoreData(id: string): Promise<{ store: Store; products: Product[] }> {
   try {
     // Fetch store details
-    const host = process.env.HOST_URL || 'http://localhost:3000';
+    const host = process.env.NEXT_PUBLIC_HOST_URL;
     const storeUrl = `${host}/api/stores/${id}`;
     const storeResponse = await fetch(`${storeUrl}`, {
       cache: 'no-store'

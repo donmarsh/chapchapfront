@@ -2,9 +2,7 @@ import { NextResponse } from "next/server";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
 
-export async function GET(
-  request: Request,
-  { params }: { params: Promise<{ id: string }> }
+export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
   try {

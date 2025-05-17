@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 async function getHomeData() {
   try {
     // Use absolute URL for server-side fetch
-    const host = process.env.HOST_URL || 'http://localhost:3000';
+    const host = process.env.NEXT_PUBLIC_HOST_URL;
     const apiUrl = `${host}/api/home`;
     
     const res = await fetch(apiUrl, { 
@@ -19,7 +19,7 @@ async function getHomeData() {
     });
     
     if (!res.ok) {
-      throw new Error('Failed to fetch home data');
+      throw new Error(`Failed to fetch home data ${res.statusText}`);
     }
     const data = await res.json();
 
