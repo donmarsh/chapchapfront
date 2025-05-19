@@ -27,10 +27,7 @@ const ProductSingleItem = ({ item }: ProductSingleItemProps) => {
   const handleAddToCart = () => {
     dispatch(
       addItemToCart({
-        id: item.id,
-        title: item.name,
-        price: item.gross_price,
-        discountedPrice: item.net_price,
+        ... item,
         quantity: 1,
       })
     );
@@ -39,10 +36,7 @@ const ProductSingleItem = ({ item }: ProductSingleItemProps) => {
   const handleAddToWishlist = () => {
     dispatch(
       addItemToWishlist({
-        id: item.id,
-        title: item.name,
-        price: item.gross_price,
-        discountedPrice: item.net_price,
+        ...item,
         quantity: 1,
       })
     );
@@ -97,7 +91,7 @@ const ProductSingleItem = ({ item }: ProductSingleItemProps) => {
             {item.discount_type === 'percentage' ? (
               `${item.discount}% OFF`
             ) : (
-              `$${item.discount} OFF`
+              `KES ${item.discount} OFF`
             )}
           </div>
         )}
@@ -112,10 +106,10 @@ const ProductSingleItem = ({ item }: ProductSingleItemProps) => {
         </Link>
 
         <div className="flex items-center gap-2 mb-3">
-          <span className="text-xl font-bold text-dark">${item.net_price}</span>
+          <span className="text-xl font-bold text-dark">KES {item.net_price}</span>
           {item.gross_price > item.net_price && (
             <span className="text-lg text-gray-500 line-through">
-              ${item.gross_price}
+              KES {item.gross_price}
             </span>
           )}
         </div>

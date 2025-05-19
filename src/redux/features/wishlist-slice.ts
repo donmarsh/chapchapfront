@@ -1,20 +1,9 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { RootState } from "../store";
+import { Product } from "@/types/product";
 
 type InitialState = {
-  items: WishListItem[];
-};
-
-type WishListItem = {
-  id: number;
-  title: string;
-  price: number;
-  discountedPrice: number;
-  quantity: number;
-  status?: string;
-  imgs?: {
-    thumbnails: string[];
-    previews: string[];
-  };
+  items: (Product & { quantity: number })[];
 };
 
 const initialState: InitialState = {
@@ -25,39 +14,27 @@ export const wishlist = createSlice({
   name: "wishlist",
   initialState,
   reducers: {
-    addItemToWishlist: (state, action: PayloadAction<WishListItem>) => {
-      const { id, title, price, quantity, imgs, discountedPrice, status } =
-        action.payload;
-      const existingItem = state.items.find((item) => item.id === id);
+    addItemToWishlist: (state, action: PayloadAction<Product & { quantity: number }>) => {
+      const existingItem = state.items.find((item) => item.id === action.payload.id);
 
       if (existingItem) {
-        existingItem.quantity += quantity;
+        existingItem.quantity = (existingItem.quantity || 0) + 1;
       } else {
-        state.items.push({
-          id,
-          title,
-          price,
-          quantity,
-          imgs,
-          discountedPrice,
-          status,
-        });
+        state.items.push(action.payload);
       }
     },
     removeItemFromWishlist: (state, action: PayloadAction<number>) => {
       const itemId = action.payload;
       state.items = state.items.filter((item) => item.id !== itemId);
     },
-
     removeAllItemsFromWishlist: (state) => {
       state.items = [];
     },
   },
 });
 
-export const {
-  addItemToWishlist,
-  removeItemFromWishlist,
-  removeAllItemsFromWishlist,
-} = wishlist.actions;
+export const selectWishlistItems = (state: RootState) => state.wishlistReducer.items;
+
+export const { addItemToWishlist, removeItemFromWishlist, removeAllItemsFromWishlist } =
+  wishlist.actions;
 export default wishlist.reducer;

@@ -2,9 +2,16 @@ import React from "react";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
 import Image from "next/image";
+import { Product } from "@/types/product";
+import { removeItemFromCart } from "@/redux/features/cart-slice";
 
-const SingleItem = ({ item, removeItemFromCart }) => {
+interface SingleItemProps {
+  item: Product & { quantity: number };
+}
+
+const SingleItem = ({ item }: SingleItemProps) => {
   const dispatch = useDispatch<AppDispatch>();
+  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
 
   const handleRemoveFromCart = () => {
     dispatch(removeItemFromCart(item.id));
@@ -14,14 +21,22 @@ const SingleItem = ({ item, removeItemFromCart }) => {
     <div className="flex items-center justify-between gap-5">
       <div className="w-full flex items-center gap-6">
         <div className="flex items-center justify-center rounded-[10px] bg-gray-3 max-w-[90px] w-full h-22.5">
-          <Image src={item.imgs?.thumbnails[0]} alt="product" width={100} height={100} />
+          <Image 
+            src={item.images?.[0]?.url ? `${API_URL}${item.images[0].url}` : '/images/placeholder.png'} 
+            alt={item.name} 
+            width={100} 
+            height={100} 
+          />
         </div>
 
         <div>
           <h3 className="font-medium text-dark mb-1 ease-out duration-200 hover:text-blue">
-            <a href="#"> {item.title} </a>
+            <a href={`/products/${item.id}`}>{item.name}</a>
           </h3>
-          <p className="text-custom-sm">Price: ${item.discountedPrice}</p>
+          <p className="text-custom-sm">
+            Price: KES {item.discount > 0 ? item.net_price : item.gross_price}
+          </p>
+          <p className="text-custom-sm">Quantity: {item.quantity}</p>
         </div>
       </div>
 

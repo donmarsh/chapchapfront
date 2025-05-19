@@ -1,5 +1,8 @@
 "use client";
 import React from "react";
+import { useSelector } from "react-redux";
+import { RootState } from "@/redux/store";
+import { selectTotalPrice } from "@/redux/features/cart-slice";
 import Breadcrumb from "../Common/Breadcrumb";
 import Login from "./Login";
 import Shipping from "./Shipping";
@@ -9,6 +12,10 @@ import Coupon from "./Coupon";
 import Billing from "./Billing";
 
 const Checkout = () => {
+  const cartItems = useSelector((state: RootState) => state.cartReducer.items);
+  const totalPrice = useSelector(selectTotalPrice);
+  const shippingFee = 15; // This could be dynamic based on shipping method
+
   return (
     <>
       <Breadcrumb title={"Checkout"} pages={["checkout"]} />
@@ -68,43 +75,27 @@ const Checkout = () => {
                       </div>
                     </div>
 
-                    {/* <!-- product item --> */}
-                    <div className="flex items-center justify-between py-5 border-b border-gray-3">
-                      <div>
-                        <p className="text-dark">iPhone 14 Plus , 6/128GB</p>
+                    {/* <!-- product items --> */}
+                    {cartItems.map((item) => (
+                      <div key={item.id} className="flex items-center justify-between py-5 border-b border-gray-3">
+                        <div>
+                          <p className="text-dark">{item.name} x {item.quantity}</p>
+                        </div>
+                        <div>
+                          <p className="text-dark text-right">
+                            KES {item.discount > 0 ? item.net_price * item.quantity : item.gross_price * item.quantity}
+                          </p>
+                        </div>
                       </div>
-                      <div>
-                        <p className="text-dark text-right">$899.00</p>
-                      </div>
-                    </div>
+                    ))}
 
-                    {/* <!-- product item --> */}
-                    <div className="flex items-center justify-between py-5 border-b border-gray-3">
-                      <div>
-                        <p className="text-dark">Asus RT Dual Band Router</p>
-                      </div>
-                      <div>
-                        <p className="text-dark text-right">$129.00</p>
-                      </div>
-                    </div>
-
-                    {/* <!-- product item --> */}
-                    <div className="flex items-center justify-between py-5 border-b border-gray-3">
-                      <div>
-                        <p className="text-dark">Havit HV-G69 USB Gamepad</p>
-                      </div>
-                      <div>
-                        <p className="text-dark text-right">$29.00</p>
-                      </div>
-                    </div>
-
-                    {/* <!-- product item --> */}
+                    {/* <!-- shipping fee --> */}
                     <div className="flex items-center justify-between py-5 border-b border-gray-3">
                       <div>
                         <p className="text-dark">Shipping Fee</p>
                       </div>
                       <div>
-                        <p className="text-dark text-right">$15.00</p>
+                        <p className="text-dark text-right">KES {shippingFee}</p>
                       </div>
                     </div>
 
@@ -115,7 +106,7 @@ const Checkout = () => {
                       </div>
                       <div>
                         <p className="font-medium text-lg text-dark text-right">
-                          $1072.00
+                          KES {totalPrice + shippingFee}
                         </p>
                       </div>
                     </div>

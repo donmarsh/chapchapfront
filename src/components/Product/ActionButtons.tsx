@@ -20,15 +20,8 @@ export default function ActionButtons({ product }: ActionButtonsProps) {
 
     dispatch(
       addItemToCart({
-        id: product.id,
-        title: product.name,
-        price: product.gross_price,
-        discountedPrice: product.net_price,
-        quantity,
-        imgs: {
-          thumbnails: product.images?.map(img => img.url) || [],
-          previews: product.images?.map(img => img.url) || []
-        }
+        ...product,
+        quantity
       })
     );
     toast.success('Added to cart');
@@ -39,15 +32,8 @@ export default function ActionButtons({ product }: ActionButtonsProps) {
 
     dispatch(
       addItemToWishlist({
-        id: product.id,
-        title: product.name,
-        price: product.gross_price,
-        discountedPrice: product.net_price,
-        quantity: 1,
-        imgs: {
-          thumbnails: product.images?.map(img => img.url) || [],
-          previews: product.images?.map(img => img.url) || []
-        }
+        ...product,
+        quantity: 1
       })
     );
     toast.success('Added to wishlist');

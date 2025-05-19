@@ -28,10 +28,7 @@ const ProductItem = ({ item }: { item: Product }) => {
     dispatch(
       addItemToCart({
         ...item,
-        title: item.name,
-        price: item.gross_price,
-        discountedPrice: item.net_price,
-        quantity: 1,
+        quantity: 1
       })
     );
   };
@@ -40,11 +37,7 @@ const ProductItem = ({ item }: { item: Product }) => {
     dispatch(
       addItemToWishlist({
         ...item,
-        title: item.name,
-        price: item.gross_price,
-        discountedPrice: item.net_price,
-        status: "available",
-        quantity: 1,
+        quantity: 1
       })
     );
   };

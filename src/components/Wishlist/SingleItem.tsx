@@ -1,13 +1,19 @@
 import React from "react";
 import { AppDispatch } from "@/redux/store";
 import { useDispatch } from "react-redux";
-
+import { Product } from "@/types/product";
 import { removeItemFromWishlist } from "@/redux/features/wishlist-slice";
 import { addItemToCart } from "@/redux/features/cart-slice";
-
 import Image from "next/image";
+import Link from "next/link";
 
-const SingleItem = ({ item }) => {
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+
+interface SingleItemProps {
+  item: Product & { quantity: number };
+}
+
+const SingleItem = ({ item }: SingleItemProps) => {
   const dispatch = useDispatch<AppDispatch>();
 
   const handleRemoveFromWishlist = () => {
@@ -22,6 +28,9 @@ const SingleItem = ({ item }) => {
       })
     );
   };
+
+  // Get the first image URL
+  const firstImageUrl = item.images?.[0]?.url ? `${API_URL}${item.images[0].url}` : '/images/placeholder.png';
 
   return (
     <div className="flex items-center border-t border-gray-3 py-5 px-10">
@@ -57,12 +66,18 @@ const SingleItem = ({ item }) => {
         <div className="flex items-center justify-between gap-5">
           <div className="w-full flex items-center gap-5.5">
             <div className="flex items-center justify-center rounded-[5px] bg-gray-2 max-w-[80px] w-full h-17.5">
-              <Image src={item.imgs?.thumbnails[0]} alt="product" width={200} height={200} />
+              <Image 
+                src={firstImageUrl} 
+                alt={item.name || 'Product image'} 
+                width={80} 
+                height={80}
+                className="object-contain"
+              />
             </div>
 
             <div>
               <h3 className="text-dark ease-out duration-200 hover:text-blue">
-                <a href="#"> {item.title} </a>
+                <Link href={`/products/${item.id}`}>{item.name}</Link>
               </h3>
             </div>
           </div>
@@ -70,7 +85,7 @@ const SingleItem = ({ item }) => {
       </div>
 
       <div className="min-w-[205px]">
-        <p className="text-dark">${item.discountedPrice}</p>
+        <p className="text-dark">KES {item.discount > 0 ? item.net_price : item.gross_price}</p>
       </div>
 
       <div className="min-w-[265px]">

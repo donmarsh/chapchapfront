@@ -25,10 +25,7 @@ const SingleListItem = ({ item }: { item: Product }) => {
   const handleAddToCart = () => {
     dispatch(
       addItemToCart({
-        id: item.id,
-        title: item.name,
-        price: item.gross_price,
-        discountedPrice: item.net_price,
+        ...item,
         quantity: 1,
       })
     );
@@ -37,10 +34,7 @@ const SingleListItem = ({ item }: { item: Product }) => {
   const handleItemToWishList = () => {
     dispatch(
       addItemToWishlist({
-        id: item.id,
-        title: item.name,
-        price: item.gross_price,
-        discountedPrice: item.net_price,
+        ...item,
         quantity: 1,
       })
     );

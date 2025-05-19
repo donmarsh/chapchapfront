@@ -31,11 +31,8 @@ const QuickViewModal = () => {
 
     dispatch(
       addItemToCart({
-        id: product.id,
-        title: product.name,
-        price: product.gross_price,
-        discountedPrice: product.net_price,
-        quantity,
+        ...product,
+        quantity
       })
     );
 
@@ -162,7 +159,7 @@ const QuickViewModal = () => {
                   {product.discount_type === 'percentage' ? (
                     `SALE ${product.discount}% OFF`
                   ) : (
-                    `SALE $${product.discount} OFF`
+                    `SALE KES${product.discount} OFF`
                   )}
                 </span>
               )}

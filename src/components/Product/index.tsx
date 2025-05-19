@@ -27,10 +27,7 @@ const ProductView = ({ item }: { item: Product }) => {
   const handleAddToCart = () => {
     dispatch(
       addItemToCart({
-        ...item,
-        title: item.name,
-        price: item.gross_price,
-        discountedPrice: item.net_price,
+       ...item,
         quantity: 1,
       })
     );
@@ -39,11 +36,7 @@ const ProductView = ({ item }: { item: Product }) => {
   const handleItemToWishList = () => {
     dispatch(
       addItemToWishlist({
-        ...item,
-        title: item.name,
-        price: item.gross_price,
-        discountedPrice: item.net_price,
-        status: "available",
+          ...item,
         quantity: 1,
       })
     );
