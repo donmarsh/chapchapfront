@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { AppDispatch } from "@/redux/store";
 import { useDispatch } from "react-redux";
 import { Product } from "@/types/product";
@@ -15,6 +15,7 @@ interface SingleItemProps {
 
 const SingleItem = ({ item }: SingleItemProps) => {
   const dispatch = useDispatch<AppDispatch>();
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
 
   const handleRemoveFromWishlist = () => {
     dispatch(removeItemFromWishlist(item.id));
@@ -29,8 +30,10 @@ const SingleItem = ({ item }: SingleItemProps) => {
     );
   };
 
-  // Get the first image URL
-  const firstImageUrl = item.images?.[0]?.url ? `${API_URL}${item.images[0].url}` : '/images/placeholder.png';
+  // Get the current image URL
+  const currentImageUrl = item.images?.[activeImageIndex]?.url 
+    ? `${API_URL}${item.images[activeImageIndex].url}` 
+    : '/images/placeholder.png';
 
   return (
     <div className="flex items-center border-t border-gray-3 py-5 px-10">
@@ -64,13 +67,35 @@ const SingleItem = ({ item }: SingleItemProps) => {
 
       <div className="min-w-[387px]">
         <div className="flex items-center gap-4">
-          <div className="relative w-[83px] h-[83px]">
-            <Image
-              src={firstImageUrl}
-              alt={item.name}
-              fill
-              className="object-cover rounded-lg"
-            />
+          <div className="flex flex-col gap-2">
+            <div className="relative w-[83px] h-[83px]">
+              <Image
+                src={currentImageUrl}
+                alt={item.name}
+                fill
+                className="object-cover rounded-lg"
+              />
+            </div>
+            {item.images && item.images.length > 1 && (
+              <div className="flex gap-2">
+                {item.images.map((image, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setActiveImageIndex(index)}
+                    className={`w-12 h-12 relative rounded-lg overflow-hidden ${
+                      activeImageIndex === index ? 'ring-2 ring-blue' : ''
+                    }`}
+                  >
+                    <Image
+                      src={`${API_URL}${image.url}`}
+                      alt={`${item.name} thumbnail ${index + 1}`}
+                      fill
+                      className="object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
           <div>
             <Link

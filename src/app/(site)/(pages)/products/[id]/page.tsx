@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Product } from '@/types/product';
 import ActionButtons from '@/components/Product/ActionButtons';
+import ProductGallery from '@/components/Product/ProductGallery';
 
 const PROXY_API_URL = process.env.NEXT_PUBLIC_HOST_URL;
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -26,36 +27,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
       <div className="bg-white rounded-lg shadow-md p-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Product Images */}
-          <div className="space-y-4">
-            <div className="relative aspect-square rounded-lg overflow-hidden bg-gray-100">
-              {product.images?.[0]?.url ? (
-                <Image
-                  src={`${API_URL}${product.images[0].url}`}
-                  alt={product.name}
-                  fill
-                  className="object-contain"
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center text-gray-400">
-                  No Image Available
-                </div>
-              )}
-            </div>
-            
-            {/* Thumbnails */}
-            <div className="grid grid-cols-4 gap-4">
-              {product.images?.map((image, index) => (
-                <div key={index} className="relative aspect-square rounded-lg overflow-hidden bg-gray-100">
-                  <Image
-                    src={`${API_URL}${image.url}`}
-                    alt={`${product.name} - Image ${index + 1}`}
-                    fill
-                    className="object-contain"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
+          <ProductGallery product={product} />
 
           {/* Product Info */}
           <div className="space-y-6">
