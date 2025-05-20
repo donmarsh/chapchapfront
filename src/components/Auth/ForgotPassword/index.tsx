@@ -77,6 +77,8 @@ const ForgotPassword = () => {
 
                   <input
                     type="email"
+                    id="email"
+                    autoComplete="email"
                     {...register("email")}
                     placeholder="Enter your email"
                     className={`rounded-lg border ${
