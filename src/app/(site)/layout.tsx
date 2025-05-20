@@ -21,8 +21,10 @@ export default function SiteLayout({
   return (
     <Providers>
       <div className="flex flex-col min-h-screen">
-        <Header />
-        <main className="flex-grow pt-16">
+        <div className="fixed top-0 left-0 right-0 z-50 bg-white">
+          <Header />
+        </div>
+        <main className="flex-grow mt-[160px] sm:mt-[80px]">
           {children}
         </main>
         <Footer />
