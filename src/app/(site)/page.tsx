@@ -36,27 +36,17 @@ async function getHomeData() {
       throw new Error('Missing required data arrays');
     }
 
-    //logger.info('Data validation successful');
     return data;
   } catch (error) {
-    //logger.error('Error in getHomeData', error);
     throw error;
   }
 }
 
 export default async function HomePage() {
   try {
-    //logger.info('Starting to fetch home data');
     
     const { brands, featuredProducts, banners, categories } = await getHomeData();
-    //logger.info("here2");
-    // Server-side logging with data validation
     
-
-    // Log sample items
-    
-
-    //logger.info('Rendering Home component with data');
     return (
       <main>
         <Home 
@@ -69,7 +59,6 @@ export default async function HomePage() {
     );
   } catch (error) {
     // Server-side error logging
-    //logger.error('Error in HomePage', error);
     return (
       <main>
         <div className="text-center py-10">

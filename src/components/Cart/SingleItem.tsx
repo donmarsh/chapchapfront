@@ -5,10 +5,14 @@ import {
   removeItemFromCart,
   updateCartItemQuantity,
 } from "@/redux/features/cart-slice";
-
+import { Product } from "@/types/product";
 import Image from "next/image";
 
-const SingleItem = ({ item }) => {
+interface SingleItemProps {
+  item: Product;
+}
+
+const SingleItem = ({ item }: SingleItemProps) => {
   const [quantity, setQuantity] = useState(item.quantity);
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -32,6 +36,8 @@ const SingleItem = ({ item }) => {
     }
   };
 
+  const displayPrice = item.discount > 0 ? item.net_price : item.gross_price;
+
   return (
     <div className="flex items-center border-t border-gray-3 py-5 px-7.5">
       <div className="min-w-[400px]">
@@ -41,14 +47,14 @@ const SingleItem = ({ item }) => {
               <Image 
                 width={200} 
                 height={200} 
-                src={item.imgs?.[0]?.url ? `${API_URL}${item.imgs[0].url}` : '/images/placeholder.png'} 
+                src={item.images?.[0]?.url ? `${API_URL}${item.images[0].url}` : '/images/placeholder.png'} 
                 alt="product" 
               />
             </div>
 
             <div>
               <h3 className="text-dark ease-out duration-200 hover:text-blue">
-                <a href="#"> {item.title} </a>
+                <a href="#"> {item.name} </a>
               </h3>
             </div>
           </div>
@@ -56,7 +62,7 @@ const SingleItem = ({ item }) => {
       </div>
 
       <div className="min-w-[180px]">
-        <p className="text-dark">${item.discountedPrice}</p>
+        <p className="text-dark">KES {displayPrice}</p>
       </div>
 
       <div className="min-w-[275px]">
@@ -112,7 +118,7 @@ const SingleItem = ({ item }) => {
       </div>
 
       <div className="min-w-[200px]">
-        <p className="text-dark">${item.discountedPrice * quantity}</p>
+        <p className="text-dark">KES {displayPrice * quantity}</p>
       </div>
 
       <div className="min-w-[50px] flex justify-end">
