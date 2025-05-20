@@ -34,39 +34,47 @@ const defaultBanners = [
 const HeroCarousel = ({ banners = defaultBanners }: HeroCarouselProps) => {
   if (!banners || banners.length === 0) {
     return (
-      <div className="w-full h-[400px] bg-gray-100 flex items-center justify-center">
+      <div className="w-full h-[200px] md:h-[300px] lg:h-[400px] bg-gray-100 flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-gray-600 mb-2">Welcome to ChapChap Mall</h2>
-          <p className="text-gray-500">Your one-stop shopping destination</p>
+          <h2 className="text-xl md:text-2xl font-bold text-gray-600 mb-2">Welcome to ChapChap Mall</h2>
+          <p className="text-sm md:text-base text-gray-500">Your one-stop shopping destination</p>
         </div>
       </div>
     );
   }
 
   return (
-    <Swiper
-      modules={[Navigation, Pagination]}
-      spaceBetween={0}
-      slidesPerView={1}
-      navigation
-      pagination={{ clickable: true }}
-      className="hero-carousel"
-    >
-      {banners.map((banner) => (
-        <SwiperSlide key={banner.id}>
-          <div className="relative">
-            <Image
-              src={`${API_URL}${banner.imageUrl}`}
-              alt={banner.name}
-              width={1170}
-              height={400}
-              className="w-full h-[400px] object-cover"
-            />
-            
-          </div>
-        </SwiperSlide>
-      ))}
-    </Swiper>
+    <div className="w-full h-[200px] md:h-[300px] lg:h-[400px]">
+      <Swiper
+        modules={[Navigation, Pagination]}
+        spaceBetween={0}
+        slidesPerView={1}
+        navigation
+        pagination={{ clickable: true }}
+        className="w-full h-full"
+      >
+        {banners.map((banner) => (
+          <SwiperSlide key={banner.id} className="w-full h-full">
+            <div className="relative w-full h-full overflow-hidden">
+              <Image
+                src={`${API_URL}${banner.imageUrl}`}
+                alt={banner.name}
+                fill
+                className="object-cover object-center w-full h-full"
+                priority
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw"
+                style={{
+                  objectFit: 'cover',
+                  objectPosition: 'center',
+                  width: '100%',
+                  height: '100%'
+                }}
+              />
+            </div>
+          </SwiperSlide>
+        ))}
+      </Swiper>
+    </div>
   );
 };
 
