@@ -5,14 +5,17 @@ import Image from "next/image";
 const SingleItem = ({ item }: { item: Category }) => {
   return (
     <a href={`/products?category=${item.name}`} className="group flex flex-col items-center">
-      <div className="max-w-[130px] w-full bg-[#F2F3F8] h-32.5 rounded-full flex items-center justify-center mb-4">
+      <div className="relative w-[80px] h-[80px] sm:w-[100px] sm:h-[100px] bg-[#F2F3F8] rounded-full flex items-center justify-center mb-4 overflow-hidden">
         {item.image_url ? (
-          <Image 
-            src={`${process.env.NEXT_PUBLIC_API_URL}${item.image_url}`} 
-            alt={item.name || "Category"} 
-            width={82} 
-            height={62} 
-          />
+          <div className="relative w-[60px] h-[60px] sm:w-[70px] sm:h-[70px]">
+            <Image 
+              src={`${process.env.NEXT_PUBLIC_API_URL}${item.image_url}`} 
+              alt={item.name || "Category"} 
+              fill
+              className="object-contain"
+              sizes="(max-width: 640px) 60px, 70px"
+            />
+          </div>
         ) : (
           <div className="text-gray-400 text-sm">No Image</div>
         )}
