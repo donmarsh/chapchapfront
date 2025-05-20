@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
+import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import Image from "next/image";
 
 // Import Swiper styles
@@ -46,11 +46,15 @@ const HeroCarousel = ({ banners = defaultBanners }: HeroCarouselProps) => {
   return (
     <div className="w-full h-[200px] md:h-[300px] lg:h-[400px]">
       <Swiper
-        modules={[Navigation, Pagination]}
+        modules={[Navigation, Pagination, Autoplay]}
         spaceBetween={0}
         slidesPerView={1}
         navigation
         pagination={{ clickable: true }}
+        autoplay={{
+          delay: 2500,
+          disableOnInteraction: false,
+        }}
         className="w-full h-full"
       >
         {banners.map((banner) => (
