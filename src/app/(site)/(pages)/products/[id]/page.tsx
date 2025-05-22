@@ -11,6 +11,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL;
 async function getProduct(id: string): Promise<Product> {
   const res = await fetch(`${PROXY_API_URL}/api/products/${id}`, { cache: 'no-store' });
   
+  
   if (!res.ok) {
     throw new Error('Failed to fetch product');
   }
@@ -21,9 +22,8 @@ async function getProduct(id: string): Promise<Product> {
 export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const product = await getProduct(id);
-
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div key={product.id} className="container mx-auto px-4 py-8">
       <div className="bg-white rounded-lg shadow-md p-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Product Images */}

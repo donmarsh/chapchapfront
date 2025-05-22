@@ -32,4 +32,5 @@ export type Product = {
     id: number;
     url: string;
   }[];
+  averageRating: number;
 }
