@@ -29,47 +29,41 @@ async function getHomeData() {
     }
 
     // Ensure all required arrays exist
-    const { brands, featuredProducts, banners, categories } = data;
+    const { brands, featuredProducts, topBanners,clickBanners, bottomBanners, categories } = data;
     if (!Array.isArray(brands) || !Array.isArray(featuredProducts) || 
-        !Array.isArray(banners) || !Array.isArray(categories)) {
+        !Array.isArray(topBanners) || !Array.isArray(categories)) {
     
       throw new Error('Missing required data arrays');
     }
 
-    //logger.info('Data validation successful');
     return data;
   } catch (error) {
-    //logger.error('Error in getHomeData', error);
     throw error;
   }
 }
 
 export default async function HomePage() {
   try {
-    //logger.info('Starting to fetch home data');
     
-    const { brands, featuredProducts, banners, categories } = await getHomeData();
-    //logger.info("here2");
+    const { brands, featuredProducts, topBanners, clickBanners, bottomBanners, categories } = await getHomeData();
     // Server-side logging with data validation
     
 
     // Log sample items
     
 
-    //logger.info('Rendering Home component with data');
     return (
       <main>
         <Home 
           brands={brands}
           featuredProducts={featuredProducts}
-          banners={banners}
-          categories={categories}
-        />
+          banners={topBanners}
+          categories={categories} 
+          clickBanners={clickBanners}        />
       </main>
     );
   } catch (error) {
     // Server-side error logging
-    //logger.error('Error in HomePage', error);
     return (
       <main>
         <div className="text-center py-10">

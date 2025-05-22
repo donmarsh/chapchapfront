@@ -25,7 +25,7 @@ const storeTypes = [
   },
   {
     label: "Vehicles",
-    href: "/stores?category=vehicles",
+    href: "/vehicles",
     icon: (
       <svg width="40" height="40" fill="none" viewBox="0 0 24 24" stroke="#1a1a1a"><rect x="3" y="13" width="18" height="6" rx="2" strokeWidth="2"/><circle cx="7" cy="19" r="2" strokeWidth="2"/><circle cx="17" cy="19" r="2" strokeWidth="2"/><rect x="7" y="9" width="10" height="4" rx="1" strokeWidth="2"/></svg>
     ),

@@ -5,15 +5,17 @@ import Categories from "./Categories";
 import FeaturedProducts from "./FeaturedProducts";
 import Brands from "./Brands";
 import StoreTypes from "./StoreTypes";
+import ClickBanners from "./ClickBanners";
 
 interface HomeProps {
   brands: any[];
   featuredProducts: any[];
   banners: any[];
   categories: any[];
+  clickBanners: any[];
 }
 
-const Home = ({ brands, featuredProducts, banners, categories }: HomeProps) => {
+const Home = ({ brands, featuredProducts, banners, categories, clickBanners }: HomeProps) => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -26,7 +28,9 @@ const Home = ({ brands, featuredProducts, banners, categories }: HomeProps) => {
       hasBanners: Array.isArray(banners),
       bannersLength: banners?.length,
       hasCategories: Array.isArray(categories),
-      categoriesLength: categories?.length
+      categoriesLength: categories?.length,
+      hasClickBanners: Array.isArray(clickBanners),
+      clickBannersLength: clickBanners?.length
     });
 
     // Log full data
@@ -34,7 +38,8 @@ const Home = ({ brands, featuredProducts, banners, categories }: HomeProps) => {
       brands,
       featuredProducts,
       banners,
-      categories
+      categories,
+      clickBanners
     });
 
     // Log sample items
@@ -78,6 +83,7 @@ const Home = ({ brands, featuredProducts, banners, categories }: HomeProps) => {
   return (
     <main>
       <Hero banners={banners} />
+      <ClickBanners banners={clickBanners} />
       <StoreTypes />
       <FeaturedProducts products={featuredProducts} />
       <Categories categories={categories} />

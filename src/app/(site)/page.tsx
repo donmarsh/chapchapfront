@@ -29,9 +29,9 @@ async function getHomeData() {
     }
 
     // Ensure all required arrays exist
-    const { brands, featuredProducts, banners, categories } = data;
+    const { brands, featuredProducts, topBanners,clickBanners, bottomBanners, categories } = data;
     if (!Array.isArray(brands) || !Array.isArray(featuredProducts) || 
-        !Array.isArray(banners) || !Array.isArray(categories)) {
+        !Array.isArray(topBanners) || !Array.isArray(categories)) {
     
       throw new Error('Missing required data arrays');
     }
@@ -45,16 +45,21 @@ async function getHomeData() {
 export default async function HomePage() {
   try {
     
-    const { brands, featuredProducts, banners, categories } = await getHomeData();
+    const { brands, featuredProducts, topBanners, clickBanners, bottomBanners, categories } = await getHomeData();
+    // Server-side logging with data validation
     
+
+    // Log sample items
+    
+
     return (
       <main>
         <Home 
           brands={brands}
           featuredProducts={featuredProducts}
-          banners={banners}
-          categories={categories}
-        />
+          banners={topBanners}
+          categories={categories} 
+          clickBanners={clickBanners}        />
       </main>
     );
   } catch (error) {
