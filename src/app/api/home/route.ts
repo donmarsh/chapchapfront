@@ -7,6 +7,7 @@ export async function GET() {
     
     // Fetch all data in parallel
     const [brandsResponse, featuredProductsResponse, topBannersResponse, clickBannersResponse,bottomBannersResponse, categoriesResponse] = await Promise.all([
+      
       fetch(`${API_URL}/brands?featured=true`),
       fetch(`${API_URL}/products/featured`),
       fetch(`${API_URL}/banners?banner_type=1`),
