@@ -8,47 +8,41 @@ interface Vehicle {
   id: string;
   make: string;
   model: string;
-  year: number;
+  registration_year: number;
   price: number;
-  registrationYear: number;
-  image: string;
+  currency: string;
   mileage: number;
-  fuelType: string;
+  fuel_type: string;
   transmission: string;
+  vehicle_images: {
+    id: number;
+    image_url: string;
+  }[];
 }
 
 const VehiclesPage = () => {
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
+  const [error, setError] = useState<string | null>(null);
   const searchParams = useSearchParams();
 
   useEffect(() => {
-    // TODO: Replace with actual API call
     const fetchVehicles = async () => {
       try {
-        // Simulated API response
+        setLoading(true);
+        setError(null);
         const response = await fetch("/api/vehicles");
+        
+        if (!response.ok) {
+          throw new Error('Failed to fetch vehicles');
+        }
+        
         const data = await response.json();
         setVehicles(data);
       } catch (error) {
         console.error("Error fetching vehicles:", error);
-        // Fallback to sample data for development
-        setVehicles([
-          {
-            id: "1",
-            make: "Toyota",
-            model: "Land Cruiser",
-            year: 2020,
-            price: 8500000,
-            registrationYear: 2020,
-            image: "/images/vehicles/land-cruiser.jpg",
-            mileage: 45000,
-            fuelType: "Diesel",
-            transmission: "Automatic"
-          },
-          // Add more sample vehicles as needed
-        ]);
+        setError(error instanceof Error ? error.message : 'Failed to fetch vehicles');
       } finally {
         setLoading(false);
       }
@@ -69,13 +63,12 @@ const VehiclesPage = () => {
     return (
       vehicle.make.toLowerCase().includes(searchLower) ||
       vehicle.model.toLowerCase().includes(searchLower) ||
-      vehicle.year.toString().includes(searchLower)
+      vehicle.registration_year.toString().includes(searchLower)
     );
   });
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    // Update URL with search query
     const url = new URL(window.location.href);
     url.searchParams.set("query", searchQuery);
     window.history.pushState({}, "", url);
@@ -85,6 +78,19 @@ const VehiclesPage = () => {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-orange"></div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="container mx-auto px-4 py-8">
+        <div className="text-center py-12">
+          <h3 className="text-xl font-semibold text-red-600 mb-2">
+            Error Loading Vehicles
+          </h3>
+          <p className="text-gray-600">{error}</p>
+        </div>
       </div>
     );
   }
@@ -130,7 +136,7 @@ const VehiclesPage = () => {
             <div className="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-300 group-hover:shadow-lg group-hover:-translate-y-1">
               <div className="relative h-48">
                 <Image
-                  src={vehicle.image}
+                  src={vehicle.vehicle_images?.[0]?.image_url ? `${process.env.NEXT_PUBLIC_API_URL}${vehicle.vehicle_images[0].image_url}` : '/placeholder-vehicle.jpg'}
                   alt={`${vehicle.make} ${vehicle.model}`}
                   fill
                   className="object-cover"
@@ -142,13 +148,12 @@ const VehiclesPage = () => {
                 </h3>
                 <div className="space-y-2">
                   <p className="text-xl font-bold text-orange">
-                    KES {vehicle.price.toLocaleString()}
+                    {vehicle.currency} {vehicle.price.toLocaleString()}
                   </p>
                   <div className="grid grid-cols-2 gap-2 text-sm text-gray-600">
-                    <p>Year: {vehicle.year}</p>
-                    <p>Registration: {vehicle.registrationYear}</p>
+                    <p>Registration: {vehicle.registration_year}</p>
                     <p>Mileage: {vehicle.mileage.toLocaleString()} km</p>
-                    <p>Fuel: {vehicle.fuelType}</p>
+                    <p>Fuel: {vehicle.fuel_type}</p>
                     <p>Transmission: {vehicle.transmission}</p>
                   </div>
                 </div>

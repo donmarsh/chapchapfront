@@ -1,4 +1,3 @@
-import logger from "@/utils/logger";
 import { NextResponse } from "next/server";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
@@ -8,7 +7,6 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const queryString = searchParams.toString();
     const url = `${API_URL}/products${queryString ? `?${queryString}` : ""}`;
-    logger.error(url);
 
     const response = await fetch(url, {
       headers: {
