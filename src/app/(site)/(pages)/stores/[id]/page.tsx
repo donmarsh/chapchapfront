@@ -1,9 +1,9 @@
 import React from "react";
+import VehicleProduct from "@/components/VehicleProduct";
 import StoreProducts from "@/components/StoreProducts";
 import { Store } from "@/types/store";
-import { Product } from "@/types/product";
 
-async function getStoreData(id: string): Promise<{ store: Store; products: Product[] }> {
+async function getStoreData(id: string) {
   try {
     // Fetch store details
     const host = process.env.NEXT_PUBLIC_HOST_URL;
@@ -17,24 +17,28 @@ async function getStoreData(id: string): Promise<{ store: Store; products: Produ
     }
 
     const store = await storeResponse.json();
-
-    // Fetch store products
-    const productsUrl = `${host}/api/products?store=${id}`;
-    const productsResponse = await fetch(`${productsUrl}`, {
+    console.log(store.product_categories.name);
+    // Determine the correct API endpoint based on store's product category
+    const apiUrl = store.product_categories.name.toLowerCase() === 'vehicles' 
+      ? `${process.env.NEXT_PUBLIC_API_URL}/vehicles?store_id=${id}`
+      : `${process.env.NEXT_PUBLIC_API_URL}/products?store=${id}`;
+    console.log(apiUrl);
+    const productsResponse = await fetch(apiUrl, {
       cache: 'no-store'
     });
 
     if (!productsResponse.ok) {
-      throw new Error(`Failed to fetch products: ${productsResponse.statusText}`);
+      throw new Error(`Failed to fetch data: ${productsResponse.statusText}`);
     }
 
-    const products = await productsResponse.json();
-
-   
-
-    return { store, products };
+    const data = await productsResponse.json();
+    
+    return { 
+      store, 
+      products: data,
+      productType: store.product_categories.name.toLowerCase()
+    };
   } catch (error) {
-   
     throw error;
   }
 }
@@ -42,11 +46,16 @@ async function getStoreData(id: string): Promise<{ store: Store; products: Produ
 export default async function StorePage({ params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params;
-    const { store, products } = await getStoreData(id);
+    const { store, products, productType } = await getStoreData(id);
 
     return (
-      <main>
-        <StoreProducts store={store} products={products} />
+      <main className="container mx-auto px-4 py-8">
+       
+        {productType === 'vehicles' ? (
+          <VehicleProduct store = {store} items={products} />
+        ) : (
+          <StoreProducts store={store} products={products} />
+        )}
       </main>
     );
   } catch (error) {
