@@ -16,7 +16,8 @@ interface Vehicle {
   transmission: string;
   color: string;
   engine_capacity: number;
-  features: Record<string, any>;
+  features: Record<string, boolean>;
+  description?: string;
   vehicle_images: {
     id: number;
     image_url: string;
@@ -37,6 +38,15 @@ const VehicleDetailsPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedImage, setSelectedImage] = useState(0);
+  const formatMoney = (value: number, currency: string = 'USD', locale: string = 'en-US'): string => {
+    const numberValue = typeof value === 'number' ? value : Number(value);
+    return numberValue.toLocaleString(locale, {
+      style: 'currency',
+      currency: currency,
+      maximumFractionDigits: 0,
+      useGrouping: true, // This enables commas (default is true)
+  });
+};
 
   useEffect(() => {
     const fetchVehicleDetails = async () => {
@@ -144,7 +154,7 @@ const VehicleDetailsPage = () => {
               {vehicle.make} {vehicle.model}
             </h1>
             <p className="text-2xl font-bold text-orange mb-6">
-              {vehicle.currency} {vehicle.price.toLocaleString()}
+              {(formatMoney(vehicle.price, vehicle.currency))}
             </p>
 
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
@@ -174,8 +184,37 @@ const VehicleDetailsPage = () => {
               </div>
             </div>
 
-            
+            {/* Vehicle Description Section */}
+            {vehicle.description && vehicle.description.trim() !== '' && (
+              <div className="mt-6 border-t pt-4">
+                <h2 className="text-xl font-bold text-gray-800 mb-3">Description</h2>
+                <p className="text-gray-700 whitespace-pre-line">{vehicle.description}</p>
+              </div>
+            )}
 
+            {/* Vehicle Features Section */}
+            {vehicle.features && (
+              <div className="mt-6 border-t pt-4">
+                <h2 className="text-xl font-bold text-gray-800 mb-3">Features</h2>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                  {Object.entries(vehicle.features)
+                    .filter(([_, value]) => value === true)
+                    .map(([key, _]) => (
+                      <div key={key} className="flex items-center gap-2">
+                        <svg className="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                        </svg>
+                        <span className="text-gray-700">
+                          {key.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')}
+                        </span>
+                      </div>
+                    ))}
+                </div>
+                {Object.entries(vehicle.features).filter(([_, value]) => value === true).length === 0 && (
+                  <p className="text-gray-500 italic">No additional features listed for this vehicle.</p>
+                )}
+              </div>
+            )}
             
           </div>
         </div>
