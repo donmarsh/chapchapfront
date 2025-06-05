@@ -4,10 +4,7 @@ import VehicleSingleItem from './VehicleSingleItem';
 import { Store } from "@/types/store";
 
 
-interface VehicleImage {
-    id: number;
-    image_url: string;
-}
+
 
 interface Vehicle {
     id: string;
@@ -19,7 +16,7 @@ interface Vehicle {
     mileage: number;
     fuel_type: string;
     transmission: string;
-    vehicle_images: VehicleImage[];
+    image_urls: string[];
 }
 
 interface VehicleProductProps {
@@ -38,7 +35,7 @@ const VehicleProduct: React.FC<VehicleProductProps> = ({ store, items }) => {
           <div className="w-32 h-32 relative rounded-lg overflow-hidden bg-gray-100">
             {store.logoUrl ? (
               <Image
-                src={`${process.env.NEXT_PUBLIC_API_URL}${store.logoUrl}`}
+                src={`${store.logoUrl}`}
                 alt={store.name}
                 fill
                 className="object-contain"

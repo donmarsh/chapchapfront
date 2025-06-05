@@ -14,10 +14,7 @@ interface Vehicle {
   mileage: number;
   fuel_type: string;
   transmission: string;
-  vehicle_images: {
-    id: number;
-    image_url: string;
-  }[];
+  image_urls: string[];
 }
 
 const VehiclesPage = () => {
@@ -39,6 +36,7 @@ const VehiclesPage = () => {
         }
         
         const data = await response.json();
+        console.log(data);
         setVehicles(data);
       } catch (error) {
         console.error("Error fetching vehicles:", error);
@@ -136,7 +134,7 @@ const VehiclesPage = () => {
             <div className="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-300 group-hover:shadow-lg group-hover:-translate-y-1">
               <div className="relative h-48">
                 <Image
-                  src={vehicle.vehicle_images?.[0]?.image_url ? `${process.env.NEXT_PUBLIC_API_URL}${vehicle.vehicle_images[0].image_url}` : '/placeholder-vehicle.jpg'}
+                  src={vehicle.image_urls && vehicle.image_urls.length > 0 ? `${vehicle.image_urls[0]}` : '/placeholder-vehicle.jpg'}
                   alt={`${vehicle.make} ${vehicle.model}`}
                   fill
                   className="object-cover"

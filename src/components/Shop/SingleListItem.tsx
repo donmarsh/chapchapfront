@@ -44,9 +44,9 @@ const SingleListItem = ({ item }: { item: Product }) => {
     <div className="group rounded-lg bg-white shadow-1">
       <div className="flex">
         <div className="shadow-list relative overflow-hidden flex items-center justify-center max-w-[270px] w-full sm:min-h-[270px] p-4">
-          {item.images?.[0]?.url ? (
+          {item.image_urls && item.image_urls.length > 0 ? (
             <Image 
-              src={`${API_URL}${item.images[0].url}`} 
+              src={`${item.image_urls[0]}`} 
               alt={item.name} 
               width={250} 
               height={250} 

@@ -21,7 +21,7 @@ const StoreProducts = ({ store, products }: StoreProductsProps) => {
           <div className="w-32 h-32 relative rounded-lg overflow-hidden bg-gray-100">
             {store.logoUrl ? (
               <Image
-                src={`${API_URL}${store.logoUrl}`}
+                src={`${store.logoUrl}`}
                 alt={store.name}
                 fill
                 className="object-contain"

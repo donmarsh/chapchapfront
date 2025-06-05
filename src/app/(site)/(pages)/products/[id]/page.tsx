@@ -24,6 +24,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
   const product = await getProduct(id);
   return (
     <div key={product.id} className="container mx-auto px-4 py-8">
+      {/* Removed Back Link */}
       <div className="bg-white rounded-lg shadow-md p-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Product Images */}

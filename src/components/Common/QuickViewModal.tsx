@@ -19,7 +19,6 @@ const QuickViewModal = () => {
 
   const dispatch = useDispatch<AppDispatch>();
   const product = useAppSelector((state) => state.quickViewReducer.value);
-  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
 
   const handlePreviewSlider = () => {
     dispatch(updateproductDetails(product));
@@ -92,8 +91,7 @@ const QuickViewModal = () => {
             <div className="max-w-[526px] w-full">
               <div className="flex gap-5">
                 <div className="flex flex-col gap-5">
-                  {product.images?.map((img, key) => (
-                    img.url && (
+                  {product.image_urls && product.image_urls.length > 0 && product.image_urls.map((img, key) => (
                       <button
                         onClick={() => setActivePreview(key)}
                         key={key}
@@ -102,14 +100,13 @@ const QuickViewModal = () => {
                         }`}
                       >
                         <Image
-                          src={`${API_URL}${img.url}`}
+                          src={`${img}`}
                           alt="thumbnail"
                           width={61}
                           height={61}
                           className="aspect-square"
                         />
                       </button>
-                    )
                   ))}
                 </div>
 
@@ -136,9 +133,9 @@ const QuickViewModal = () => {
                         />
                       </svg>
                     </button>
-                    {product.images[activePreview]?.url ? (
+                    {product.image_urls && product.image_urls.length > 0 && activePreview < product.image_urls.length ? (
                       <Image
-                        src={`${API_URL}${product.images[activePreview].url}`}
+                        src={`${product.image_urls[activePreview]}`}
                         alt="products-details"
                         width={400}
                         height={400}

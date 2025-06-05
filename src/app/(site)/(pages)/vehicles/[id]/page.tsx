@@ -18,10 +18,7 @@ interface Vehicle {
   engine_capacity: number;
   features: Record<string, boolean>;
   description?: string;
-  vehicle_images: {
-    id: number;
-    image_url: string;
-  }[];
+  image_urls: string[];
   stores: {
     id: string;
     name: string;
@@ -120,8 +117,8 @@ const VehicleDetailsPage = () => {
           <div className="mb-6">
             <div className="relative h-96 mb-4 rounded-lg overflow-hidden">
               <Image
-                src={vehicle.vehicle_images?.[selectedImage]?.image_url ? 
-                  `${process.env.NEXT_PUBLIC_API_URL}${vehicle.vehicle_images[selectedImage].image_url}` : 
+                src={vehicle.image_urls && vehicle.image_urls.length > 0 && selectedImage < vehicle.image_urls.length ? 
+                  `${vehicle.image_urls[selectedImage]}` : 
                   '/placeholder-vehicle.jpg'}
                 alt={`${vehicle.make} ${vehicle.model}`}
                 fill
@@ -129,22 +126,22 @@ const VehicleDetailsPage = () => {
               />
             </div>
             <div className="grid grid-cols-4 gap-2">
-              {vehicle.vehicle_images?.map((image, index) => (
+              {vehicle.image_urls && vehicle.image_urls.length > 0 ? vehicle.image_urls.map((image, index) => (
                 <button
-                  key={image.id}
+                  key={index}
                   onClick={() => setSelectedImage(index)}
                   className={`relative h-24 rounded-lg overflow-hidden ${
                     selectedImage === index ? "ring-2 ring-orange" : ""
                   }`}
                 >
                   <Image
-                    src={`${process.env.NEXT_PUBLIC_API_URL}${image.image_url}`}
+                    src={`${image}`}
                     alt={`${vehicle.make} ${vehicle.model} - Image ${index + 1}`}
                     fill
                     className="object-cover"
                   />
                 </button>
-              ))}
+              )) : null}
             </div>
           </div>
 

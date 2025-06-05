@@ -22,7 +22,7 @@ const SingleItem = ({ item }: SingleItemProps) => {
       <div className="w-full flex items-center gap-6">
         <div className="flex items-center justify-center rounded-[10px] bg-gray-3 max-w-[90px] w-full h-22.5">
           <Image 
-            src={item.images?.[0]?.url ? `${API_URL}${item.images[0].url}` : '/images/placeholder.png'} 
+            src={item.image_urls && item.image_urls.length > 0 ? `${item.image_urls[0]}` : '/images/placeholder.png'} 
             alt={item.name} 
             width={100} 
             height={100} 

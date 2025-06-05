@@ -30,9 +30,14 @@ const SingleItem = ({ item }: SingleItemProps) => {
     );
   };
 
-  // Get the current image URL
-  const currentImageUrl = item.images?.[activeImageIndex]?.url 
-    ? `${API_URL}${item.images[activeImageIndex].url}` 
+  // Use image_urls array for images, fallback to empty array if not present
+  const imageUrls: string[] = Array.isArray(item.image_urls) && item.image_urls.length > 0
+    ? item.image_urls
+    : [];
+
+  // Get the current image URL from image_urls, fallback to placeholder
+  const currentImageUrl = imageUrls[activeImageIndex]
+    ? imageUrls[activeImageIndex]
     : '/images/placeholder.png';
 
   return (
@@ -76,9 +81,9 @@ const SingleItem = ({ item }: SingleItemProps) => {
                 className="object-cover rounded-lg"
               />
             </div>
-            {item.images && item.images.length > 1 && (
+            {imageUrls.length > 1 && (
               <div className="flex gap-2">
-                {item.images.map((image, index) => (
+                {imageUrls.map((url, index) => (
                   <button
                     key={index}
                     onClick={() => setActiveImageIndex(index)}
@@ -87,7 +92,7 @@ const SingleItem = ({ item }: SingleItemProps) => {
                     }`}
                   >
                     <Image
-                      src={`${API_URL}${image.url}`}
+                      src={url}
                       alt={`${item.name} thumbnail ${index + 1}`}
                       fill
                       className="object-cover"

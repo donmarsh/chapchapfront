@@ -28,9 +28,6 @@ export type Product = {
     id: number;
     name: string;
   };
-  images: {
-    id: number;
-    url: string;
-  }[];
+  image_urls: string[];
   averageRating: number;
 }

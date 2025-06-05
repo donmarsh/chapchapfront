@@ -42,9 +42,9 @@ const SingleGridItem = ({ item }: { item: Product }) => {
   return (
     <div className="group">
       <div className="relative overflow-hidden flex items-center justify-center rounded-lg bg-white shadow-1 min-h-[270px] mb-4">
-        {item.images?.[0]?.url ? (
+        {item.image_urls && item.image_urls.length > 0 ? (
           <Image 
-            src={`${API_URL}${item.images[0].url}`} 
+            src={`${item.image_urls[0]}`} 
             alt={item.name} 
             width={250} 
             height={250} 

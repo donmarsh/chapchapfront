@@ -16,9 +16,9 @@ const ProductGallery = ({ product }: ProductGalleryProps) => {
   return (
     <div className="space-y-4">
       <div className="relative aspect-square rounded-lg overflow-hidden bg-gray-100">
-        {product.images?.[activeImageIndex]?.url ? (
+        {product.image_urls?.[activeImageIndex] ? (
           <Image
-            src={`${API_URL}${product.images[activeImageIndex].url}`}
+            src={`${product.image_urls[activeImageIndex]}`}
             alt={product.name}
             fill
             className="object-contain"
@@ -32,9 +32,9 @@ const ProductGallery = ({ product }: ProductGalleryProps) => {
       </div>
       
       {/* Thumbnails */}
-      {product.images && product.images.length > 1 && (
+      {product.image_urls && product.image_urls.length > 1 && (
         <div className="grid grid-cols-4 gap-4">
-          {product.images.map((image, index) => (
+          {product.image_urls.map((image, index) => (
             <button
               key={index}
               onClick={() => setActiveImageIndex(index)}
@@ -44,7 +44,7 @@ const ProductGallery = ({ product }: ProductGalleryProps) => {
               type="button"
             >
               <Image
-                src={`${API_URL}${image.url}`}
+                src={`${image}`}
                 alt={`${product.name} - Image ${index + 1}`}
                 fill
                 className="object-contain"

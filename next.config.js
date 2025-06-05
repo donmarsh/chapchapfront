@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     images: {
-        domains: ['localhost','chapchap.marshsoft.org'],
+        domains: ['localhost','chapchap.marshsoft.org','chapchap.b-cdn.net'],
     },
     logging: {
         fetches: {

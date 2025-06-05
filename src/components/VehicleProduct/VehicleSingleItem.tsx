@@ -1,12 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-
-interface VehicleImage {
-    id: number;
-    image_url: string;
-}
-
 interface Vehicle {
     id: string;
     make: string;
@@ -17,7 +11,7 @@ interface Vehicle {
     mileage: number;
     fuel_type: string;
     transmission: string;
-    vehicle_images: VehicleImage[];
+    image_urls: string[];
 }
 
 interface VehicleSingleItemProps {
@@ -26,7 +20,7 @@ interface VehicleSingleItemProps {
 
 const VehicleSingleItem: React.FC<VehicleSingleItemProps> = ({ item }) => {
     console.log(JSON.stringify(item));
-    const imageUrl = item.vehicle_images?.[0]?.image_url;
+    const imageUrl = item.image_urls[0];
     console.log(imageUrl);
 
     return (
@@ -37,7 +31,7 @@ const VehicleSingleItem: React.FC<VehicleSingleItemProps> = ({ item }) => {
             <div className="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-300 group-hover:shadow-lg group-hover:-translate-y-1">
                 <div className="relative h-48">
                     <Image
-                        src={imageUrl ? `${process.env.NEXT_PUBLIC_API_URL}${imageUrl}` : '/placeholder-vehicle.jpg'}
+                        src={imageUrl ? `${imageUrl}` : '/placeholder-vehicle.jpg'}
                         alt={`${item.make} ${item.model}`}
                         fill
                         className="object-cover"

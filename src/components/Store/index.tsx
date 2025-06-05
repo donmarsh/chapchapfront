@@ -10,7 +10,7 @@ const StoreItem = ({ store }: { store: Store }) => {
   return (
     <div className="group bg-gray-100 rounded-lg shadow-md p-4">
       <div className="relative overflow-hidden flex items-center justify-center rounded-lg bg-white shadow-1 min-h-[270px] mb-4">
-        <Image src={`${API_URL}${store.logoUrl}`} alt={store.name} width={250} height={250} />
+        <Image src={`${store.logoUrl}`} alt={store.name} width={250} height={250} />
       </div>
 
       <h3 className="font-medium text-dark ease-out duration-200 hover:text-blue mb-1.5">{store.name}</h3>
