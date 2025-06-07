@@ -3,7 +3,8 @@ export interface Store {
   name: string;
   description?: string;
   logoUrl?: string;
-  phone?: string;
+  banner_url?: string;
+  telephone?: string;
   email?: string;
   address?: string;
   created_at: string;

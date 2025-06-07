@@ -6,6 +6,7 @@ import { Product } from "@/types/product";
 import { useModalContext } from "@/app/context/QuickViewModalContext";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
+import { getImageUrl } from "@/utils/bunny-utils";
 import { addItemToCart } from "@/redux/features/cart-slice";
 import { addItemToWishlist } from "@/redux/features/wishlist-slice";
 import { updateQuickView } from "@/redux/features/quickView-slice";
@@ -26,7 +27,7 @@ const ProductSingleItem = ({ item }: ProductSingleItemProps) => {
   const handleAddToCart = () => {
     dispatch(
       addItemToCart({
-        ... item,
+        ...item,
         quantity: 1,
       })
     );
@@ -48,10 +49,14 @@ const ProductSingleItem = ({ item }: ProductSingleItemProps) => {
         <div className="relative aspect-square overflow-hidden">
           {item.image_urls && item.image_urls.length > 0 && item.image_urls[0] ? (
             <Image
-              src={item.image_urls[0]}
-              alt={item.name}
+              src={getImageUrl(item.image_urls[0], 400, 400)}
+              alt={item.name || 'Product image'}
               fill
               className="object-cover group-hover:scale-110 transition-transform duration-300"
+              sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              priority={false}
+              loading="lazy"
+              quality={80}
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center bg-gray-100 text-gray-400">
@@ -63,6 +68,7 @@ const ProductSingleItem = ({ item }: ProductSingleItemProps) => {
           <button
             onClick={handleQuickView}
             className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            aria-label="Quick view"
           >
             <svg
               className="w-5 h-5 text-gray-600"
@@ -125,6 +131,7 @@ const ProductSingleItem = ({ item }: ProductSingleItemProps) => {
           <button
             onClick={handleAddToWishlist}
             className="w-10 h-10 rounded border border-gray-300 flex items-center justify-center hover:border-blue hover:text-blue transition-colors"
+            aria-label="Add to wishlist"
           >
             <svg
               className="w-5 h-5"

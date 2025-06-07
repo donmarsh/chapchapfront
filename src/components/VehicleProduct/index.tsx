@@ -25,7 +25,6 @@ interface VehicleProductProps {
 }
 
 const VehicleProduct: React.FC<VehicleProductProps> = ({ store, items }) => {
-    console.log(items);
     return (
         <div className="container mx-auto pt-30 px-4 py-8">
       {/* Store Details Section */}
@@ -54,7 +53,7 @@ const VehicleProduct: React.FC<VehicleProductProps> = ({ store, items }) => {
               <p className="text-gray-600 mb-4">{store.description}</p>
             )}
             <div className="flex flex-wrap gap-4 justify-center md:justify-start">
-              {store.phone && (
+              {store.telephone && (
                 <div className="flex items-center gap-2">
                   <svg
                     className="w-5 h-5 text-gray-600"
@@ -69,7 +68,7 @@ const VehicleProduct: React.FC<VehicleProductProps> = ({ store, items }) => {
                       d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
                     />
                   </svg>
-                  <span className="text-gray-600">{store.phone}</span>
+                  <span className="text-gray-600">{store.telephone}</span>
                 </div>
               )}
               {store.email && (

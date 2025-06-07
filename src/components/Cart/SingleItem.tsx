@@ -47,7 +47,7 @@ const SingleItem = ({ item }: SingleItemProps) => {
               <Image 
                 width={200} 
                 height={200} 
-                src={item.image_urls?.[0] ? `${API_URL}${item.image_urls[0]}` : '/images/placeholder.png'} 
+                src={item.image_urls?.[0] ? `${item.image_urls[0]}` : '/images/placeholder.png'} 
                 alt="product" 
               />
             </div>

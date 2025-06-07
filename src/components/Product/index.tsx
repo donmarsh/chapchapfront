@@ -10,8 +10,7 @@ import { updateproductDetails } from "@/redux/features/product-details";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
 import Link from "next/link";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+import { getImageUrl } from "@/utils/bunny-utils";
 
 const ProductView = ({ item }: { item: Product }) => {
   const { openModal } = useModalContext();
@@ -46,8 +45,8 @@ const ProductView = ({ item }: { item: Product }) => {
     dispatch(updateproductDetails({ ...item }));
   };
 
-  // Get the first image URL
-  const firstImageUrl = item.image_urls?.[0] ? `${item.image_urls[0]}` : '/images/placeholder.png';
+  // Get the first image URL with BunnyCDN optimization
+  const firstImageUrl = item.image_urls?.[0] ? getImageUrl(item.image_urls[0], 250, 250) : '/images/placeholder.png';
 
   return (
     <div className="group">

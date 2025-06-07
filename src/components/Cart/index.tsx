@@ -30,7 +30,7 @@ const Cart = () => {
           <div className="max-w-[1170px] w-full mx-auto px-4 sm:px-8 xl:px-0">
             <div className="flex flex-wrap items-center justify-between gap-5 mb-7.5">
               <h2 className="font-medium text-dark text-2xl">Your Cart</h2>
-              <button 
+              <button
                 onClick={handleClearCart}
                 className="text-blue hover:text-blue-dark transition-colors"
               >
@@ -39,7 +39,8 @@ const Cart = () => {
             </div>
 
             <div className="bg-white rounded-[10px] shadow-1">
-              <div className="w-full overflow-x-auto">
+              {/* Table header: hide on mobile */}
+              <div className="w-full overflow-x-auto hidden md:block">
                 <div className="min-w-[1170px]">
                   {/* <!-- table header --> */}
                   <div className="flex items-center py-5.5 px-7.5">
@@ -70,6 +71,13 @@ const Cart = () => {
                       <SingleItem item={item} key={key} />
                     ))}
                 </div>
+              </div>
+              {/* Mobile-friendly cart list */}
+              <div className="block md:hidden">
+                {cartItems.length > 0 &&
+                  cartItems.map((item, key) => (
+                    <SingleItem item={item} key={key} />
+                  ))}
               </div>
             </div>
 
@@ -114,8 +122,6 @@ const Cart = () => {
             </div>
 
             <p className="pb-6">Your cart is empty!</p>
-
-           
           </div>
         </>
       )}

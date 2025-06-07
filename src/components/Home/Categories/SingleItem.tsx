@@ -1,6 +1,7 @@
 import { Category } from "@/types/category";
 import React from "react";
 import Image from "next/image";
+import { getImageUrl } from "@/utils/bunny-utils";
 
 const SingleItem = ({ item }: { item: Category }) => {
   return (
@@ -9,7 +10,7 @@ const SingleItem = ({ item }: { item: Category }) => {
         {item.image_url ? (
           <div className="relative w-[60px] h-[60px] sm:w-[70px] sm:h-[70px]">
             <Image 
-              src={`${process.env.NEXT_PUBLIC_API_URL}${item.image_url}`} 
+              src={getImageUrl(item.image_url || '', 70, 70)} 
               alt={item.name || "Category"} 
               fill
               className="object-contain"
