@@ -1,6 +1,7 @@
 import { Brand } from "@/types/brand";
 import React from "react";
 import Image from "next/image";
+import { getImageUrl } from "@/utils/bunny-utils";
 
 const SingleItem = ({ item }: { item: Brand }) => {
   return (
@@ -9,7 +10,7 @@ const SingleItem = ({ item }: { item: Brand }) => {
         {item.logo ? (
           <div className="relative w-[60px] h-[60px] sm:w-[70px] sm:h-[70px]">
             <Image 
-              src={`${process.env.NEXT_PUBLIC_API_URL}${item.logo}`} 
+              src={getImageUrl(item.logo)} 
               alt={item.name} 
               fill
               className="object-contain"
