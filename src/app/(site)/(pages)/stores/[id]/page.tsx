@@ -1,5 +1,6 @@
 import React from "react";
 import VehicleProduct from "@/components/VehicleProduct";
+import ListingProduct from "@/components/ListingProduct";
 import StoreProducts from "@/components/StoreProducts";
 import { Store } from "@/types/store";
 
@@ -19,9 +20,16 @@ async function getStoreData(id: string) {
     const store = await storeResponse.json();
     console.log(store.product_categories.name);
     // Determine the correct API endpoint based on store's product category
-    const apiUrl = store.product_categories.name.toLowerCase() === 'vehicles' 
-      ? `${process.env.NEXT_PUBLIC_API_URL}/vehicles?store_id=${id}`
-      : `${process.env.NEXT_PUBLIC_API_URL}/products?store=${id}`;
+    const productCategory = store.product_categories.name.toLowerCase();
+    let apiUrl;
+    
+    if (productCategory === 'vehicles') {
+      apiUrl = `${process.env.NEXT_PUBLIC_API_URL}/vehicles?store_id=${id}`;
+    } else if (productCategory === 'real estate' || productCategory === 'properties') {
+      apiUrl = `${process.env.NEXT_PUBLIC_API_URL}/listings?store_id=${id}`;
+    } else {
+      apiUrl = `${process.env.NEXT_PUBLIC_API_URL}/products?store=${id}`;
+    }
     console.log(apiUrl);
     const productsResponse = await fetch(apiUrl, {
       cache: 'no-store'
@@ -31,8 +39,11 @@ async function getStoreData(id: string) {
       throw new Error(`Failed to fetch data: ${productsResponse.statusText}`);
     }
 
-    const data = await productsResponse.json();
-    
+    var data = await productsResponse.json();
+    if(productCategory=='real estate' || productCategory=='properties') {
+      data = data.data;
+    }
+    console.log(data);
     return { 
       store, 
       products: data,
@@ -47,12 +58,13 @@ export default async function StorePage({ params }: { params: Promise<{ id: stri
   try {
     const { id } = await params;
     const { store, products, productType } = await getStoreData(id);
-
+    console  
     return (
       <main className="container mx-auto px-4 py-8">
-       
         {productType === 'vehicles' ? (
-          <VehicleProduct store = {store} items={products} />
+          <VehicleProduct store={store} items={products} />
+        ) : productType === 'real estate' ? (
+          <ListingProduct store={store} items={products} />
         ) : (
           <StoreProducts store={store} products={products} />
         )}
