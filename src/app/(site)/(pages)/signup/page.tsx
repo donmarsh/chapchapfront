@@ -1,4 +1,4 @@
-import Signup from "@/components/Auth/SignUp";
+import Signup from "@/components/Auth/Signup";
 import React from "react";
 
 import { Metadata } from "next";
