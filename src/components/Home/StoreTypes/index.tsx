@@ -11,7 +11,7 @@ const storeTypes = [
   },
   {
     label: "Restaurants",
-    href: "/stores?category=restaurants",
+    href: "/restaurants",
     icon: (
       <svg width="40" height="40" fill="none" viewBox="0 0 24 24" stroke="#1a1a1a"><path d="M8 2v8M8 12v8" strokeWidth="2" strokeLinecap="round"/><path d="M6 2v8M6 12v8" strokeWidth="2" strokeLinecap="round"/><path d="M18 2c-1.104 0-2 .896-2 2 0 1.657 2 3 2 5v11" strokeWidth="2" strokeLinecap="round"/></svg>
     ),
