@@ -66,20 +66,20 @@ const ClickBanners: React.FC<ClickBannersProps> = ({ banners }) => {
       {/* Scrollable Banners */}
       <div
         ref={scrollRef}
-        className="flex overflow-x-auto no-scrollbar scroll-smooth gap-5 px-8"
+        className="flex overflow-x-auto no-scrollbar scroll-smooth gap-3 px-0"
         style={{ scrollBehavior: "smooth" }}
       >
         {banners.map((banner, idx) => (
           <Link
             href={banner.url}
             key={banner.id}
-            className="flex-shrink-0 w-[220px] h-[220px] bg-white flex items-center justify-center relative group shadow-md hover:shadow-lg transition-shadow duration-300 rounded-2xl"
+            className="flex-shrink-0 w-[200px] h-[200px] bg-white flex items-center justify-center relative group shadow-md hover:shadow-lg transition-shadow duration-300 rounded-2xl"
           >
             <Image
                 src={banner.imageUrl ?  `${API_URL}${banner.imageUrl}` : '/images/placeholder.png'} 
                 alt={banner.description}
-              width={220}
-              height={220}
+              width={200}
+              height={200}
               className="object-cover w-[220px] h-[220px] rounded-2xl"
             />
           </Link>

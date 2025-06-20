@@ -45,7 +45,7 @@ const StoresPage = () => {
   if (error) return <div>Error: {error}</div>;
 
   return (
-    <div className="max-w-[1170px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div className="max-w-[1170px] mx-auto px-4 sm:px-4 lg:px-4 py-6">
       <button
         onClick={() => router.back()}
         className="mb-4 text-orange hover:text-orange-dark font-medium flex items-center"
@@ -56,7 +56,7 @@ const StoresPage = () => {
         Back
       </button>
       <h1 className="text-3xl font-bold mb-6">Stores</h1>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-2">
         {stores.map((store) => (
           <StoreItem key={store.id} store={store} />
         ))}

@@ -50,8 +50,8 @@ const ProductItem = ({ item }: { item: Product }) => {
   const firstImageUrl = item.image_urls && item.image_urls.length > 0 ? `${item.image_urls[0]}` : '/images/placeholder.png';
 
   return (
-    <div className="group">
-      <div className="relative overflow-hidden flex items-center justify-center rounded-lg bg-[#F6F7FB] min-h-[270px] mb-4">
+    <div className="group border-2 border-solid border-orange rounded-lg ">
+      <div className="relative overflow-hidden flex items-center justify-center m-2 rounded-lg bg-[#F6F7FB] min-h-[270px] mb-4">
         <Link href={`/products/${item.id}`}>
           <Image 
             src={firstImageUrl} 
@@ -127,7 +127,7 @@ const ProductItem = ({ item }: { item: Product }) => {
         </div>
       </div>
 
-      <div className="flex items-center gap-2.5 mb-2">
+      <div className="flex items-center gap-2.5 mb-2 ml-1.5">
         <div className="flex items-center gap-1">
           <Image
             src="/images/icons/icon-star.svg"
@@ -166,14 +166,14 @@ const ProductItem = ({ item }: { item: Product }) => {
       </div>
 
       <h3
-        className="font-medium text-dark ease-out duration-200 hover:text-blue mb-1.5"
+        className="font-medium text-dark ease-out duration-200 hover:text-blue mb-1.5 ml-1.5"
         onClick={() => handleProductDetails()}
       >
         <Link href={`/products/${item.id}`}> {item.name} </Link>
       </h3>
 
       <span className="flex items-center gap-2 font-medium text-lg">
-        <span className="text-dark">KES {item.net_price}</span>
+        <span className="text-orange ml-1.5">KES {item.net_price}</span>
         <span className="text-dark-4 line-through">KES {item.gross_price}</span>
       </span>
     </div>

@@ -88,11 +88,11 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed left-0 top-0 w-full z-9999 bg-orange transition-all ease-in-out duration-300 ${
+      className={`fixed left-0 top-0 w-full z-9999 bg-white transition-all ease-in-out duration-300 ${
         stickyMenu && "shadow"
-      }`}
+      }` } style={{ background: '#d2d2da' }}
     >
-      <div className="max-w-[1170px] mx-auto px-4 sm:px-7.5 xl:px-0">
+      <div className="max-w-full mx-auto px-4 sm:px-7.5 xl:px-0">
         {/* <!-- header top start --> */}
         <div
           className={`flex flex-col lg:flex-row gap-5 items-end lg:items-center xl:justify-between ease-out duration-200 ${
@@ -100,14 +100,14 @@ const Header = () => {
           }`}
         >
           {/* <!-- header top left --> */}
-          <div className="xl:w-auto w-full flex flex-col sm:flex-row sm:justify-between sm:items-center gap-5 sm:gap-10">
+          <div className="xl:w-auto w-full plflex flex-col pl-8 sm:flex-row sm:justify-between sm:items-center gap-5 sm:gap-10">
             <div className="flex items-center justify-between gap-4">
               <Link className="flex-shrink-0" href="/">
                 <Image
-                  src="/images/logo/logo-chapchap-white.png"
+                  src="/images/logo/chapchaplogored.png"
                   alt="Logo"
-                  width={110}
-                  height={18}
+                  width={175}
+                  height={20}
                 />
               </Link>
 
@@ -165,7 +165,7 @@ const Header = () => {
               href={`${process.env.NEXT_PUBLIC_MERCHANT_URL}/merchant/auth/signup`}
               target="_blank" 
               rel="noopener noreferrer" 
-              className="flex items-center gap-2 px-4 py-2 bg-white text-orange rounded-full hover:bg-gray-100 transition-all shadow-md hover:shadow-lg"
+              className="flex items-center gap-2 px-4 py-2 bg-white text-red rounded-full hover:bg-gray-100 transition-all shadow-md hover:shadow-lg"
             >
               <svg 
                 width="20" 
@@ -214,7 +214,7 @@ const Header = () => {
                     </button>
                     {showDropdown && (
                       <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-10">
-                        <Link href="/profile" className="block px-4 py-2 text-sm text-gray-700 hover:bg-orange hover:text-white">
+                        <Link href="/profile" className="block px-4 py-2 text-sm text-gray-700 hover:bg-red hover:text-white">
                           Profile
                         </Link>
                         <button
@@ -224,7 +224,7 @@ const Header = () => {
                             setShowDropdown(false);
                             router.push('/');
                           }}
-                          className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-orange hover:text-white"
+                          className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-red hover:text-white"
                         >
                           Logout
                         </button>
@@ -286,7 +286,7 @@ const Header = () => {
                 </Link>
                 <button
                   onClick={handleOpenCartModal}
-                  className="flex items-center gap-2.5"
+                  className="flex items-center gap-2.5 pr-8"
                 >
                   <span className="inline-block relative">
                     <svg
@@ -316,7 +316,7 @@ const Header = () => {
                       />
                     </svg>
 
-                    <span className="flex items-center justify-center font-medium text-2xs absolute -right-2 -top-2.5 bg-orange w-4.5 h-4.5 rounded-full text-white">
+                    <span className="flex items-center justify-center font-medium text-2xs absolute -right-2 -top-2.5 bg-red w-4.5 h-4.5 rounded-full text-white">
                       {product.length}
                     </span>
                   </span>

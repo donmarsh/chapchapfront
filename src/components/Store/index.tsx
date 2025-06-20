@@ -8,8 +8,8 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
 
 const StoreItem = ({ store }: { store: Store }) => {
   return (
-    <div className="group bg-gray-100 rounded-lg shadow-md p-4">
-      <div className="relative overflow-hidden flex items-center justify-center rounded-lg bg-white shadow-1 min-h-[270px] mb-4">
+    <div className="group bg-gray-100 rounded-lg shadow-md p-2 m-1">
+      <div className="relative overflow-hidden flex items-center justify-center rounded-lg bg-white shadow-1 min-h-[270px] mb-2">
         <Image src={`${store.logoUrl}`} alt={store.name} width={250} height={250} />
       </div>
 

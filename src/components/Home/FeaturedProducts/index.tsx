@@ -61,7 +61,7 @@ const FeaturedProducts = ({ products = [] }: FeaturedProductsProps) => {
           
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-7.5 gap-y-9">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4 gap-x-2 gap-y-2 border-solid">
           {products.map((product) => (
             <ProductItem item={product} key={product.id} />
           ))}

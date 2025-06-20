@@ -34,7 +34,7 @@ const defaultBanners = [
 const HeroCarousel = ({ banners = defaultBanners }: HeroCarouselProps) => {
   if (!banners || banners.length === 0) {
     return (
-      <div className="w-full h-[200px] md:h-[300px] lg:h-[400px] bg-white flex items-center justify-center">
+      <div className="w-full h-[100px] md:h-[150px] lg:h-[200px] bg-white flex items-center justify-center">
         <div className="text-center">
           <h2 className="text-xl md:text-2xl font-bold text-gray-600 mb-2">Welcome to ChapChap Mall</h2>
           <p className="text-sm md:text-base text-gray-500">Your one-stop shopping destination</p>
@@ -44,7 +44,7 @@ const HeroCarousel = ({ banners = defaultBanners }: HeroCarouselProps) => {
   }
 
   return (
-    <div className="w-full h-[200px] md:h-[300px] lg:h-[400px]">
+    <div className="w-full h-[100px] md:h-[150px] lg:h-[200px]">
       <Swiper
         modules={[Navigation, Pagination, Autoplay]}
         spaceBetween={0}

@@ -16,7 +16,7 @@ const storeTypes = [
   {
     label: "Services",
     href: "/stores?category=services",
-    icon: "/images/categories/services.svg",
+    icon: "/images/categories/repair-services.svg",
   },
   {
     label: "Vehicles",
@@ -37,17 +37,17 @@ const storeTypes = [
 
 const StoreTypes = () => {
   return (
-    <div className="max-w-[1170px] w-full mx-auto px-4 sm:px-8 xl:px-0">
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 justify-center items-center py-6">
+    <div className="max-w-[1170px] w-full mx-auto px-2 sm:px-4 xl:px-0">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 justify-center items-center py-1" >
         {storeTypes.map((type) => (
           <Link
             key={type.label}
             href={type.href}
             className="flex flex-col items-center rounded-lg p-6 shadow hover:brightness-95 transition cursor-pointer w-full"
-            style={{ background: '#D9D9D9' }}
+            style={{ background: '#cdcdcd' }}
           >
             <Image src={type.icon} alt={type.label} width={48} height={48} />
-            <span className="font-semibold text-lg text-center" style={{ color: '#1a1a1a' }}>{type.label}</span>
+            <span className="font-semibold text-lg text-center text-orange" >{type.label}</span>
           </Link>
         ))}
       </div>
