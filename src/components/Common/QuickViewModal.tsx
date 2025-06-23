@@ -10,6 +10,29 @@ import { usePreviewSlider } from "@/app/context/PreviewSliderContext";
 import { resetQuickView } from "@/redux/features/quickView-slice";
 import { updateproductDetails } from "@/redux/features/product-details";
 import { Product } from "@/types/product";
+import { FoodItem } from "@/types/FoodItem";
+import { getImageUrl } from "@/utils/bunny-utils";
+
+// Type guard to check if an item is a Product
+const isProduct = (item: Product | FoodItem): item is Product => {
+  return 'image_urls' in item;
+};
+
+// Type guard to check if an item is a FoodItem
+const isFoodItem = (item: Product | FoodItem): item is FoodItem => {
+  return 'image_url' in item;
+};
+
+// Helper function to get images array from either product or food item
+// Uses Bunny CDN utility to process the image URLs
+const getImages = (item: Product | FoodItem): string[] => {
+  if (isProduct(item) && item.image_urls && item.image_urls.length > 0) {
+    return item.image_urls.map(url => getImageUrl(url));
+  } else if (isFoodItem(item) && item.image_url) {
+    return [getImageUrl(item.image_url)];
+  }
+  return [];
+};
 
 const QuickViewModal = () => {
   const { isModalOpen, closeModal } = useModalContext();
@@ -91,22 +114,23 @@ const QuickViewModal = () => {
             <div className="max-w-[526px] w-full">
               <div className="flex gap-5">
                 <div className="flex flex-col gap-5">
-                  {product.image_urls && product.image_urls.length > 0 && product.image_urls.map((img, key) => (
-                      <button
-                        onClick={() => setActivePreview(key)}
-                        key={key}
-                        className={`flex items-center justify-center w-20 h-20 overflow-hidden rounded-lg bg-gray-1 ease-out duration-200 hover:border-2 hover:border-blue ${
-                          activePreview === key && "border-2 border-blue"
-                        }`}
-                      >
-                        <Image
-                          src={`${img}`}
-                          alt="thumbnail"
-                          width={61}
-                          height={61}
-                          className="aspect-square"
-                        />
-                      </button>
+                  {/* Render thumbnails using helper function */}
+                  {getImages(product).map((img, key) => (
+                    <button
+                      onClick={() => setActivePreview(key)}
+                      key={key}
+                      className={`flex items-center justify-center w-20 h-20 overflow-hidden rounded-lg bg-gray-1 ease-out duration-200 hover:border-2 hover:border-blue ${
+                        activePreview === key && "border-2 border-blue"
+                      }`}
+                    >
+                      <Image
+                        src={img} 
+                        alt="thumbnail"
+                        width={61}
+                        height={61}
+                        className="aspect-square"
+                      />
+                    </button>
                   ))}
                 </div>
 
@@ -133,9 +157,9 @@ const QuickViewModal = () => {
                         />
                       </svg>
                     </button>
-                    {product.image_urls && product.image_urls.length > 0 && activePreview < product.image_urls.length ? (
+                    {getImages(product).length > 0 && activePreview < getImages(product).length ? (
                       <Image
-                        src={`${product.image_urls[activePreview]}`}
+                        src={getImages(product)[activePreview]}
                         alt="products-details"
                         width={400}
                         height={400}
@@ -151,7 +175,7 @@ const QuickViewModal = () => {
             </div>
 
             <div className="max-w-[445px] w-full">
-              {product.discount > 0 && (
+              {product.discount && product.discount > 0 && (
                 <span className="inline-block text-custom-xs font-medium text-white py-1 px-3 bg-green mb-6.5">
                   {product.discount_type === 'percentage' ? (
                     `SALE ${product.discount}% OFF`
