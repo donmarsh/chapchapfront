@@ -3,24 +3,14 @@ import React from "react";
 import Image from "next/image";
 import { Store } from "@/types/store";
 import FoodSingleItem from "./FoodSingleItem";
+import { FoodItem } from "@/types/FoodItem";
 
 export interface FoodSection {
   id: number;
   name: string;
 }
 
-export interface FoodItem {
-  id: number;
-  name: string;
-  description: string;
-  price: number;
-  image_url?: string;
-  section_id?: number;
-  food_sections: {
-    id: number;
-    name: string;
-  };
-}
+
 
 interface StoreFoodsProps {
   store: Store;

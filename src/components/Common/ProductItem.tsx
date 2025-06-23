@@ -50,8 +50,8 @@ const ProductItem = ({ item }: { item: Product }) => {
   const firstImageUrl = item.image_urls && item.image_urls.length > 0 ? `${item.image_urls[0]}` : '/images/placeholder.png';
 
   return (
-    <div className="group border-2 border-solid border-orange rounded-lg ">
-      <div className="relative overflow-hidden flex items-center justify-center m-2 rounded-lg bg-[#F6F7FB] min-h-[270px] mb-4">
+    <div className="group border-2 border-solid border-orange rounded-lg">
+      <div className="relative overflow-hidden flex items-center justify-center rounded-lg min-w-[250px] min-h-[250px]">
         <Link href={`/products/${item.id}`}>
           <Image 
             src={firstImageUrl} 

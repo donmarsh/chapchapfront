@@ -256,7 +256,7 @@ const Header = () => {
                       </svg>
 
                       <div>
-                        <p className="font-medium text-custom-sm text-dark">
+                        <p className="font-medium text-custom-sm text-red">
                           Sign In
                         </p>
                       </div>
@@ -279,7 +279,7 @@ const Header = () => {
                   </svg>
 
                   <div>
-                    <p className="font-medium text-custom-sm text-dark">
+                    <p className="font-medium text-custom-sm text-red">
                       WishList
                     </p>
                   </div>
@@ -322,10 +322,10 @@ const Header = () => {
                   </span>
 
                   <div>
-                    <span className="block text-2xs text-dark uppercase">
+                    <span className="block text-2xs text-red uppercase">
                       cart
                     </span>
-                    <p className="font-medium text-custom-sm text-dark">
+                    <p className="font-medium text-custom-sm text-red">
                       KES {totalPrice}
                     </p>
                   </div>

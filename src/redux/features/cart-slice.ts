@@ -1,9 +1,12 @@
 import { createSelector, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { RootState } from "../store";
 import { Product } from "@/types/product";
+import { FoodItem } from "@/types/FoodItem";
+
+type CartItem = (Product & { quantity: number }) | (FoodItem & { quantity: number });
 
 type InitialState = {
-  items: Product[];
+  items: CartItem[];
 };
 
 const initialState: InitialState = {
@@ -14,9 +17,8 @@ export const cart = createSlice({
   name: "cart",
   initialState,
   reducers: {
-    addItemToCart: (state, action: PayloadAction<Product>) => {
+    addItemToCart: (state, action: PayloadAction<CartItem>) => {
       const existingItem = state.items.find((item) => item.id === action.payload.id);
-
       if (existingItem) {
         existingItem.quantity = (existingItem.quantity || 0) + 1;
       } else {
@@ -36,7 +38,6 @@ export const cart = createSlice({
     ) => {
       const { id, quantity } = action.payload;
       const existingItem = state.items.find((item) => item.id === id);
-
       if (existingItem) {
         existingItem.quantity = quantity;
       }
@@ -51,7 +52,14 @@ export const selectCartItems = (state: RootState) => state.cartReducer.items;
 
 export const selectTotalPrice = createSelector([selectCartItems], (items) => {
   return items.reduce((total, item) => {
-    const price = item.discount > 0 ? item.net_price : item.gross_price;
+    let price = 0;
+    if ("discount" in item && item.discount && item.discount > 0 && item.net_price !== undefined) {
+      price = item.net_price!;
+    } else if ("gross_price" in item && item.gross_price !== undefined) {
+      price = item.gross_price!;
+    } else if ("price" in item && item.price !== undefined) {
+      price = Number(item.price);
+    }
     return total + price * (item.quantity || 1);
   }, 0);
 });

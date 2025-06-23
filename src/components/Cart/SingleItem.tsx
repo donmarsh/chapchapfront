@@ -6,16 +6,44 @@ import {
   updateCartItemQuantity,
 } from "@/redux/features/cart-slice";
 import { Product } from "@/types/product";
+import { FoodItem } from "@/types/FoodItem";
 import Image from "next/image";
 
-interface SingleItemProps {
-  item: Product;
-}
+// Accepts either a Product or a FoodItem
+type SingleItemProps = {
+  item: Product | FoodItem;
+};
+
+const getImageUrl = (item: Product | FoodItem) => {
+  if ("image_urls" in item && item.image_urls?.length) {
+    return item.image_urls[0];
+  }
+  if ("image_url" in item && item.image_url) {
+    return item.image_url;
+  }
+  return "/images/placeholder.png";
+};
+
+const getDisplayPrice = (item: Product | FoodItem) => {
+  if ("discount" in item && item.discount && item.discount > 0 && item.net_price !== undefined) {
+    return item.net_price;
+  }
+  if ("gross_price" in item && item.gross_price !== undefined) {
+    return item.gross_price;
+  }
+  if ("price" in item && item.price !== undefined) {
+    return Number(item.price);
+  }
+  return 0;
+};
+
+const getQuantity = (item: Product | FoodItem) => {
+  return item.quantity ?? 1;
+};
 
 const SingleItem = ({ item }: SingleItemProps) => {
-  const [quantity, setQuantity] = useState(item.quantity);
+  const [quantity, setQuantity] = useState(getQuantity(item));
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
-
   const dispatch = useDispatch<AppDispatch>();
 
   const handleRemoveFromCart = () => {
@@ -36,7 +64,8 @@ const SingleItem = ({ item }: SingleItemProps) => {
     }
   };
 
-  const displayPrice = item.discount > 0 ? item.net_price : item.gross_price;
+  const displayPrice = getDisplayPrice(item);
+  const imageUrl = getImageUrl(item);
 
   return (
     <div className="flex items-center border-t border-gray-3 py-5 px-7.5">
@@ -44,11 +73,11 @@ const SingleItem = ({ item }: SingleItemProps) => {
         <div className="flex items-center justify-between gap-5">
           <div className="w-full flex items-center gap-5.5">
             <div className="flex items-center justify-center rounded-[5px] bg-gray-2 max-w-[80px] w-full h-17.5">
-              <Image 
-                width={200} 
-                height={200} 
-                src={item.image_urls?.[0] ? `${item.image_urls[0]}` : '/images/placeholder.png'} 
-                alt="product" 
+              <Image
+                width={200}
+                height={200}
+                src={imageUrl}
+                alt="product"
               />
             </div>
 

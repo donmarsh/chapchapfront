@@ -3,11 +3,35 @@ import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
 import Image from "next/image";
 import { Product } from "@/types/product";
+import { FoodItem } from "@/types/FoodItem";
 import { removeItemFromCart } from "@/redux/features/cart-slice";
 
-interface SingleItemProps {
-  item: Product & { quantity: number };
-}
+type SingleItemProps = {
+  item: (Product & { quantity: number }) | (FoodItem & { quantity: number });
+};
+
+const getImageUrl = (item: Product | FoodItem) => {
+  if ("image_urls" in item && item.image_urls?.length) {
+    return item.image_urls[0];
+  }
+  if ("image_url" in item && item.image_url) {
+    return item.image_url;
+  }
+  return "/images/placeholder.png";
+};
+
+const getDisplayPrice = (item: Product | FoodItem) => {
+  if ("discount" in item && item.discount && item.discount > 0 && item.net_price !== undefined) {
+    return item.net_price;
+  }
+  if ("gross_price" in item && item.gross_price !== undefined) {
+    return item.gross_price;
+  }
+  if ("price" in item && item.price !== undefined) {
+    return Number(item.price);
+  }
+  return 0;
+};
 
 const SingleItem = ({ item }: SingleItemProps) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -17,24 +41,27 @@ const SingleItem = ({ item }: SingleItemProps) => {
     dispatch(removeItemFromCart(item.id));
   };
 
+  const imageUrl = getImageUrl(item);
+  const displayPrice = getDisplayPrice(item);
+
   return (
     <div className="flex items-center justify-between gap-5">
       <div className="w-full flex items-center gap-6">
         <div className="flex items-center justify-center rounded-[10px] bg-gray-3 max-w-[90px] w-full h-22.5">
-          <Image 
-            src={item.image_urls && item.image_urls.length > 0 ? `${item.image_urls[0]}` : '/images/placeholder.png'} 
-            alt={item.name} 
-            width={100} 
-            height={100} 
+          <Image
+            src={imageUrl}
+            alt={item.name}
+            width={100}
+            height={100}
           />
         </div>
 
         <div>
           <h3 className="font-medium text-dark mb-1 ease-out duration-200 hover:text-blue">
-            <a href={`/products/${item.id}`}>{item.name}</a>
+            <a href={`/${"image_urls" in item ? "products" : "foods"}/${item.id}`}>{item.name}</a>
           </h3>
           <p className="text-custom-sm">
-            Price: KES {item.discount > 0 ? item.net_price : item.gross_price}
+            Price: KES {displayPrice}
           </p>
           <p className="text-custom-sm">Quantity: {item.quantity}</p>
         </div>

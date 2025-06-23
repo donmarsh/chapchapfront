@@ -53,12 +53,13 @@ const OrderSummary = () => {
           </div>
 
           {/* <!-- checkout button --> */}
-          <button
-            type="submit"
-            className="w-full flex justify-center font-medium text-white bg-orange py-3 px-6 rounded-md ease-out duration-200 hover:bg-orange-dark mt-7.5"
-          >
-            Proceed to Checkout
-          </button>
+          <a href="/checkout">
+            <button
+              className="w-full flex justify-center font-medium text-white bg-orange py-3 px-6 rounded-md ease-out duration-200 hover:bg-orange-dark mt-7.5"
+            >
+              Proceed to Checkout
+            </button>
+          </a>
         </div>
       </div>
     </div>

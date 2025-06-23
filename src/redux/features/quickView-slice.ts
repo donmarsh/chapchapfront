@@ -1,43 +1,16 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { Product } from "@/types/product";
+import { FoodItem } from "@/types/FoodItem";
+
+type QuickViewType = Product | FoodItem;
 
 type InitialState = {
-  value: Product;
+  value: QuickViewType;
 };
 
-const initialState = {
-  value: {
-    id: 0,
-    sub_category_id: 0,
-    category_id: 0,
-    store_id: 0,
-    name: "",
-    gross_price: 0,
-    discount: 0,
-    discount_type: "",
-    net_price: 0,
-    quantity: 0,
-    description: "",
-    attributes: {},
-    created_at: "",
-    modified_at: "",
-    deleted_at: null,
-    is_featured: false,
-    product_categories: {
-      id: 0,
-      name: ""
-    },
-    product_sub_categories: {
-      id: 0,
-      name: ""
-    },
-    stores: {
-      id: 0,
-      name: ""
-    },
-    images: []
-  } as unknown as Product,
-} as InitialState;
+const initialState: InitialState = {
+  value: {} as QuickViewType,
+};
 
 export const quickView = createSlice({
   name: "quickView",
@@ -53,7 +26,7 @@ export const quickView = createSlice({
 
     resetQuickView: () => {
       return {
-        value: initialState.value,
+        value: {} as QuickViewType,
       };
     },
   },

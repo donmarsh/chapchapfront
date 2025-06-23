@@ -1,8 +1,9 @@
 "use client";
 import React from "react";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { RootState } from "@/redux/store";
-import { selectTotalPrice } from "@/redux/features/cart-slice";
+import { selectTotalPrice, removeAllItemsFromCart } from "@/redux/features/cart-slice";
+import { useRouter } from "next/navigation";
 import Breadcrumb from "../Common/Breadcrumb";
 import Login from "./Login";
 import Shipping from "./Shipping";
@@ -14,14 +15,52 @@ import Billing from "./Billing";
 const Checkout = () => {
   const cartItems = useSelector((state: RootState) => state.cartReducer.items);
   const totalPrice = useSelector(selectTotalPrice);
-  const shippingFee = 15; // This could be dynamic based on shipping method
+  const shippingFee = 0; // This could be dynamic based on shipping method
+  const dispatch = useDispatch();
+  const router = useRouter();
+
+  const handlePlaceOrder = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!cartItems.length) return;
+    // Group items by store_id (assuming all items are from one store for now)
+    const store_id = cartItems[0]?.store_id;
+    console.log(JSON.stringify(cartItems));
+    const order_items = cartItems.map((item) => ({
+      product_id: item.id,
+      quantity: item.quantity,
+      price:
+        item.net_price !== undefined
+          ? item.net_price
+          : item.gross_price !== undefined
+          ? item.gross_price
+          : 0,
+      type: 'section_id' in item ? 'food_item' : 'product',
+    }));
+    const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
+    console.log(token);
+    const res = await fetch("/api/orders", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify({ store_id, order_items }),
+    });
+    if (res.ok) {
+      dispatch(removeAllItemsFromCart());
+      router.push("/");
+    } else {
+      // handle error (toast, etc)
+      alert("Failed to place order");
+    }
+  };
 
   return (
     <>
       <Breadcrumb title={"Checkout"} pages={["checkout"]} />
       <section className="overflow-hidden py-20 bg-gray-2">
         <div className="max-w-[1170px] w-full mx-auto px-4 sm:px-8 xl:px-0">
-          <form>
+          <form onSubmit={handlePlaceOrder}>
             <div className="flex flex-col lg:flex-row gap-7.5 xl:gap-11">
               {/* <!-- checkout left --> */}
               <div className="lg:max-w-[670px] w-full">
@@ -117,7 +156,7 @@ const Checkout = () => {
                 <Coupon />
 
                 {/* <!-- shipping box --> */}
-                <ShippingMethod />
+                {/* <ShippingMethod /> */}
 
                 {/* <!-- payment box --> */}
                 <PaymentMethod />
@@ -127,7 +166,7 @@ const Checkout = () => {
                   type="submit"
                   className="w-full flex justify-center font-medium text-white bg-orange py-3 px-6 rounded-md ease-out duration-200 hover:bg-orange-dark mt-7.5"
                 >
-                  Proceed to Checkout
+                  Place Order
                 </button>
               </div>
             </div>

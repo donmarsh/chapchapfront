@@ -1,9 +1,12 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { RootState } from "../store";
 import { Product } from "@/types/product";
+import { FoodItem } from "@/types/FoodItem";
+
+type WishlistItem = (Product & { quantity: number }) | (FoodItem & { quantity: number });
 
 type InitialState = {
-  items: (Product & { quantity: number })[];
+  items: WishlistItem[];
 };
 
 const initialState: InitialState = {
@@ -14,7 +17,7 @@ export const wishlist = createSlice({
   name: "wishlist",
   initialState,
   reducers: {
-    addItemToWishlist: (state, action: PayloadAction<Product & { quantity: number }>) => {
+    addItemToWishlist: (state, action: PayloadAction<WishlistItem>) => {
       const existingItem = state.items.find((item) => item.id === action.payload.id);
 
       if (existingItem) {
