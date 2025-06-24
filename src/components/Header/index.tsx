@@ -134,7 +134,7 @@ const Header = () => {
           {/* <!-- header top left --> */}
           <div className="xl:w-auto w-full flex flex-col md:flex-row md:items-center gap-2 md:gap-5">
             {/* Logo */}
-            <div className="flex-shrink-0 flex items-center justify-between md:justify-start w-full md:w-auto mb-2 md:mb-0">
+            <div className="flex-shrink-0 flex items-center justify-between md:justify-start w-full md:w-auto ml-4 mb-2 md:mb-0">
               <Link className="flex-shrink-0" href="/">
                 <Image
                   src="/images/logo/chapchaplogored.png"
@@ -197,7 +197,7 @@ const Header = () => {
           </div>
 
           {/* <!-- header top right --> */}
-          <div className="flex w-full lg:w-auto items-center justify-end gap-7.5">
+          <div className="flex w-full lg:w-auto items-center justify-end gap-4.5">
             {/* <!-- divider --> */}
             <span className="hidden xl:block w-px h-7.5 bg-gray-4"></span>
 
@@ -208,33 +208,8 @@ const Header = () => {
               rel="noopener noreferrer" 
               className="flex items-center gap-2 px-4 py-2 bg-white text-red rounded-full hover:bg-gray-100 transition-all shadow-md hover:shadow-lg"
             >
-              <svg 
-                width="20" 
-                height="20" 
-                viewBox="0 0 24 24" 
-                fill="none" 
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path 
-                  fillRule="evenodd" 
-                  clipRule="evenodd" 
-                  d="M4.25 7C4.25 4.37665 6.37665 2.25 9 2.25H15C17.6234 2.25 19.75 4.37665 19.75 7V17C19.75 19.6234 17.6234 21.75 15 21.75H9C6.37665 21.75 4.25 19.6234 4.25 17V7ZM9 3.75C7.20507 3.75 5.75 5.20507 5.75 7V17C5.75 18.7949 7.20507 20.25 9 20.25H15C16.7949 20.25 18.25 18.7949 18.25 17V7C18.25 5.20507 16.7949 3.75 15 3.75H9Z" 
-                  fill="currentColor"
-                />
-                <path 
-                  fillRule="evenodd" 
-                  clipRule="evenodd" 
-                  d="M12 12C10.3431 12 9 13.3431 9 15C9 16.6569 10.3431 18 12 18C13.6569 18 15 16.6569 15 15C15 13.3431 13.6569 12 12 12ZM10.5 15C10.5 14.1716 11.1716 13.5 12 13.5C12.8284 13.5 13.5 14.1716 13.5 15C13.5 15.8284 12.8284 16.5 12 16.5C11.1716 16.5 10.5 15.8284 10.5 15Z" 
-                  fill="currentColor"
-                />
-                <path 
-                  fillRule="evenodd" 
-                  clipRule="evenodd" 
-                  d="M17 7.5C17 6.67157 16.3284 6 15.5 6H8.5C7.67157 6 7 6.67157 7 7.5C7 8.32843 7.67157 9 8.5 9H15.5C16.3284 9 17 8.32843 17 7.5Z" 
-                  fill="currentColor"
-                />
-              </svg>
-              <div>
+                
+              <div >
                 <p className="font-medium text-custom-sm">
                   Merchants
                 </p>
@@ -312,7 +287,7 @@ const Header = () => {
                 </button>
                  {/* Replace user/email display with icon and dropdown */}
                 {user ? (
-                  <div className="relative" ref={dropdownRef}>
+                  <div className="relative mr-4" ref={dropdownRef}>
                     <button
                       onClick={() => setShowDropdown(!showDropdown)}
                       className="flex items-center justify-center w-10 h-10 rounded-full bg-gray-2 hover:bg-gray-3 focus:outline-none"
@@ -341,7 +316,7 @@ const Header = () => {
                     )}
                   </div>
                 ) : (
-                  <div className="relative" ref={dropdownRef}>
+                  <div className="relative mr-4" ref={dropdownRef}>
                     <button
                       onClick={() => setShowDropdown(!showDropdown)}
                       className="flex items-center justify-center w-10 h-10 rounded-full bg-gray-2 hover:bg-gray-3 focus:outline-none"
