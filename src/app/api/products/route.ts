@@ -7,7 +7,7 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const queryString = searchParams.toString();
     const url = `${API_URL}/products${queryString ? `?${queryString}` : ""}`;
-
+    console.log(url);
     const response = await fetch(url, {
       headers: {
         "Content-Type": "application/json",
@@ -19,6 +19,7 @@ export async function GET(request: Request) {
     }
 
     const data = await response.json();
+    console.log(data);
     return NextResponse.json(data);
   } catch (error) {
     console.error("Error fetching products:", error);

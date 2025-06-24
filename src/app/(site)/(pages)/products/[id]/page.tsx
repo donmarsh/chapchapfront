@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Product } from '@/types/product';
 import ActionButtons from '@/components/Product/ActionButtons';
 import ProductGallery from '@/components/Product/ProductGallery';
+import SimilarProducts from '@/components/Product/SimilarProducts';
 
 const PROXY_API_URL = process.env.NEXT_PUBLIC_HOST_URL;
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -19,9 +20,18 @@ async function getProduct(id: string): Promise<Product> {
   return res.json();
 }
 
+async function getSimilarProducts(sub_category_id: number, exclude_id: number): Promise<Product[]> {
+  const res = await fetch(`${PROXY_API_URL}/api/products?sub_category_id=${sub_category_id}`);
+  if (!res.ok) return [];
+  const all = await res.json();
+  // Exclude the current product
+  return Array.isArray(all) ? all.filter((p) => p.id !== exclude_id) : [];
+}
+
 export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const product = await getProduct(id);
+  const similarProducts = await getSimilarProducts(product.sub_category_id, product.id);
   return (
     <div key={product.id} className="container mx-auto px-4 py-8">
       {/* Removed Back Link */}
@@ -99,6 +109,8 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
           </div>
         </div>
       </div>
+      {/* Similar Products Section */}
+      <SimilarProducts products={similarProducts} />
     </div>
   );
 }

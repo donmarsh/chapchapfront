@@ -3,8 +3,11 @@ import { NextResponse } from 'next/server';
 export async function GET(request: Request) {
     try {
         
+        const { searchParams } = new URL(request.url);
+        const queryString = searchParams.toString();
+        const url = `${process.env.NEXT_PUBLIC_API_URL}/vehicles${queryString ? `?${queryString}` : ""}`;
 
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/vehicles`, {
+        const response = await fetch(url, {
             headers: {
             }
         });

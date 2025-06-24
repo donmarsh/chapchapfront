@@ -2,6 +2,7 @@
 import React, { useRef, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { getImageUrl } from "@/utils/bunny-utils";
 
 interface ClickBanner {
     id: string;
@@ -76,7 +77,7 @@ const ClickBanners: React.FC<ClickBannersProps> = ({ banners }) => {
             className="flex-shrink-0 w-[200px] h-[200px] bg-white flex items-center justify-center relative group shadow-md hover:shadow-lg transition-shadow duration-300 rounded-2xl"
           >
             <Image
-                src={banner.imageUrl ?  `${API_URL}${banner.imageUrl}` : '/images/placeholder.png'} 
+                src={getImageUrl(banner.imageUrl)} 
                 alt={banner.description}
               width={200}
               height={200}

@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import SimilarVehicles from '@/components/Vehicle/SimilarVehicles';
 
 interface Vehicle {
   id: string;
@@ -19,6 +20,8 @@ interface Vehicle {
   features: Record<string, boolean>;
   description?: string;
   image_urls: string[];
+  body_type: string;
+  vehicle_condition: string;
   stores: {
     id: string;
     name: string;
@@ -35,7 +38,8 @@ const VehicleDetailsPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedImage, setSelectedImage] = useState(0);
-  const formatMoney = (value: number, currency: string = 'USD', locale: string = 'en-US'): string => {
+  const [similarVehicles, setSimilarVehicles] = useState<Vehicle[]>([]);
+  const formatMoney = (value: number, currency: string = 'KES', locale: string = 'en-US'): string => {
     const numberValue = typeof value === 'number' ? value : Number(value);
     return numberValue.toLocaleString(locale, {
       style: 'currency',
@@ -68,6 +72,20 @@ const VehicleDetailsPage = () => {
 
     fetchVehicleDetails();
   }, [params.id]);
+
+  useEffect(() => {
+    if (vehicle) {
+      fetchSimilarVehicles(vehicle.make, vehicle.body_type || '', vehicle.id).then(setSimilarVehicles);
+    }
+  }, [vehicle]);
+
+  const fetchSimilarVehicles = async (make: string, body_type: string, exclude_id: string): Promise<Vehicle[]> => {
+    const params = new URLSearchParams({ make, body_type });
+    const res = await fetch(`/api/vehicles?${params.toString()}`);
+    if (!res.ok) return [];
+    const all = await res.json();
+    return Array.isArray(all) ? all.filter((v) => v.id !== exclude_id) : [];
+  };
 
   if (loading) {
     return (
@@ -282,6 +300,8 @@ const VehicleDetailsPage = () => {
           </div>
         </div>
       </div>
+      {/* Similar Vehicles Section */}
+      <SimilarVehicles vehicles={similarVehicles} />
     </div>
   );
 };

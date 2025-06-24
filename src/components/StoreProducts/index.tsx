@@ -11,7 +11,7 @@ interface StoreProductsProps {
 
 const StoreProducts = ({ store, products }: StoreProductsProps) => {
   return (
-    <div className="container mx-auto pt-30 px-4 py-8">
+    <div className="container mx-auto pt-20 px-4 ">
       {/* Store Banner Section */}
       {store.banner_url && (
         <div className="relative w-full h-48 md:h-64 mb-8 rounded-lg overflow-hidden shadow-md">
