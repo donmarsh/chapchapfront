@@ -15,9 +15,12 @@ export interface Store {
   county_id?: number;
   county?: {
     id: number;
-    name: string;
+    countyName: string;
     code: string;
   };
+  product_categories?:{
+    name:string
+  }
   sub_county_id?: number; 
   sub_county?: {
     id: number;
@@ -25,6 +28,22 @@ export interface Store {
     code: string;
     county_id: number;
   };
+  store_services?: Array<{
+    id: number;
+    store_id: number;
+    sub_service_id: number;
+    created_at: string;
+    updated_at: string;
+    sub_services?: {
+      id: number;
+      name: string;
+      service_id: number;
+      services?: {
+        id: number;
+        name: string;
+      };
+    };
+  }>;
 
 }
 

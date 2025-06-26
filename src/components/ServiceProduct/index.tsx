@@ -2,16 +2,14 @@
 import React from "react";
 import Image from "next/image";
 import { Store } from "@/types/store";
-import { Product } from "@/types/product";
-import ProductSingleItem from "./ServiceSingleItem";
+import ServiceSingleItem from "./ServiceSingleItem";
 interface StoreProductsProps {
   store: Store;
-  products: Product[];
 }
 
-const ServiceProducts = ({ store, products }: StoreProductsProps) => {
+const ServiceProducts = ({ store }: StoreProductsProps) => {
   return (
-    <div className="container mx-auto pt-30 px-4 py-8">
+    <div className="container mx-auto pt-2 px-4 py-8">
       {/* Store Banner Section */}
       {store.banner_url && (
         <div className="relative w-full h-48 md:h-64 mb-8 rounded-lg overflow-hidden shadow-md">
@@ -26,7 +24,7 @@ const ServiceProducts = ({ store, products }: StoreProductsProps) => {
       )}
 
       {/* Store Details Section */}
-      <div className="bg-white rounded-lg shadow-md p-6 mb-8">
+      <div className="bg-white rounded-lg shadow-md p-2 mb-8">
         <div className="flex flex-col md:flex-row items-center gap-6">
           {/* Store Logo */}
           <div className="w-32 h-32 relative rounded-lg overflow-hidden bg-gray-100">
@@ -87,6 +85,25 @@ const ServiceProducts = ({ store, products }: StoreProductsProps) => {
                   <span className="text-gray-600">{store.email}</span>
                 </div>
               )}
+              {store.county && (
+                <div className="flex items-center gap-2">
+                  <svg
+                    className="w-5 h-5 text-gray-600"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M12 9v3m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  <span className="text-gray-600">{store.county.countyName}</span>
+                </div>
+              )}
+
               
             </div>
           </div>
@@ -95,14 +112,13 @@ const ServiceProducts = ({ store, products }: StoreProductsProps) => {
 
       {/* Products Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {products.length > 0 ? (
-          products.map((product) => (
-            <ProductSingleItem key={product.id} item={product} />
-          ))
-        ) : (
+        {store.store_services.length > 0 ? (
+            <ServiceSingleItem key={store.id} item={store} />
+          )
+         : (
           <div className="col-span-full text-center py-12">
             <p className="text-gray-500 text-lg">
-              No products available in this store.
+              No Services available in this store.
             </p>
           </div>
         )}

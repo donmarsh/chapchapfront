@@ -52,7 +52,7 @@ const Home = ({ brands, featuredProducts, banners, categories, clickBanners }: H
 
     // Set loading to false after data is processed
     setIsLoading(false);
-  }, [brands, featuredProducts, banners, categories]);
+  }, [brands, featuredProducts, banners, categories, clickBanners]);
 
   // Show loading state
   if (isLoading) {

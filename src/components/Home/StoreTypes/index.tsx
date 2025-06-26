@@ -15,7 +15,7 @@ const storeTypes = [
   },
   {
     label: "Services",
-    href: "/stores?category=services",
+    href: "/services",
     icon: "/images/categories/repair-services.svg",
   },
   {
