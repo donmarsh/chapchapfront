@@ -48,8 +48,8 @@ const ServicesPage = () => {
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search by store name, description, or county..."
-          className="w-full max-w-md border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+          placeholder="Search by Service or Store name..."
+          className="w-full max-w-md border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-orange"
           onKeyDown={(e) => { if (e.key === 'Enter') handleSearch(); }}
         />
         <button
@@ -69,10 +69,12 @@ const ServicesPage = () => {
             <a
               key={store.id}
               href={`/services/${store.id}`}
-              className="block p-4 border rounded shadow hover:border-blue-500 hover:shadow-lg transition cursor-pointer"
+              className="block p-4 border rounded shadow hover:border-orange hover:shadow-lg transition cursor-pointer"
             >
               {store.logoUrl && (
-                <Image src={store.logoUrl} alt={store.name} width={200} height={200} className=" mb-2 object-contain" />
+                <div className="flex justify-center items-center mb-2">
+                  <Image src={store.logoUrl} alt={store.name} width={200} height={200} className="object-contain" />
+                </div>
               )}
               <h2 className="text-lg font-semibold mb-1">{store.name}</h2>
               <div className="text-sm text-gray-600 mb-2">{store.description}</div>
