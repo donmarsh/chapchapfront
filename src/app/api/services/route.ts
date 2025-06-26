@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'; // Update as needed
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'; // Update as needed
 
 export async function GET(req: NextRequest) {
   const search = req.nextUrl.search || '';
-  const url = `${BACKEND_URL}/stores/services${search}`;
+  const url = `${API_URL}/stores/services${search}`;
 
   try {
     const backendRes = await fetch(url, {
