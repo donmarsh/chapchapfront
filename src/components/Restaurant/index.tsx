@@ -10,6 +10,11 @@ const RestaurantItem = ({ store }: { store: Store }) => {
   return (
     <div className="group bg-gray-100 rounded-lg shadow-md p-4">
       <div className="relative overflow-hidden flex items-center justify-center rounded-lg bg-white shadow-1 min-h-[270px] mb-4">
+        {store.is_verified && (
+          <span className="absolute top-2 right-2 z-10 bg-orange text-white text-xs font-semibold px-3 py-1 rounded-full shadow-lg">
+            Verified
+          </span>
+        )}
         <Image src={`${store.logoUrl}`} alt={store.name} width={250} height={250} />
       </div>
 

@@ -30,6 +30,11 @@ const StoreProducts = ({ store, products }: StoreProductsProps) => {
         <div className="flex flex-col md:flex-row items-center gap-6">
           {/* Store Logo */}
           <div className="w-32 h-32 relative rounded-lg overflow-hidden bg-gray-100">
+            {store.is_verified && (
+              <span className="absolute top-2 right-2 z-10 bg-orange text-white text-xs font-semibold px-3 py-1 rounded-full shadow-lg">
+                Verified
+              </span>
+            )}
             {store.logoUrl ? (
               <Image
                 src={`${store.logoUrl}`}

@@ -72,7 +72,12 @@ const ServicesPage = () => {
               className="block p-4 border rounded shadow hover:border-orange hover:shadow-lg transition cursor-pointer"
             >
               {store.logoUrl && (
-                <div className="flex justify-center items-center mb-2">
+                <div className="flex justify-center items-center mb-2 relative">
+                  {store.is_verified && (
+                    <span className="absolute top-2 right-2 z-10 bg-orange text-white text-xs font-semibold px-3 py-1 rounded-full shadow-lg">
+                      Verified
+                    </span>
+                  )}
                   <Image src={store.logoUrl} alt={store.name} width={200} height={200} className="object-contain" />
                 </div>
               )}
