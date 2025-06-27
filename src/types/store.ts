@@ -21,10 +21,12 @@ export interface Store {
   product_categories?:{
     name:string
   }
+  averageRating?: number;
+  ratingsCount?: number;
   sub_county_id?: number; 
   sub_county?: {
     id: number;
-    name: string;
+    subCounty: string;
     code: string;
     county_id: number;
   };

@@ -1,13 +1,17 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { Store } from "@/types/store";
 import ServiceSingleItem from "./ServiceSingleItem";
+import RatingForm from "@/components/RatingForm"; // Import the RatingForm component
+
 interface StoreProductsProps {
   store: Store;
 }
 
 const ServiceProducts = ({ store }: StoreProductsProps) => {
+  const [showRatingModal, setShowRatingModal] = useState(false);
+
   return (
     <div className="container mx-auto pt-2 px-4 py-8">
       {/* Store Banner Section */}
@@ -45,8 +49,15 @@ const ServiceProducts = ({ store }: StoreProductsProps) => {
           {/* Store Info */}
           <div className="flex-1 text-center md:text-left">
             <h1 className="text-2xl font-bold text-dark mb-2">{store.name}</h1>
+             {typeof store.averageRating === 'number' && (
+                  <span className="flex items-center text-yellow-500 text-base mb-2">
+                    <svg className="w-4 h-4 mr-1" fill="#ff9800" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.175c.969 0 1.371 1.24.588 1.81l-3.38 2.455a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.38-2.454a1 1 0 00-1.175 0l-3.38 2.454c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.05 9.394c-.783-.57-.38-1.81.588-1.81h4.175a1 1 0 00.95-.69l1.286-3.967z"/></svg>
+                    {store.averageRating.toFixed(1)}
+                    <span className="text-gray-500 ml-1">({store.ratingsCount || 0})</span>
+                  </span>
+                )}
             {store.description && (
-              <p className="text-gray-600 mb-4">{store.description}</p>
+              <p className="text-gray-600 mb-4 mt-1">{store.description}</p>
             )}
             <div className="flex flex-wrap gap-4 justify-center md:justify-start">
               {store.telephone && (
@@ -87,23 +98,41 @@ const ServiceProducts = ({ store }: StoreProductsProps) => {
               )}
               {store.county && (
                 <div className="flex items-center gap-2">
-                  <svg
-                    className="w-5 h-5 text-gray-600"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M12 9v3m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
-                  <span className="text-gray-600">{store.county.countyName}</span>
+                  
+                  <span className="text-gray-600">County: {store.county.countyName}</span>
                 </div>
               )}
-
+              {store.sub_county && (
+                <div className="flex items-center gap-2">
+                
+                  <span className="text-gray-600">Sub-County: {store.sub_county.subCounty}</span>
+                </div>
+              )}
+              
+              {/* Rate Button and Modal */}
+              <div className="mx-auto max-w-lg flex flex-col items-center">
+                <button
+                  className="bg-orange text-white px-6 py-2 rounded hover:bg-blue-700 shadow"
+                  onClick={() => setShowRatingModal(true)}
+                >
+                  Rate this Store
+                </button>
+                {showRatingModal && (
+                  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40">
+                    <div className="bg-white rounded-lg shadow-lg p-6 w-full max-w-md relative">
+                      <button
+                        className="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-2xl"
+                        onClick={() => setShowRatingModal(false)}
+                        aria-label="Close"
+                      >
+                        &times;
+                      </button>
+                      <h2 className="text-lg font-semibold mb-4">Rate this Store</h2>
+                      <RatingForm storeId={store.id} onSuccess={() => { setShowRatingModal(false); window.location.reload(); }} />
+                    </div>
+                  </div>
+                )}
+              </div>
               
             </div>
           </div>
@@ -118,11 +147,13 @@ const ServiceProducts = ({ store }: StoreProductsProps) => {
          : (
           <div className="col-span-full text-center py-12">
             <p className="text-gray-500 text-lg">
-              No Services available in this store.
+              No Services listed for this provider.
             </p>
           </div>
         )}
       </div>
+
+      
     </div>
   );
 };
