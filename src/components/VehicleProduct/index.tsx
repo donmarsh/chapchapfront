@@ -90,6 +90,39 @@ const VehicleProduct: React.FC<VehicleProductProps> = ({ store, items }) => {
                 </div>
               )}
             </div>
+            {/* Social Media Links */}
+            {store.social_media_links && store.social_media_links.length > 0 && (
+              <div className="flex gap-3 mt-4 justify-center md:justify-start">
+                {store.social_media_links.map((link) => {
+                  const site = link.social_media_sites;
+                  if (!site || !link.url) return null;
+                  return (
+                    <a
+                      key={link.id}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={site.name}
+                      className="inline-block hover:opacity-80"
+                    >
+                      {site.image_url ? (
+                        <Image
+                          src={site.image_url}
+                          alt={site.name}
+                          width={28}
+                          height={28}
+                          className="w-7 h-7 object-contain rounded-full border"
+                        />
+                      ) : (
+                        <span className="w-7 h-7 flex items-center justify-center bg-gray-200 rounded-full text-xs font-bold border">
+                          {site.name[0]}
+                        </span>
+                      )}
+                    </a>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
       </div>

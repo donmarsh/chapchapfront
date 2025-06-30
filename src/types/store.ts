@@ -47,5 +47,21 @@ export interface Store {
     };
   }>;
   is_verified?: boolean;
+  social_media_links?: Array<{
+    id: number;
+    url: string;
+    social_media_site_id: number;
+    created_at: string;
+    updated_at: string;
+    deleted_at?: string;
+    social_media_sites?: {
+      id: number;
+      name: string;
+      image_url?: string;
+      created_at: string;
+      updated_at: string;
+      deleted_at?: string;
+    };
+  }>;
 }
 

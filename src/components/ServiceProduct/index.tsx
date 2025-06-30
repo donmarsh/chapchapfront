@@ -30,14 +30,14 @@ const ServiceProducts = ({ store }: StoreProductsProps) => {
       <div className="bg-white rounded-lg shadow-md p-6 mb-8 max-w-md mx-auto flex flex-col items-center">
         {/* Rating at the top */}
         {typeof store.averageRating === 'number' && (
-          <div className="flex items-center text-yellow-500 text-lg mb-4">
+          <div className="flex items-center text-yellow-500 text-lg mb-2">
             <svg className="w-5 h-5 mr-1" fill="#ff9800" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.175c.969 0 1.371 1.24.588 1.81l-3.38 2.455a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.38-2.454a1 1 0 00-1.175 0l-3.38 2.454c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.05 9.394c-.783-.57-.38-1.81.588-1.81h4.175a1 1 0 00.95-.69l1.286-3.967z"/></svg>
             {store.averageRating.toFixed(1)}
             <span className="text-gray-500 ml-2">({store.ratingsCount || 0} ratings)</span>
           </div>
         )}
         {/* Store Logo */}
-        <div className="relative rounded-lg overflow-hidden bg-gray-100 mb-4 w-[250px] h-[250px] flex items-center justify-center">
+        <div className="relative rounded-lg overflow-hidden bg-gray-100 mb-1 w-[250px] h-[250px] flex items-center justify-center">
           {store.is_verified && (
             <span className="absolute top-2 right-2 z-10 bg-orange text-white text-xs font-semibold px-3 py-1 rounded-full shadow-lg">
               Verified
@@ -49,7 +49,7 @@ const ServiceProducts = ({ store }: StoreProductsProps) => {
               alt={store.name}
               width={250}
               height={250}
-              className="object-contain"
+              className="object-fill"
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center text-gray-400">
@@ -58,7 +58,40 @@ const ServiceProducts = ({ store }: StoreProductsProps) => {
           )}
         </div>
         {/* Store Name */}
-        <h1 className="text-2xl font-bold text-dark mb-2 text-center">{store.name}</h1>
+        <h1 className="text-2xl font-bold text-dark mb-1 text-center">{store.name}</h1>
+        {/* Social Media Links */}
+        {store.social_media_links && store.social_media_links.length > 0 && (
+          <div className="flex gap-3 justify-center">
+            {store.social_media_links.map((link) => {
+              const site = link.social_media_sites;
+              if (!site || !link.url) return null;
+              return (
+                <a
+                  key={link.id}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={site.name}
+                  className="inline-block hover:opacity-80"
+                >
+                  {site.image_url ? (
+                    <Image
+                      src={site.image_url}
+                      alt={site.name}
+                      width={28}
+                      height={28}
+                      className="w-7 h-7 object-contain rounded-full border"
+                    />
+                  ) : (
+                    <span className="w-7 h-7 flex items-center justify-center bg-gray-200 rounded-full text-xs font-bold border">
+                      {site.name[0]}
+                    </span>
+                  )}
+                </a>
+              );
+            })}
+          </div>
+        )}
         {/* Description */}
         {store.description && (
           <p className="text-gray-600 mb-3 text-center whitespace-pre-line">{store.description}</p>
@@ -136,6 +169,7 @@ const ServiceProducts = ({ store }: StoreProductsProps) => {
             </div>
           )}
         </div>
+        
       </div>
     
       
