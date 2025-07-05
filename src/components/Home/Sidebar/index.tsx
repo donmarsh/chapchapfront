@@ -279,7 +279,7 @@ const Sidebar: React.FC<SidebarProps> = ({ productCategories, services }) => {
           {services.map((service) => (
             <Link
               key={service.id}
-              href={`/service/${service.id}`}
+              href={`/services?query=${service.name}`}
               className="flex items-center px-4 py-3 text-sm hover:bg-[#e3eaf5] text-gray-700 hover:text-orange-600 transition-colors"
             >
               {service.icon && <span className="mr-3">{service.icon}</span>}
