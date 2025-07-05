@@ -6,88 +6,58 @@ import FeaturedProducts from "./FeaturedProducts";
 import Brands from "./Brands";
 import StoreTypes from "./StoreTypes";
 import ClickBanners from "./ClickBanners";
+import Sidebar from "./Sidebar";
 
 interface HomeProps {
+  serviceCategories: any[];
+  productCategories: any[];
   brands: any[];
   featuredProducts: any[];
   banners: any[];
   categories: any[];
   clickBanners: any[];
+  bottomBanners: any[];
 }
 
-const Home = ({ brands, featuredProducts, banners, categories, clickBanners }: HomeProps) => {
+const Home = ({
+  serviceCategories,
+  productCategories,
+  brands,
+  featuredProducts,
+  banners,
+  categories,
+  clickBanners,
+}: HomeProps) => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Client-side logging with data validation
-    console.log("[Client] Props received:", {
-      hasBrands: Array.isArray(brands),
-      brandsLength: brands?.length,
-      hasProducts: Array.isArray(featuredProducts),
-      productsLength: featuredProducts?.length,
-      hasBanners: Array.isArray(banners),
-      bannersLength: banners?.length,
-      hasCategories: Array.isArray(categories),
-      categoriesLength: categories?.length,
-      hasClickBanners: Array.isArray(clickBanners),
-      clickBannersLength: clickBanners?.length
-    });
-
-    // Log full data
-    console.log("[Client] Full data:", {
-      brands,
-      featuredProducts,
-      banners,
-      categories,
-      clickBanners
-    });
-
-    // Log sample items
-    console.log("[Client] Sample items:", {
-      firstBrand: brands?.[0],
-      firstProduct: featuredProducts?.[0],
-      firstBanner: banners?.[0],
-      firstCategory: categories?.[0]
-    });
-
-    // Set loading to false after data is processed
     setIsLoading(false);
-  }, [brands, featuredProducts, banners, categories, clickBanners]);
+  }, []);
 
-  // Show loading state
   if (isLoading) {
-    return (
-      <div className="text-center py-10">
-        <h2 className="text-xl font-semibold text-gray-600">Loading...</h2>
-      </div>
-    );
-  }
-
-  // Validate data before rendering
-  if (!Array.isArray(brands) || !Array.isArray(featuredProducts) || 
-      !Array.isArray(banners) || !Array.isArray(categories)) {
-    console.error("[Client] Invalid data received:", {
-      brands: typeof brands,
-      featuredProducts: typeof featuredProducts,
-      banners: typeof banners,
-      categories: typeof categories
-    });
-    return (
-      <div className="text-center py-10">
-        <h1 className="text-2xl font-bold text-red-600">Invalid data received</h1>
-        <p className="text-gray-600">Please try refreshing the page</p>
-      </div>
-    );
+    return <div className="text-center py-10">Loading...</div>;
   }
 
   return (
-    <main>
-      <Hero banners={banners} />
-      <ClickBanners banners={clickBanners} />
-      <StoreTypes />
-      <FeaturedProducts products={featuredProducts} />
-      <Categories categories={categories} />
-      <Brands brands={brands} />
+    <main className="pt-[72px] px-4 md:px-6">
+      {/* Sidebar (desktop only) */}
+      <div className="grid grid-cols-1 md:grid-cols-[250px_1fr] gap-0 relative">
+        <div className="hidden md:block">
+          <Sidebar
+            services={serviceCategories}
+            productCategories={productCategories}
+          />
+        </div>
+        {/* Main content */}
+        <div>
+          <Hero banners={banners} />
+          <ClickBanners banners={clickBanners} />
+          <StoreTypes />
+          <FeaturedProducts products={featuredProducts} />
+          <Categories categories={categories} />
+          <Brands brands={brands} />
+        </div>
+      </div>
     </main>
   );
 };

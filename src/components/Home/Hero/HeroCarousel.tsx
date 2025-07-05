@@ -8,6 +8,7 @@ import Image from "next/image";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import { getImageUrl } from "@/utils/bunny-utils";
 
 interface Banner {
   id: string;
@@ -61,7 +62,7 @@ const HeroCarousel = ({ banners = defaultBanners }: HeroCarouselProps) => {
           <SwiperSlide key={banner.id} className="w-full h-full">
             <div className="relative w-full h-full overflow-hidden">
               <Image
-                src={`${API_URL}${banner.imageUrl}`}
+                src={getImageUrl(banner.imageUrl)} 
                 alt={banner.name}
                 fill
                 className="object-cover object-center w-full h-full"

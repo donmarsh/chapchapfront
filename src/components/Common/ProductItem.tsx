@@ -51,14 +51,14 @@ const ProductItem = ({ item }: { item: Product }) => {
 
   return (
     <div className="group border-2 border-solid border-orange rounded-lg">
-      <div className="relative overflow-hidden flex items-center justify-center rounded-lg min-w-[250px] min-h-[250px]">
+      <div className="relative overflow-hidden flex items-center justify-center rounded-lg max-w-[250px] max-h-[250px]">
         <Link href={`/products/${item.id}`}>
           <Image 
             src={firstImageUrl} 
-            alt={item.name || 'Product image'} 
-            width={250} 
+            width={250}
             height={250}
-            className="object-contain"
+            alt={item.name || 'Product image'} 
+            className="object-contain w-full max-w-[250px] max-h-[250px]"
           />
         </Link>
 

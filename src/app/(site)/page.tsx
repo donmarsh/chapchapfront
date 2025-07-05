@@ -22,7 +22,7 @@ async function getHomeData() {
       throw new Error(`Failed to fetch home data ${res.statusText}`);
     }
     const data = await res.json();
-
+    console.log(data);
     // Validate data structure
     if (!data || typeof data !== 'object') {
       throw new Error('Invalid data structure received from API');
@@ -45,7 +45,7 @@ async function getHomeData() {
 export default async function HomePage() {
   try {
     
-    const { brands, featuredProducts, topBanners, clickBanners, bottomBanners, categories } = await getHomeData();
+    const { serviceCategories, productCategories, brands, featuredProducts, topBanners, clickBanners, bottomBanners, categories } = await getHomeData();
     // Server-side logging with data validation
     
 
@@ -54,12 +54,15 @@ export default async function HomePage() {
 
     return (
       <main>
-        <Home 
+        <Home
+          serviceCategories={serviceCategories}
+          productCategories={productCategories}
           brands={brands}
           featuredProducts={featuredProducts}
           banners={topBanners}
           categories={categories} 
-          clickBanners={clickBanners}        />
+          clickBanners={clickBanners}
+        bottomBanners={bottomBanners}/>
       </main>
     );
   } catch (error) {
