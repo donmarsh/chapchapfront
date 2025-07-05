@@ -28,13 +28,30 @@ const Sidebar: React.FC<SidebarProps> = ({ productCategories, services }) => {
   const [hoverServices, setHoverServices] = useState(false);
   const [submenuPosition, setSubmenuPosition] = useState({ top: 0, left: 0 });
   const [servicesPosition, setServicesPosition] = useState({ top: 0, left: 0 });
+  // Separate timeouts for category and services submenus
+  const [categoryHideTimeout, setCategoryHideTimeout] = useState<NodeJS.Timeout | null>(null);
+  const [servicesHideTimeout, setServicesHideTimeout] = useState<NodeJS.Timeout | null>(null);
   const categoryRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
   const servicesRef = useRef<HTMLDivElement | null>(null);
   const sidebarRef = useRef<HTMLDivElement | null>(null);
   
   console.log(productCategories);
 
+  const clearCategoryTimeout = () => {
+    if (categoryHideTimeout) clearTimeout(categoryHideTimeout);
+    setCategoryHideTimeout(null);
+  };
+
+  const clearServicesTimeout = () => {
+    if (servicesHideTimeout) clearTimeout(servicesHideTimeout);
+    setServicesHideTimeout(null);
+  };
+
   const handleCategoryHover = (categoryId: number, event: React.MouseEvent) => {
+    // Clear ALL timeouts to prevent interference
+    clearCategoryTimeout();
+    clearServicesTimeout();
+    
     if (sidebarRef.current) {
       const sidebarRect = sidebarRef.current.getBoundingClientRect();
       const rect = event.currentTarget.getBoundingClientRect();
@@ -43,11 +60,35 @@ const Sidebar: React.FC<SidebarProps> = ({ productCategories, services }) => {
         left: rect.right + 8
       });
     }
+    
+    // Show the category submenu
     setHoveredCategory(categoryId);
-    setHoverServices(false);
+    
+    // Hide services submenu if it's showing
+    if (hoverServices) {
+      setHoverServices(false);
+    }
+  };
+
+  const handleCategoryLeave = () => {
+    clearCategoryTimeout();
+    // Increase delay to allow moving between categories
+    setCategoryHideTimeout(setTimeout(() => setHoveredCategory(null), 200));
+  };
+
+  const handleSubmenuEnter = () => {
+    clearCategoryTimeout();
+  };
+  
+  const handleSubmenuLeave = () => {
+    setCategoryHideTimeout(setTimeout(() => setHoveredCategory(null), 200));
   };
 
   const handleServicesHover = (event: React.MouseEvent) => {
+    // Clear ALL timeouts to prevent interference
+    clearServicesTimeout();
+    clearCategoryTimeout();
+    
     if (sidebarRef.current) {
       const sidebarRect = sidebarRef.current.getBoundingClientRect();
       const rect = event.currentTarget.getBoundingClientRect();
@@ -56,22 +97,41 @@ const Sidebar: React.FC<SidebarProps> = ({ productCategories, services }) => {
         left: rect.right + 8
       });
     }
+    
+    // Immediately show the services submenu
     setHoverServices(true);
-    setHoveredCategory(null);
+    
+    // Hide category submenu if it's showing
+    if (hoveredCategory) {
+      setHoveredCategory(null);
+    }
   };
   
+  const handleServicesLeave = () => {
+    clearServicesTimeout();
+    // Increase delay to allow moving between menu items
+    setServicesHideTimeout(setTimeout(() => setHoverServices(false), 200));
+  };
+  
+  const handleServicesMenuEnter = () => {
+    clearServicesTimeout();
+  };
+  
+  const handleServicesMenuLeave = () => {
+    setServicesHideTimeout(setTimeout(() => setHoverServices(false), 200));
+  };
+
   return (
     <>
       <style jsx global>{`
         .scrollbar-hide {
-          -ms-overflow-style: none;  /* Internet Explorer 10+ */
-          scrollbar-width: none;  /* Firefox */
+          -ms-overflow-style: none;
+          scrollbar-width: none;
         }
         .scrollbar-hide::-webkit-scrollbar {
-          display: none;  /* Safari and Chrome */
+          display: none;
         }
       `}</style>
-      
       <aside 
         ref={sidebarRef}
         className="w-[250px] h-[640px] bg-[#f7fafd] border shadow-md rounded-2xl overflow-hidden"
@@ -79,57 +139,79 @@ const Sidebar: React.FC<SidebarProps> = ({ productCategories, services }) => {
         <div className="overflow-y-scroll h-full py-2 scrollbar-hide">
           <div className="px-4 pb-2 text-sm text-gray-500 font-semibold">Categories</div>
 
-          {productCategories
-            .filter((cat) => cat.name.toLowerCase() !== "services")
-            .map((cat) => (
-            <div
-              key={cat.id}
-              ref={(el) => { categoryRefs.current[cat.id] = el; }}
-              onMouseEnter={(e) => handleCategoryHover(cat.id, e)}
-              onMouseLeave={() => setHoveredCategory(null)}
-              className="relative group"
-            >
-              <Link
-                href={`/products?category=${encodeURIComponent(cat.name)}`}
-                className={`flex items-center w-full px-4 py-3 text-sm text-left transition-all ${
-                  hoveredCategory === cat.id ? "bg-white text-blue-600 shadow font-semibold" : "hover:bg-[#eaf1fb] text-gray-800"
-                }`}
+          <div 
+            onMouseEnter={() => {
+              // Keep category submenu visible when hovering over categories section
+              clearCategoryTimeout();
+            }}
+            onMouseLeave={() => {
+              // Only start hide timeout when leaving the entire categories section
+              if (hoveredCategory) {
+                setCategoryHideTimeout(setTimeout(() => setHoveredCategory(null), 200));
+              }
+            }}
+          >
+            {productCategories
+              .filter((cat) => cat.name.toLowerCase() !== "services")
+              .map((cat) => (
+              <div
+                key={cat.id}
+                ref={(el) => { categoryRefs.current[cat.id] = el; }}
+                onMouseEnter={(e) => handleCategoryHover(cat.id, e)}
+                className="relative group"
               >
-                {cat.image_url && (
-                  <Image
-                    src={getImageUrl(cat.image_url)}
-                    alt={cat.name}
-                    width={24}
-                    height={24}
-                    className="w-6 h-6 object-contain rounded mr-3"
-                  />
-                )}
-                <span className="flex-1 truncate">{cat.name}</span>
-                {cat.count && (
-                  <span className="text-xs text-gray-500 whitespace-nowrap ml-auto">{cat.count.toLocaleString()} ads</span>
-                )}
-                {cat.product_sub_categories && cat.product_sub_categories.length > 0 && (
-                  <i className="pi pi-chevron-right text-gray-400 ml-2" />
-                )}
-              </Link>
-            </div>
-          ))}
+                <Link
+                  href={`/products?category=${encodeURIComponent(cat.name)}`}
+                  className={`flex items-center w-full px-4 py-3 text-sm text-left transition-all relative ${
+                    hoveredCategory === cat.id ? "bg-[#e3eaf5] text-blue-600 shadow font-semibold" : "hover:bg-[#e3eaf5] text-gray-800"
+                  }`}
+                  style={{ minHeight: 48 }}
+                >
+                  {cat.image_url && (
+                    <Image
+                      src={getImageUrl(cat.image_url)}
+                      alt={cat.name}
+                      width={24}
+                      height={24}
+                      className="w-6 h-6 object-contain rounded mr-3"
+                    />
+                  )}
+                  <span className="flex-1 truncate">{cat.name}</span>
+                  {cat.count && (
+                    <span className="text-xs text-gray-500 whitespace-nowrap ml-auto">{cat.count.toLocaleString()} ads</span>
+                  )}
+                  {cat.product_sub_categories && cat.product_sub_categories.length > 0 && (
+                    <span className="absolute right-4 top-1/2 -translate-y-1/2">
+                      <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </span>
+                  )}
+                </Link>
+              </div>
+            ))}
+          </div>
 
           {/* Services Section */}
           <div
             ref={servicesRef}
             onMouseEnter={handleServicesHover}
-            onMouseLeave={() => setHoverServices(false)}
+            onMouseLeave={handleServicesLeave}
             className="relative group mt-4"
           >
             <div className="px-4 pb-2 text-sm text-gray-500 font-semibold">Services</div>
             <button
-              className={`flex items-center w-full px-4 py-3 text-sm text-left transition-all ${
-                hoverServices ? "bg-white text-blue-600 shadow font-semibold" : "hover:bg-[#eaf1fb] text-gray-800"
+              className={`flex items-center w-full px-4 py-3 text-sm text-left transition-all relative ${
+                hoverServices ? "bg-[#e3eaf5] text-blue-600 shadow font-semibold" : "hover:bg-[#e3eaf5] text-gray-800"
               }`}
+              style={{ minHeight: 48 }}
             >
               <span className="flex-1">All Services</span>
-              <i className="pi pi-chevron-right text-gray-400 ml-2" />
+              <span className="absolute right-4 top-1/2 -translate-y-1/2">
+                <svg className="w-4 h-4 text-gray-400 group-hover:text-gray-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
             </button>
           </div>
         </div>
@@ -151,32 +233,32 @@ const Sidebar: React.FC<SidebarProps> = ({ productCategories, services }) => {
                 left: `${submenuPosition.left}px`,
                 zIndex: 9999
               }}
-              onMouseEnter={() => setHoveredCategory(hoveredCategory)}
-              onMouseLeave={() => setHoveredCategory(null)}
+              onMouseEnter={handleSubmenuEnter}
+              onMouseLeave={handleSubmenuLeave}
             >
               {category.product_sub_categories.map((sub) => (
-              <Link
-                key={sub.id}
-                href={`/products/?sub_category_id=${sub.id}`}
-                className="flex items-center px-4 py-3 text-sm hover:bg-[#f7fafd] text-gray-700 hover:text-orange-600 transition-colors"
-              >
-                {sub.image_url && (
-                  <Image
-                    src={getImageUrl(sub.image_url)}
-                    alt={sub.name}
-                    width={20}
-                    height={20}
-                    className="w-5 h-5 object-contain rounded mr-3"
-                  />
-                )}
-                <span className="flex-1 truncate">{sub.name}</span>
-                {sub.count && (
-                  <span className="ml-2 text-xs text-gray-400 whitespace-nowrap">
-                    {sub.count.toLocaleString()}
-                  </span>
-                )}
-              </Link>
-                          ))}
+                <Link
+                  key={sub.id}
+                  href={`/products/?sub_category_id=${sub.id}`}
+                  className="flex items-center px-4 py-3 text-sm hover:bg-[#f7fafd] text-gray-700 hover:text-orange-600 transition-colors"
+                >
+                  {sub.image_url && (
+                    <Image
+                      src={getImageUrl(sub.image_url)}
+                      alt={sub.name}
+                      width={20}
+                      height={20}
+                      className="w-5 h-5 object-contain rounded mr-3"
+                    />
+                  )}
+                  <span className="flex-1 truncate">{sub.name}</span>
+                  {sub.count && (
+                    <span className="ml-2 text-xs text-gray-400 whitespace-nowrap">
+                      {sub.count.toLocaleString()}
+                    </span>
+                  )}
+                </Link>
+              ))}
             </div>
           );
         })()
@@ -191,8 +273,8 @@ const Sidebar: React.FC<SidebarProps> = ({ productCategories, services }) => {
             left: `${servicesPosition.left}px`,
             zIndex: 9999
           }}
-          onMouseEnter={() => setHoverServices(true)}
-          onMouseLeave={() => setHoverServices(false)}
+          onMouseEnter={handleServicesMenuEnter}
+          onMouseLeave={handleServicesMenuLeave}
         >
           {services.map((service) => (
             <Link
