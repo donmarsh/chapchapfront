@@ -240,7 +240,7 @@ const Sidebar: React.FC<SidebarProps> = ({ productCategories, services }) => {
                 <Link
                   key={sub.id}
                   href={`/products/?sub_category_id=${sub.id}`}
-                  className="flex items-center px-4 py-3 text-sm hover:bg-[#f7fafd] text-gray-700 hover:text-orange-600 transition-colors"
+                  className="flex items-center px-4 py-3 text-sm hover:bg-[#e3eaf5] text-gray-700 hover:text-orange-600 transition-colors"
                 >
                   {sub.image_url && (
                     <Image
@@ -280,7 +280,7 @@ const Sidebar: React.FC<SidebarProps> = ({ productCategories, services }) => {
             <Link
               key={service.id}
               href={`/service/${service.id}`}
-              className="flex items-center px-4 py-3 text-sm hover:bg-[#f7fafd] text-gray-700 hover:text-orange-600 transition-colors"
+              className="flex items-center px-4 py-3 text-sm hover:bg-[#e3eaf5] text-gray-700 hover:text-orange-600 transition-colors"
             >
               {service.icon && <span className="mr-3">{service.icon}</span>}
               <span className="flex-1 truncate">{service.name}</span>
