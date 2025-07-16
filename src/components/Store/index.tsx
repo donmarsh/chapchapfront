@@ -8,8 +8,8 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
 
 const StoreItem = ({ store }: { store: Store }) => {
   return (
-    <div className="group bg-gray-100 rounded-lg shadow-md p-2 m-1">
-      <div className="relative overflow-hidden flex items-center justify-center rounded-lg bg-white shadow-1 min-h-[270px] mb-2">
+    <div className="group bg-gray-100 rounded-lg shadow-md p-1 m-1">
+      <div className="relative overflow-hidden flex items-center justify-center rounded-lg bg-white shadow-1 min-h-[180px] mb-2">
         {store.is_verified && (
           <span className="absolute top-2 right-2 z-10 bg-orange text-white text-xs font-semibold px-3 py-1 rounded-full shadow-lg">
             Verified
