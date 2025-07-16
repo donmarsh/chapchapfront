@@ -15,7 +15,7 @@ const StoreItem = ({ store }: { store: Store }) => {
             Verified
           </span>
         )}
-        <Image src={`${store.logoUrl}`} alt={store.name} width={250} height={250} />
+        <Image src={`${store.logoUrl}`} alt={store.name} width={180} height={180} />
       </div>
 
       <h3 className="font-medium text-dark ease-out duration-200 hover:text-blue mb-1.5">{store.name}</h3>
