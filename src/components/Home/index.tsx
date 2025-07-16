@@ -41,7 +41,7 @@ const Home = ({
   return (
  <main className="pt-[72px]">
   <div className="grid grid-cols-1 md:grid-cols-[250px_minmax(0,1fr)] gap-0 relative">
-    <div className="hidden md:block">
+    <div className="pl-1 hidden md:block">
       <Sidebar
         services={serviceCategories}
         productCategories={productCategories}
