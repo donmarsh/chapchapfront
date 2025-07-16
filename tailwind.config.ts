@@ -11,7 +11,9 @@ const config: Config = {
   darkMode: "class",
   theme: {
     fontFamily: {
-      "euclid-circular-a": ["Euclid Circular A"],
+      sans: ['var(--font-lato)', 'sans-serif'],
+      lato: ['var(--font-lato)', 'sans-serif'],
+
     },
     container: {
       center: true,
