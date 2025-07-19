@@ -30,4 +30,5 @@ export type Product = {
   };
   image_urls: string[];
   averageRating: number;
+  ratingsCount?: number;
 }

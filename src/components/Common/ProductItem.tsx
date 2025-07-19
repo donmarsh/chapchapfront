@@ -22,7 +22,7 @@ const ProductItem = ({ item }: { item: Product }) => {
     dispatch(updateQuickView({ ...item }));
   };
 
-  // add to cart
+  // add to cart  
   const handleAddToCart = () => {
     dispatch(
       addItemToCart({
@@ -133,34 +133,11 @@ const ProductItem = ({ item }: { item: Product }) => {
             width={14}
             height={14}
           />
-          <Image
-            src="/images/icons/icon-star.svg"
-            alt="star icon"
-            width={14}
-            height={14}
-          />
-          <Image
-            src="/images/icons/icon-star.svg"
-            alt="star icon"
-            width={14}
-            height={14}
-          />
-          <Image
-            src="/images/icons/icon-star.svg"
-            alt="star icon"
-            width={14}
-            height={14}
-          />
-          <Image
-            src="/images/icons/icon-star.svg"
-            alt="star icon"
-            width={14}
-            height={14}
-          />
+          <span className="ml-1 font-medium text-custom-sm text-dark">{(item.averageRating ?? 0).toFixed(1)}</span>
         </div>
-
-        <p className="text-custom-sm">({0})</p>
-        {/* <p className="text-custom-sm">({item.reviews || 0})</p> */}
+        <p className="text-custom-sm">
+          ({item.ratingsCount ?? 0})
+        </p>
       </div>
 
       <h3

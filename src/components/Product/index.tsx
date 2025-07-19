@@ -50,14 +50,15 @@ const ProductView = ({ item }: { item: Product }) => {
 
   return (
     <div className="group">
-      <div className="relative overflow-hidden flex items-center justify-center rounded-lg bg-[#F6F7FB] min-h-[270px] mb-4">
-        <Link href={`/products/${item.id}`} onClick={() => handleProductDetails()}>
+      <div className="relative overflow-hidden flex items-center justify-center rounded-lg bg-[#F6F7FB]" style={{ width: 250, height: 250, minWidth: 250, minHeight: 250 }}>
+        <Link href={`/products/${item.id}`}>
           <Image 
             src={firstImageUrl} 
             alt={item.name || 'Product image'} 
             width={250} 
             height={250}
             className="object-contain"
+            style={{ width: 250, height: 250, objectFit: 'contain' }}
           />
         </Link>
 
@@ -134,34 +135,11 @@ const ProductView = ({ item }: { item: Product }) => {
             width={14}
             height={14}
           />
-          <Image
-            src="/images/icons/icon-star.svg"
-            alt="star icon"
-            width={14}
-            height={14}
-          />
-          <Image
-            src="/images/icons/icon-star.svg"
-            alt="star icon"
-            width={14}
-            height={14}
-          />
-          <Image
-            src="/images/icons/icon-star.svg"
-            alt="star icon"
-            width={14}
-            height={14}
-          />
-          <Image
-            src="/images/icons/icon-star.svg"
-            alt="star icon"
-            width={14}
-            height={14}
-          />
+          <span className="ml-1 font-medium text-custom-sm text-dark">{(item.averageRating ?? 0).toFixed(1)}</span>
         </div>
-
-        <p className="text-custom-sm">({0})</p>
-        {/* <p className="text-custom-sm">({item.reviews || 0})</p> */}
+        <p className="text-custom-sm">
+          ({item.ratingsCount ?? 0})
+        </p>
       </div>
 
       <h3

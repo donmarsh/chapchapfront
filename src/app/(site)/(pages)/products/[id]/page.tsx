@@ -1,5 +1,4 @@
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { Product } from '@/types/product';
 import ActionButtons from '@/components/Product/ActionButtons';
@@ -7,7 +6,6 @@ import ProductGallery from '@/components/Product/ProductGallery';
 import SimilarProducts from '@/components/Product/SimilarProducts';
 
 const PROXY_API_URL = process.env.NEXT_PUBLIC_HOST_URL;
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 async function getProduct(id: string): Promise<Product> {
   const res = await fetch(`${PROXY_API_URL}/api/products/${id}`, { cache: 'no-store' });
