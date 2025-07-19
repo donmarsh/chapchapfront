@@ -281,7 +281,7 @@ const Header = () => {
                       cart
                     </span>
                     <p className="font-medium text-custom-sm text-red">
-                      KES {totalPrice}
+                      KES {Number(totalPrice).toFixed(2)}
                     </p>
                   </div>
                 </button>
