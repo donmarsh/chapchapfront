@@ -124,7 +124,7 @@ const VehiclesPage = () => {
       </div>
 
       {/* Vehicles Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-6 gap-2">
         {filteredVehicles.map((vehicle) => (
           <Link
             href={`/vehicles/${vehicle.id}`}
@@ -140,7 +140,7 @@ const VehiclesPage = () => {
                   className="object-cover"
                 />
               </div>
-              <div className="p-4">
+              <div className="p-1">
                 <h3 className="text-lg font-semibold text-gray-800 mb-2">
                   {vehicle.make} {vehicle.model}
                 </h3>
@@ -148,7 +148,7 @@ const VehiclesPage = () => {
                   <p className="text-xl font-bold text-orange">
                     {vehicle.currency} {vehicle.price.toLocaleString()}
                   </p>
-                  <div className="grid grid-cols-2 gap-2 text-sm text-gray-600">
+                  <div className="grid grid-cols-1 md:grid-cols-1 sm:grid-cols-1 gap-2 text-sm text-gray-600">
                     <p>Registration: {vehicle.registration_year}</p>
                     <p>Mileage: {vehicle.mileage.toLocaleString()} km</p>
                     <p>Fuel: {vehicle.fuel_type}</p>

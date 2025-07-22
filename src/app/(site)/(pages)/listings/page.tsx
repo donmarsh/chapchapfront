@@ -1,10 +1,11 @@
 "use client";
 import React, { useState, useEffect } from "react";
+import PropertyFilterBar from "@/components/PropertyFilterBar";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { Listing } from "@/types/listing";
-
+import { useCallback } from "react";
 
 const ListingsPage = () => {
   const [listings, setListings] = useState<Listing[]>([]);
@@ -12,56 +13,79 @@ const ListingsPage = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [listingType, setListingType] = useState<string>("all");
+  const [county, setCounty] = useState<number | null>(null);
+  const [propertyType, setPropertyType] = useState<string>("all");
+  const [maxPrice, setMaxPrice] = useState<string>("");
+  const [counties, setCounties] = useState<{ id: number; countyName: string }[]>([]);
   const searchParams = useSearchParams();
 
   useEffect(() => {
-    const fetchListings = async () => {
+    // Fetch counties for dropdown
+    const fetchCounties = async () => {
       try {
-        setLoading(true);
-        setError(null);
-
-        // Build API URL with filters
-        let apiUrl = "/api/listings";
-        const params = new URLSearchParams();
-
-        if (listingType !== "all") {
-          params.append("listing_type", listingType);
+        const res = await fetch("/api/counties");
+        if (res.ok) {
+          const data = await res.json();
+          setCounties(data || []);
         }
-
-        if (params.toString()) {
-          apiUrl += `?${params.toString()}`;
-        }
-        
-        const response = await fetch(apiUrl);
-        
-        if (!response.ok) {
-          throw new Error('Failed to fetch property listings');
-        }
-        
-        const data = await response.json();
-        setListings(data.data);
-      } catch (error) {
-        console.error("Error fetching listings:", error);
-        setError(error instanceof Error ? error.message : 'Failed to fetch property listings');
-      } finally {
-        setLoading(false);
-      }
+      } catch {}
     };
+    fetchCounties();
+  }, []);
+  // useEffect(() => {
+  //   // Fetch property for dropdown
+  //   const fetchPropertyTypes = async () => {
+  //     try {
+  //       const res = await fetch("/api/property-types");
+  //       if (res.ok) {
+  //         const data = await res.json();
+  //         setPropertyType(data || []);
+  //       }
+  //     } catch {}
+  //   };
+  //   fetchPropertyTypes();
+  // }, []);
 
+
+  const fetchListings = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      let apiUrl = "/api/listings";
+      const params = new URLSearchParams();
+      if (listingType !== "all") params.append("listing_type", listingType);
+      if (county) params.append("county_id", String(county));
+      if (propertyType !== "all") params.append("property_type", propertyType);
+      if (maxPrice) params.append("max_price", maxPrice);
+      if (searchQuery) params.append("query", searchQuery);
+      if (params.toString()) apiUrl += `?${params.toString()}`;
+      console.log("Fetching listings from:", apiUrl);
+      const response = await fetch(apiUrl);
+      if (!response.ok) throw new Error('Failed to fetch property listings');
+      const data = await response.json();
+      setListings(data.data);
+    } catch (error) {
+      setError(error instanceof Error ? error.message : 'Failed to fetch property listings');
+    } finally {
+      setLoading(false);
+    }
+  }, [listingType, county, propertyType, maxPrice, searchQuery]);
+
+  useEffect(() => {
+    // Only fetch listings on initial mount
     fetchListings();
-  }, [listingType]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     const query = searchParams.get("query");
     const type = searchParams.get("type");
-    
-    if (query) {
-      setSearchQuery(query);
-    }
-    
-    if (type && ["rent", "sale", "all"].includes(type)) {
-      setListingType(type);
-    }
+    const countyParam = searchParams.get("county_id");
+    const propertyTypeParam = searchParams.get("property_type");
+    if (query) setSearchQuery(query);
+    if (type && ["rent", "sale", "all"].includes(type)) setListingType(type);
+    if (countyParam) setCounty(Number(countyParam));
+    if (propertyTypeParam && ["house", "land", "apartment", "commercial", "all"].includes(propertyTypeParam)) setPropertyType(propertyTypeParam);
   }, [searchParams]);
 
   const filteredListings = listings.filter(listing => {
@@ -73,18 +97,29 @@ const ListingsPage = () => {
     );
   });
 
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleFilter = () => {
+    fetchListings();
     const url = new URL(window.location.href);
     url.searchParams.set("query", searchQuery);
+    url.searchParams.set("type", listingType);
+    if (county) url.searchParams.set("county_id", String(county));
+    else url.searchParams.delete("county_id");
+    url.searchParams.set("property_type", propertyType);
+    if (maxPrice) url.searchParams.set("max_price", maxPrice);
+    else url.searchParams.delete("max_price");
     window.history.pushState({}, "", url);
   };
 
   const handleTypeChange = (type: string) => {
     setListingType(type);
-    const url = new URL(window.location.href);
-    url.searchParams.set("type", type);
-    window.history.pushState({}, "", url);
+  };
+
+  const handleCountyChange = (countyId: number | null) => {
+    setCounty(countyId);
+  };
+
+  const handlePropertyTypeChange = (type: string) => {
+    setPropertyType(type);
   };
 
   if (loading) {
@@ -110,56 +145,21 @@ const ListingsPage = () => {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      {/* Search Section */}
-      <div className="mb-8">
-        <form onSubmit={handleSearch} className="max-w-2xl mx-auto">
-          <div className="flex gap-4">
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by title, location, or description..."
-              className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange"
-            />
-            <button
-              type="submit"
-              className="px-6 py-2 bg-orange text-white rounded-lg hover:bg-orange-dark transition-colors"
-            >
-              Search
-            </button>
-          </div>
-        </form>
-      </div>
-
       {/* Filter Section */}
-      <div className="mb-8">
-        <div className="flex justify-center gap-4">
-          <button
-            onClick={() => handleTypeChange("all")}
-            className={`px-4 py-2 rounded-lg ${
-              listingType === "all" ? "bg-orange text-white" : "bg-gray-200 text-gray-800"
-            }`}
-          >
-            All Properties
-          </button>
-          <button
-            onClick={() => handleTypeChange("rent")}
-            className={`px-4 py-2 rounded-lg ${
-              listingType === "rent" ? "bg-orange text-white" : "bg-gray-200 text-gray-800"
-            }`}
-          >
-            For Rent
-          </button>
-          <button
-            onClick={() => handleTypeChange("sale")}
-            className={`px-4 py-2 rounded-lg ${
-              listingType === "sale" ? "bg-orange text-white" : "bg-gray-200 text-gray-800"
-            }`}
-          >
-            For Sale
-          </button>
-        </div>
-      </div>
+      <PropertyFilterBar
+        listingType={listingType}
+        county={county}
+        propertyType={propertyType}
+        counties={counties}
+        maxPrice={maxPrice}
+        searchQuery={searchQuery}
+        onListingTypeChange={handleTypeChange}
+        onCountyChange={handleCountyChange}
+        onPropertyTypeChange={handlePropertyTypeChange}
+        onMaxPriceChange={setMaxPrice}
+        onSearchQueryChange={setSearchQuery}
+        onFilter={handleFilter}
+      />
 
       {/* Results Count */}
       <div className="mb-6">
@@ -169,7 +169,7 @@ const ListingsPage = () => {
       </div>
 
       {/* Properties Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <div className="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-6 xl:grid-cols-6 gap-2">
         {filteredListings.map((listing) => (
           <Link
             href={`/listings/${listing.id}`}

@@ -232,8 +232,7 @@ const Header = () => {
                       fill="#FFFFFF"
                     />
                   </svg>
-
-                  <div>
+                  <div className="hidden sm:block">
                     <p className="font-medium text-custom-sm text-red">
                       WishList
                     </p>

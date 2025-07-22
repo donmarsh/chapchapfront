@@ -37,7 +37,7 @@ const VehicleSingleItem: React.FC<VehicleSingleItemProps> = ({ item }) => {
                         className="object-cover"
                     />
                 </div>
-                <div className="p-4">
+                <div className="p-2">
                     <h3 className="text-lg font-semibold text-gray-800 mb-2">
                         {item.make} {item.model}
                     </h3>
@@ -45,7 +45,7 @@ const VehicleSingleItem: React.FC<VehicleSingleItemProps> = ({ item }) => {
                         <p className="text-xl font-bold text-orange">
                             {item.currency} {item.price.toLocaleString()}
                         </p>
-                        <div className="grid grid-cols-2 gap-2 text-sm text-gray-600">
+                        <div className="grid grid-cols-1 gap-1 md:grid-cols-1 sm:grid-cols-1 text-sm text-gray-600">
                             <p>Registration: {item.registration_year}</p>
                             <p>Mileage: {item.mileage.toLocaleString()} km</p>
                             <p>Fuel: {item.fuel_type}</p>

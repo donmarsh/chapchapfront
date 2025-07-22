@@ -15,6 +15,8 @@ export async function GET(request: NextRequest) {
       'max_price',
       'page',
       'limit',
+      'county_id',
+      'property_type', // Updated to match the new property type field
       'store_id'
     ];
     
@@ -28,7 +30,7 @@ export async function GET(request: NextRequest) {
     
     // Build the API URL with query parameters
     const apiUrl = `${process.env.NEXT_PUBLIC_API_URL}/listings?${params.toString()}`;
-    
+    console.log("Fetching listings from:", apiUrl);
     // Set up headers with no auth
     const headers: HeadersInit = {
       'Content-Type': 'application/json',

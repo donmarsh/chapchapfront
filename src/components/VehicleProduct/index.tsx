@@ -52,7 +52,7 @@ const VehicleProduct: React.FC<VehicleProductProps> = ({ store, items }) => {
             {store.description && (
               <p className="text-gray-600 mb-4">{store.description}</p>
             )}
-            <div className="flex flex-wrap gap-4 justify-center md:justify-start">
+            <div className="flex flex-wrap gap-2 justify-center md:justify-start">
               {store.telephone && (
                 <div className="flex items-center gap-2">
                   <svg
@@ -128,7 +128,7 @@ const VehicleProduct: React.FC<VehicleProductProps> = ({ store, items }) => {
       </div>
 
       {/* Vehicles Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <div className="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-6 xl:grid-cols-6 gap-2">
         {items.length > 0 ? (
           items.map((item) => (
             <VehicleSingleItem key={item.id} item={item} />
