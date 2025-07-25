@@ -28,7 +28,6 @@ async function getStoreData(id: string, search: string = "") {
     } else {
       apiUrl = `${process.env.NEXT_PUBLIC_API_URL}/products?store=${id}${search ? `&query=${encodeURIComponent(search)}` : ''}`;
     }
-    console.log(apiUrl);
     const productsResponse = await fetch(apiUrl, {
       cache: 'no-store'
     });
@@ -51,10 +50,12 @@ async function getStoreData(id: string, search: string = "") {
   }
 }
 
-export default async function StorePage({ params, searchParams }: { params: Promise<{ id: string }>, searchParams?: { [key: string]: string } }) {
+
+export default async function StorePage({ params, searchParams }: { params: Promise<{ id: string }>, searchParams?: Promise<{ [key: string]: string }> }) {
   try {
     const { id } = await params;
-    const search = await searchParams?.search || "";
+    const searchObj = searchParams ? await searchParams : {};
+    const search = searchObj.search || "";
     const { store, products, productType } = await getStoreData(id, search);
 
     return (
