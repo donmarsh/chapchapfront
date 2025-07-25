@@ -32,9 +32,9 @@ interface ListingProductProps {
 
 const ListingProduct: React.FC<ListingProductProps> = ({ store, items }) => {
     return (
-        <div className="container mx-auto pt-30 px-4 py-8">
+        <div className="container mx-auto px-4 py-8">
             {/* Store Details Section */}
-            <div className="bg-white rounded-lg shadow-md p-6 mb-8">
+            <div className="bg-white rounded-lg shadow-md p-2 mb-2">
                 <div className="flex flex-col md:flex-row items-center gap-6">
                     {/* Store Logo */}
                     <div className="w-32 h-32 relative rounded-lg overflow-hidden bg-gray-100">
@@ -125,7 +125,7 @@ const ListingProduct: React.FC<ListingProductProps> = ({ store, items }) => {
             </div>
 
             {/* Property Listings Grid */}
-            <div className="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-6 xl:grid-cols-6 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2">
                 {items.length > 0 ? (
                     items.map((item) => (
                         <SingleItem key={item.id} item={item} />

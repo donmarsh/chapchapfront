@@ -9,6 +9,7 @@ export async function GET(request: NextRequest) {
     const params = new URLSearchParams();
     const apiParams = [
       'property_id',
+      'query',
       'listing_type',
       'status',
       'min_price',

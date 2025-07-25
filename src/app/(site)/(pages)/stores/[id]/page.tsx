@@ -4,7 +4,7 @@ import ListingProduct from "@/components/ListingProduct";
 import StoreProducts from "@/components/StoreProducts";
 import { Store } from "@/types/store";
 
-async function getStoreData(id: string) {
+async function getStoreData(id: string, search: string = "") {
   try {
     // Fetch store details
     const host = process.env.NEXT_PUBLIC_HOST_URL;
@@ -18,17 +18,15 @@ async function getStoreData(id: string) {
     }
 
     const store = await storeResponse.json();
-    console.log(store.product_categories.name);
     // Determine the correct API endpoint based on store's product category
     const productCategory = store.product_categories.name.toLowerCase();
     let apiUrl;
-    
     if (productCategory === 'vehicles') {
-      apiUrl = `${process.env.NEXT_PUBLIC_API_URL}/vehicles?store_id=${id}`;
+      apiUrl = `${process.env.NEXT_PUBLIC_API_URL}/vehicles?store_id=${id}${search ? `&query=${encodeURIComponent(search)}` : ''}`;
     } else if (productCategory === 'real estate' || productCategory === 'properties') {
-      apiUrl = `${process.env.NEXT_PUBLIC_API_URL}/listings?store_id=${id}`;
+      apiUrl = `${process.env.NEXT_PUBLIC_API_URL}/listings?store_id=${id}${search ? `&query=${encodeURIComponent(search)}` : ''}`;
     } else {
-      apiUrl = `${process.env.NEXT_PUBLIC_API_URL}/products?store=${id}`;
+      apiUrl = `${process.env.NEXT_PUBLIC_API_URL}/products?store=${id}${search ? `&query=${encodeURIComponent(search)}` : ''}`;
     }
     console.log(apiUrl);
     const productsResponse = await fetch(apiUrl, {
@@ -43,7 +41,6 @@ async function getStoreData(id: string) {
     if(productCategory=='real estate' || productCategory=='properties') {
       data = data.data;
     }
-    console.log(data);
     return { 
       store, 
       products: data,
@@ -54,13 +51,29 @@ async function getStoreData(id: string) {
   }
 }
 
-export default async function StorePage({ params }: { params: Promise<{ id: string }> }) {
+export default async function StorePage({ params, searchParams }: { params: Promise<{ id: string }>, searchParams?: { [key: string]: string } }) {
   try {
     const { id } = await params;
-    const { store, products, productType } = await getStoreData(id);
-    console  
+    const search = await searchParams?.search || "";
+    const { store, products, productType } = await getStoreData(id, search);
+
     return (
-      <main className="container mx-auto px-4 py-8">
+      <main className="container mx-auto px-4 py-8 pt-28">
+        <form className="flex items-center gap-2 mb-6" method="GET">
+          <input
+            type="text"
+            name="search"
+            defaultValue={search}
+            placeholder="Search..."
+            className="px-3 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange w-64"
+          />
+          <button
+            type="submit"
+            className="px-4 py-2 rounded-lg bg-orange text-white font-semibold hover:bg-orange transition-colors"
+          >
+            Search
+          </button>
+        </form>
         {productType === 'vehicles' ? (
           <VehicleProduct store={store} items={products} />
         ) : productType === 'real estate' ? (
