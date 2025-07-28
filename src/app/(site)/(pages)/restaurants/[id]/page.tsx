@@ -48,7 +48,6 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
   try {
     const { id } = await params;
     const { store, products } = await getRestaurantData(id);
-    console  
     return (
       <main className="container mx-auto px-4 py-8">
           <FoodProduct store={store} foods={products} />

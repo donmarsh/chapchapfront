@@ -92,6 +92,37 @@ const StoreProducts = ({ store, products }: StoreProductsProps) => {
                   <span className="text-gray-600">{store.email}</span>
                 </div>
               )}
+              {store.address && (
+                <div className="flex items-center gap-2">
+                  <svg
+                    className="w-5 h-5 text-gray-600"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"
+                    />
+                    <circle cx="12" cy="10" r="3" stroke="currentColor" strokeWidth="2" fill="none" />
+                  </svg>
+                  <span className="text-gray-600">{store.address}</span>
+                </div>
+              )}
+              {store.county && (
+                <div className="flex items-center gap-2">
+                  
+                  <span className="text-gray-600">County:{store.county.countyName}</span>
+                </div>
+              )}
+              {store.sub_county && (
+                <div className="flex items-center gap-2">
+                
+                  <span className="text-gray-600">Sub County:{store.sub_county.subCounty}</span>
+                </div>
+              )}
             </div>
             {/* Social Media Links */}
             {store.social_media_links && store.social_media_links.length > 0 && (

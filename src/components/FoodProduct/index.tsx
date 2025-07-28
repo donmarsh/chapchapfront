@@ -123,7 +123,7 @@ const StoreFoods = ({ store, foods }: StoreFoodsProps) => {
       </div>
 
       {/* Foods Grid */}
-      <div className="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-6 xl:grid-cols-6 gap-2">
+      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-2">
         {(selectedSection
           ? foods.filter(f => f.food_sections && f.food_sections.id === selectedSection)
           : foods

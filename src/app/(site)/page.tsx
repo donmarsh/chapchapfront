@@ -22,14 +22,13 @@ async function getHomeData() {
       throw new Error(`Failed to fetch home data ${res.statusText}`);
     }
     const data = await res.json();
-    console.log(data);
     // Validate data structure
     if (!data || typeof data !== 'object') {
       throw new Error('Invalid data structure received from API');
     }
 
     // Ensure all required arrays exist
-    const { brands, featuredProducts, topBanners,clickBanners, bottomBanners, categories } = data;
+    const { brands, featuredProducts, topBanners, clickBanners, bottomBanners, categories, sideBanners } = data;
     if (!Array.isArray(brands) || !Array.isArray(featuredProducts) || 
         !Array.isArray(topBanners) || !Array.isArray(categories)) {
     
@@ -45,7 +44,7 @@ async function getHomeData() {
 export default async function HomePage() {
   try {
     
-    const { serviceCategories, productCategories, brands, featuredProducts, topBanners, clickBanners, bottomBanners, categories } = await getHomeData();
+    const { serviceCategories, productCategories, brands, featuredProducts, topBanners, clickBanners, bottomBanners, categories, sideBanners } = await getHomeData();
     // Server-side logging with data validation
     
 
@@ -62,7 +61,8 @@ export default async function HomePage() {
           banners={topBanners}
           categories={categories} 
           clickBanners={clickBanners}
-        bottomBanners={bottomBanners}/>
+        bottomBanners={bottomBanners}
+        sideBanners={sideBanners}/>
       </main>
     );
   } catch (error) {

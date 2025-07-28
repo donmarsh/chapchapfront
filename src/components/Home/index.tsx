@@ -7,6 +7,7 @@ import Brands from "./Brands";
 import StoreTypes from "./StoreTypes";
 import ClickBanners from "./ClickBanners";
 import Sidebar from "./Sidebar";
+import SideBanners from "./SideBanners";
 
 interface HomeProps {
   serviceCategories: any[];
@@ -17,6 +18,7 @@ interface HomeProps {
   categories: any[];
   clickBanners: any[];
   bottomBanners: any[];
+  sideBanners: any[];
 }
 
 const Home = ({
@@ -27,9 +29,10 @@ const Home = ({
   banners,
   categories,
   clickBanners,
+  bottomBanners,
+  sideBanners
 }: HomeProps) => {
   const [isLoading, setIsLoading] = useState(true);
-
   useEffect(() => {
     setIsLoading(false);
   }, []);
@@ -41,18 +44,19 @@ const Home = ({
   return (
  <main className="pt-[72px]">
   <div className="grid grid-cols-1 md:grid-cols-[250px_minmax(0,1fr)] gap-0 relative">
-    <div className="pl-1 hidden md:block">
+    <div className="pl-1 hidden md:block flex flex-col gap-4">
       <Sidebar
         services={serviceCategories}
         productCategories={productCategories}
       />
+      <SideBanners banners={sideBanners} />
     </div>
     <div className="px-4 md:px-6">
       <Hero banners={banners} />
       <ClickBanners banners={clickBanners} />
       <StoreTypes />
+       <Categories categories={categories} />
       <FeaturedProducts products={featuredProducts} />
-      <Categories categories={categories} />
       <Brands brands={brands} />
     </div>
   </div>

@@ -52,6 +52,18 @@ const VehicleProduct: React.FC<VehicleProductProps> = ({ store, items }) => {
             {store.description && (
               <p className="text-gray-600 mb-4">{store.description}</p>
             )}
+            {/* Store Address, County, Sub County */}
+            <div className="mb-2">
+              {store.address && (
+                <p className="text-gray-700"><span className="font-semibold">Address:</span> {store.address}</p>
+              )}
+              {store.county && (
+                <p className="text-gray-700"><span className="font-semibold">County:</span> {store.county.countyName}</p>
+              )}
+              {store.sub_county && (
+                <p className="text-gray-700"><span className="font-semibold">Sub County:</span> {store.sub_county.subCounty}</p>
+              )}
+            </div>
             <div className="flex flex-wrap gap-2 justify-center md:justify-start">
               {store.telephone && (
                 <div className="flex items-center gap-2">
