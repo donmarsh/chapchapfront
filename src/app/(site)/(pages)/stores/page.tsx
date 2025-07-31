@@ -119,7 +119,7 @@ const StoresPage = () => {
         </form>
 
         <button
-            onClick={() => router.back()}
+            onClick={() => router.push("/")}
             className="mb-4 text-orange hover:text-orange-dark font-medium flex items-center"
         >
           <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">

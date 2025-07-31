@@ -4,10 +4,12 @@ import useSWR from "swr";
 import { fetcher } from "@/utils/fetcher";
 import Image from "next/image";
 import { Store } from "@/types/store";
+import {useRouter} from "next/navigation";
 
 const ServicesPage = () => {
   const [search, setSearch] = useState("");
   const [query, setQuery] = useState("");
+  const router = useRouter();
 
   const baseUrl = "/api/services";
   const url = query ? `${baseUrl}?query=${encodeURIComponent(query)}` : baseUrl;
@@ -22,6 +24,15 @@ const ServicesPage = () => {
 
   return (
       <div className="container mx-auto py-8">
+        <button
+            onClick={() => router.push("/")}
+            className="mb-4 text-orange hover:text-orange-dark font-medium flex items-center"
+        >
+          <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          Back
+        </button>
         <h1 className="text-2xl font-bold mb-4">Service Providers</h1>
         <div className="mb-4 flex items-center gap-2">
           <input

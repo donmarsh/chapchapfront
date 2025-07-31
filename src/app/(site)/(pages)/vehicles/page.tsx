@@ -2,10 +2,11 @@
 import React, { useState, useEffect } from "react";
 import useSWR from "swr";
 import { Product } from "@/types/product";
-import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import ProductView from "@/components/Product";
+import {router} from "next/client";
+import {useRouter} from "next/navigation";
 
 interface Vehicle {
   id: string;
@@ -27,6 +28,7 @@ const fetcher = (url: string) =>
     });
 
 const VehiclesPage = () => {
+  const router = useRouter();
   const [tab, setTab] = useState<"vehicles" | "spareparts">(() => {
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
@@ -150,6 +152,15 @@ const VehiclesPage = () => {
 
   return (
       <div className="container mx-auto px-4 py-8">
+        <button
+            onClick={() => router.push("/")}
+            className="mb-4 text-orange hover:text-orange-dark font-medium flex items-center"
+        >
+          <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          Back
+        </button>
         {/* Tabs */}
         <div className="flex gap-4 mb-8 justify-center">
           <button
