@@ -86,7 +86,16 @@ const StoresPage = () => {
   if (storeError) return <div>Error: {storeError.message}</div>;
 
   return (
-      <div className="max-w-[1170px] mx-auto pt-24 px-4 sm:px-4 md:pt-8 lg:px-4 py-6">
+      <div className="max-w-[1170px] container mx-auto px-4 py-8 pt-24 sm:pt-36 md:pt-24 lg:pt-8">
+          <button
+              onClick={() => router.push("/")}
+              className="mb-4 text-orange hover:text-orange-dark font-medium flex items-center"
+          >
+              <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              Back
+          </button>
         <form onSubmit={handleFilter} className="flex flex-col md:flex-row gap-4 mb-6 items-center">
           <input
               type="text"
@@ -118,15 +127,7 @@ const StoresPage = () => {
           </button>
         </form>
 
-        <button
-            onClick={() => router.push("/")}
-            className="mb-4 text-orange hover:text-orange-dark font-medium flex items-center"
-        >
-          <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-          </svg>
-          Back
-        </button>
+
 
         <h1 className="text-3xl font-bold mb-6">Stores</h1>
 

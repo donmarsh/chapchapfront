@@ -23,7 +23,7 @@ const ServicesPage = () => {
   };
 
   return (
-      <div className="container mx-auto py-8">
+      <div className="container mx-auto px-4 py-8 pt-24 sm:pt-36 md:pt-24 lg:pt-8">
         <button
             onClick={() => router.push("/")}
             className="mb-4 text-orange hover:text-orange-dark font-medium flex items-center"

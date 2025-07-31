@@ -50,11 +50,14 @@ const PropertyFilterBar: React.FC<PropertyFilterBarProps> = ({
     onFilter();
   };
   return (
-    <form className="flex flex-row items-center gap-3 mb-4 w-full" onSubmit={handleSubmit}>
+    <form
+      className="flex flex-row flex-wrap items-center gap-3 mb-4 w-full"
+      onSubmit={handleSubmit}
+    >
       <select
         value={listingType}
         onChange={(e) => onListingTypeChange(e.target.value)}
-        className="px-3 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange min-w-[110px]"
+        className="px-3 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange min-w-[110px] w-full sm:w-auto"
       >
         {listingTypes.map((type) => (
           <option key={type.value} value={type.value}>{type.label}</option>
@@ -63,7 +66,7 @@ const PropertyFilterBar: React.FC<PropertyFilterBarProps> = ({
       <select
         value={county ?? ""}
         onChange={(e) => onCountyChange(e.target.value ? Number(e.target.value) : null)}
-        className="px-3 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange min-w-[130px]"
+        className="px-3 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange min-w-[130px] w-full sm:w-auto"
       >
         <option value="">All Counties</option>
         {counties.map((county) => (
@@ -73,7 +76,7 @@ const PropertyFilterBar: React.FC<PropertyFilterBarProps> = ({
       <select
         value={propertyType}
         onChange={(e) => onPropertyTypeChange(e.target.value)}
-        className="px-3 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange min-w-[130px]"
+        className="px-3 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange min-w-[130px] w-full sm:w-auto"
       >
         {propertyTypes.map((type) => (
           <option key={type.value} value={type.value}>{type.label}</option>
@@ -84,19 +87,19 @@ const PropertyFilterBar: React.FC<PropertyFilterBarProps> = ({
         value={searchQuery}
         onChange={(e) => onSearchQueryChange(e.target.value)}
         placeholder="Search..."
-        className="px-3 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange w-48"
+        className="px-3 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange w-full sm:w-48"
       />
       <input
         type="number"
         value={maxPrice}
         onChange={(e) => onMaxPriceChange(e.target.value)}
         placeholder="Max Price"
-        className="px-3 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange w-32"
+        className="px-3 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange w-full sm:w-32"
         min={0}
       />
       <button
         type="submit"
-        className="px-4 py-2 rounded-lg bg-orange text-white font-semibold hover:bg-orange-600 transition-colors"
+        className="px-4 py-2 rounded-lg bg-orange text-white font-semibold hover:bg-orange-600 transition-colors w-full sm:w-auto"
       >
         Search
       </button>

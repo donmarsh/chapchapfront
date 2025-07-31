@@ -151,7 +151,7 @@ const VehiclesPage = () => {
   }
 
   return (
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-8 pt-24 sm:pt-36 md:pt-24 lg:pt-8">
         <button
             onClick={() => router.push("/")}
             className="mb-4 text-orange hover:text-orange-dark font-medium flex items-center"
@@ -193,18 +193,18 @@ const VehiclesPage = () => {
               {/* Filter Section */}
               <div className="mb-8">
                 <form onSubmit={handleVehicleSearch} className="max-w-2xl mx-auto">
-                  <div className="flex gap-4">
+                  <div className="flex flex-wrap gap-4">
                     <input
                         type="text"
                         value={vehicleQueryInput}
                         onChange={(e) => setVehicleQueryInput(e.target.value)}
                         placeholder="Search by make or model..."
-                        className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange"
+                        className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange w-full sm:w-auto"
                     />
                     <select
                         value={vehicleYearInput}
                         onChange={(e) => setVehicleYearInput(e.target.value)}
-                        className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange"
+                        className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange w-full sm:w-auto"
                     >
                       <option value="">All Years</option>
                       {allYears.map((year) => (
@@ -216,7 +216,7 @@ const VehiclesPage = () => {
                     <select
                         value={vehicleConditionInput}
                         onChange={(e) => setVehicleConditionInput(e.target.value)}
-                        className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange"
+                        className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange w-full sm:w-auto"
                     >
                       <option value="">All Conditions</option>
                       <option value="New">New</option>
