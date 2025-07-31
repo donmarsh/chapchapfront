@@ -14,8 +14,6 @@ async function getHomeData() {
     const apiUrl = `${host}/api/home`;
     
     const res = await fetch(apiUrl, { 
-      cache: "no-store",
-      next: { revalidate: 0 }
     });
     
     if (!res.ok) {

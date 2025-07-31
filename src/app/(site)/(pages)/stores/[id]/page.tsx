@@ -2,7 +2,6 @@ import React from "react";
 import VehicleProduct from "@/components/VehicleProduct";
 import ListingProduct from "@/components/ListingProduct";
 import StoreProducts from "@/components/StoreProducts";
-import { Store } from "@/types/store";
 
 async function getStoreData(id: string, search: string = "") {
   try {
