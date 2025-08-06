@@ -37,26 +37,25 @@ const ServiceProducts = ({ store }: StoreProductsProps) => {
           </div>
         )}
         {/* Store Logo */}
-        <div className="relative rounded-lg overflow-hidden bg-gray-100 mb-1 w-[250px] h-[250px] flex items-center justify-center">
-          {store.is_verified && (
-            <span className="absolute top-2 right-2 z-10 bg-orange text-white text-xs font-semibold px-3 py-1 rounded-full shadow-lg">
-              Verified
-            </span>
-          )}
-          {store.logoUrl ? (
-            <Image
-              src={`${store.logoUrl}`}
-              alt={store.name}
-              width={250}
-              height={250}
-              className="object-fill"
-            />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center text-gray-400">
-              No Logo
-            </div>
-          )}
-        </div>
+          <div className="w-32 h-32 relative rounded-full overflow-hidden border border-orange  bg-gray-100">
+              {store.is_verified && (
+                  <span className="absolute top-2 right-2 z-10 bg-orange text-white text-xs font-semibold px-3 py-1 rounded-full shadow-lg">
+                Verified
+              </span>
+              )}
+              {store.logoUrl ? (
+                  <Image
+                      src={`${store.logoUrl}`}
+                      alt={store.name}
+                      fill
+                      className="object-contain rounded-full"
+                  />
+              ) : (
+                  <div className="w-full h-full flex items-center justify-center text-gray-400">
+                      No Logo
+                  </div>
+              )}
+          </div>
         {/* Store Name */}
         <h1 className="text-2xl font-bold text-dark mb-1 text-center">{store.name}</h1>
         {/* Social Media Links */}

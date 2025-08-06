@@ -58,8 +58,8 @@ export default async function StorePage({ params, searchParams }: { params: Prom
     const { store, products, productType } = await getStoreData(id, search);
 
     return (
-      <main className="container mx-auto px-4 py-8 pt-28">
-        <form className="flex items-center gap-2 mb-6" method="GET">
+      <main className="container mx-auto px-4 py-8 pt-28 md:pt-22 lg:pt-10">
+        <form className="flex items-center gap-2 mb-6 px-4" method="GET">
           <input
             type="text"
             name="search"

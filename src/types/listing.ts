@@ -1,5 +1,7 @@
 export type Listing = {
-  id: string;
+    storeAverageRating:number;
+    storeRatingsCount:number;
+    id: string;
   heading: string;
   description?: string;
   property_id: number;
@@ -38,5 +40,6 @@ export type Listing = {
       address: string;
       logoUrl?: string;
     };
+
   };
 }

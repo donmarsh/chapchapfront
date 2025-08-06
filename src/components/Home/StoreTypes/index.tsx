@@ -30,7 +30,7 @@ const storeTypes = [
   },
   {
     label: "Trending",
-    href: "/stores",
+    href: "/trending",
     icon: "/images/categories/trending.svg",
   },
 ];

@@ -37,13 +37,18 @@ const ListingProduct: React.FC<ListingProductProps> = ({ store, items }) => {
             <div className="bg-white rounded-lg shadow-md p-2 mb-2">
                 <div className="flex flex-col md:flex-row items-center gap-6">
                     {/* Store Logo */}
-                    <div className="w-32 h-32 relative rounded-lg overflow-hidden bg-gray-100">
+                    <div className="w-32 h-32 relative rounded-full border border-orange overflow-hidden bg-gray-100">
+                        {store.is_verified && (
+                            <span className="absolute top-2 right-2 z-10 bg-orange text-white text-xs font-semibold px-3 py-1 rounded-full shadow-lg">
+                                Verified
+                              </span>
+                        )}
                         {store.logoUrl ? (
                             <Image
                                 src={`${store.logoUrl}`}
                                 alt={store.name}
                                 fill
-                                className="object-contain"
+                                className="object-contain rounded-full"
                             />
                         ) : (
                             <div className="w-full h-full flex items-center justify-center text-gray-400">
