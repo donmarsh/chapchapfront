@@ -275,7 +275,7 @@ const Header = () => {
                     </span>
                   </span>
 
-                  <div>
+                  <div className="hidden sm:block">
                     <span className="block text-2xs text-red uppercase">
                       cart
                     </span>
