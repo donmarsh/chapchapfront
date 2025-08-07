@@ -21,9 +21,12 @@ interface Service {
 interface SidebarProps {
   productCategories: Category[];
   services: Service[];
+  mobileOpen: boolean;
+  setMobileOpen: (open: boolean) => void;
+
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ productCategories, services }) => {
+const Sidebar: React.FC<SidebarProps> = ({ productCategories, services, mobileOpen,setMobileOpen }) => {
   const [hoveredCategory, setHoveredCategory] = useState<number | null>(null);
   const [hoverServices, setHoverServices] = useState(false);
   const [submenuPosition, setSubmenuPosition] = useState({ top: 0, left: 0 });
@@ -35,7 +38,6 @@ const Sidebar: React.FC<SidebarProps> = ({ productCategories, services }) => {
   const servicesRef = useRef<HTMLDivElement | null>(null);
   const sidebarRef = useRef<HTMLDivElement | null>(null);
   
-  console.log(productCategories);
 
   const clearCategoryTimeout = () => {
     if (categoryHideTimeout) clearTimeout(categoryHideTimeout);
@@ -121,6 +123,10 @@ const Sidebar: React.FC<SidebarProps> = ({ productCategories, services }) => {
     setServicesHideTimeout(setTimeout(() => setHoverServices(false), 200));
   };
 
+
+  // Overlay for mobile
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+
   return (
     <>
       <style jsx global>{`
@@ -132,69 +138,149 @@ const Sidebar: React.FC<SidebarProps> = ({ productCategories, services }) => {
           display: none;
         }
       `}</style>
-      <aside 
-        ref={sidebarRef}
-        className="w-[250px] h-[640px] bg-[#f7fafd] border shadow-md rounded-2xl overflow-hidden"
-      >
-        <div className="overflow-y-scroll h-full py-2 scrollbar-hide">
-          <div className="px-4 pb-2 text-sm text-gray-500 font-semibold">Categories</div>
-
-          <div 
-            onMouseEnter={() => {
-              // Keep category submenu visible when hovering over categories section
-              clearCategoryTimeout();
-            }}
-            onMouseLeave={() => {
-              // Only start hide timeout when leaving the entire categories section
-              if (hoveredCategory) {
-                setCategoryHideTimeout(setTimeout(() => setHoveredCategory(null), 200));
-              }
-            }}
+      {/* Mobile overlay */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-[10000] bg-black bg-opacity-40 flex md:hidden" onClick={() => setMobileOpen(false)}>
+          <aside
+            ref={sidebarRef}
+            className="relative w-[250px] h-full bg-[#f7fafd] border shadow-md rounded-r-2xl overflow-hidden animate-slideInLeft"
+            onClick={e => e.stopPropagation()}
           >
-            {productCategories
-              .filter((cat) => cat.name.toLowerCase() !== "services")
-              .map((cat) => (
-              <div
-                key={cat.id}
-                ref={(el) => { categoryRefs.current[cat.id] = el; }}
-                onMouseEnter={(e) => handleCategoryHover(cat.id, e)}
-                className="relative group"
+            <button
+              aria-label="Close menu"
+              className="absolute top-3 right-3 p-2 rounded-full bg-white border shadow text-gray-700 z-10"
+              onClick={() => setMobileOpen(false)}
+            >
+              <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5"><line x1="4" y1="4" x2="16" y2="16" /><line x1="16" y1="4" x2="4" y2="16" /></svg>
+            </button>
+            <div className="overflow-y-scroll h-full py-2 scrollbar-hide">
+              <div className="px-4 pb-2 text-sm text-gray-500 font-semibold">Categories</div>
+              <div 
+                onMouseEnter={() => { clearCategoryTimeout(); }}
+                onMouseLeave={() => { if (hoveredCategory) { setCategoryHideTimeout(setTimeout(() => setHoveredCategory(null), 200)); } }}
               >
-                <Link
-                  href={`/products?category=${encodeURIComponent(cat.name)}`}
+                <>
+                  {productCategories
+                    .filter((cat) => cat.name.toLowerCase() !== "services")
+                    .map((cat) => (
+                      <div
+                        key={cat.id}
+                        ref={(el) => { categoryRefs.current[cat.id] = el; }}
+                        onMouseEnter={(e) => handleCategoryHover(cat.id, e)}
+                        className="relative group"
+                      >
+                        <Link
+                          href={`/products?category=${encodeURIComponent(cat.name)}`}
+                          className={`flex items-center w-full px-4 py-3 text-sm text-left transition-all relative ${
+                            hoveredCategory === cat.id ? "bg-[#e3eaf5] text-blue-600 shadow font-semibold" : "hover:bg-[#e3eaf5] text-gray-800"
+                          }`}
+                          style={{ minHeight: 48 }}
+                        >
+                          {cat.image_url && (
+                            <Image
+                              src={getImageUrl(cat.image_url)}
+                              alt={cat.name}
+                              width={24}
+                              height={24}
+                              className="w-6 h-6 object-contain rounded mr-3"
+                            />
+                          )}
+                          <span className="flex-1 truncate">{cat.name}</span>
+                          {cat.count && (
+                            <span className="text-xs text-gray-500 whitespace-nowrap ml-auto">{cat.count.toLocaleString()} ads</span>
+                          )}
+                          {cat.product_sub_categories && cat.product_sub_categories.length > 0 && (
+                            <span className="absolute right-4 top-1/2 -translate-y-1/2">
+                              <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                              </svg>
+                            </span>
+                          )}
+                        </Link>
+                      </div>
+                    ))}
+                </>
+              </div>
+              {/* Services Section */}
+              <div
+                onMouseEnter={handleServicesHover}
+                onMouseLeave={handleServicesLeave}
+                className="relative group mt-4"
+              >
+                <div className="px-4 pb-2 text-sm text-gray-500 font-semibold">Services</div>
+                <button
                   className={`flex items-center w-full px-4 py-3 text-sm text-left transition-all relative ${
-                    hoveredCategory === cat.id ? "bg-[#e3eaf5] text-blue-600 shadow font-semibold" : "hover:bg-[#e3eaf5] text-gray-800"
+                    hoverServices ? "bg-[#e3eaf5] text-blue-600 shadow font-semibold" : "hover:bg-[#e3eaf5] text-gray-800"
                   }`}
                   style={{ minHeight: 48 }}
                 >
-                  {cat.image_url && (
-                    <Image
-                      src={getImageUrl(cat.image_url)}
-                      alt={cat.name}
-                      width={24}
-                      height={24}
-                      className="w-6 h-6 object-contain rounded mr-3"
-                    />
-                  )}
-                  <span className="flex-1 truncate">{cat.name}</span>
-                  {cat.count && (
-                    <span className="text-xs text-gray-500 whitespace-nowrap ml-auto">{cat.count.toLocaleString()} ads</span>
-                  )}
-                  {cat.product_sub_categories && cat.product_sub_categories.length > 0 && (
-                    <span className="absolute right-4 top-1/2 -translate-y-1/2">
-                      <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                      </svg>
-                    </span>
-                  )}
-                </Link>
+                  <span className="flex-1">All Services</span>
+                  <span className="absolute right-4 top-1/2 -translate-y-1/2">
+                    <svg className="w-4 h-4 text-gray-400 group-hover:text-gray-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </button>
               </div>
-            ))}
+            </div>
+          </aside>
+        </div>
+      )}
+      {/* Desktop sidebar */}
+      <aside
+        ref={sidebarRef}
+        className="w-[250px] h-[640px] bg-[#f7fafd] border shadow-md rounded-2xl overflow-hidden hidden md:block"
+      >
+        <div className="overflow-y-scroll h-full py-2 scrollbar-hide">
+          <div className="px-4 pb-2 text-sm text-gray-500 font-semibold">Categories</div>
+          <div 
+            onMouseEnter={() => { clearCategoryTimeout(); }}
+            onMouseLeave={() => { if (hoveredCategory) { setCategoryHideTimeout(setTimeout(() => setHoveredCategory(null), 200)); } }}
+          >
+            <>
+              {productCategories
+                .filter((cat) => cat.name.toLowerCase() !== "services")
+                .map((cat) => (
+                  <div
+                    key={cat.id}
+                    ref={(el) => { categoryRefs.current[cat.id] = el; }}
+                    onMouseEnter={(e) => handleCategoryHover(cat.id, e)}
+                    className="relative group"
+                  >
+                    <Link
+                      href={`/products?category=${encodeURIComponent(cat.name)}`}
+                      className={`flex items-center w-full px-4 py-3 text-sm text-left transition-all relative ${
+                        hoveredCategory === cat.id ? "bg-[#e3eaf5] text-blue-600 shadow font-semibold" : "hover:bg-[#e3eaf5] text-gray-800"
+                      }`}
+                      style={{ minHeight: 48 }}
+                    >
+                      {cat.image_url && (
+                        <Image
+                          src={getImageUrl(cat.image_url)}
+                          alt={cat.name}
+                          width={24}
+                          height={24}
+                          className="w-6 h-6 object-contain rounded mr-3"
+                        />
+                      )}
+                      <span className="flex-1 truncate">{cat.name}</span>
+                      {cat.count && (
+                        <span className="text-xs text-gray-500 whitespace-nowrap ml-auto">{cat.count.toLocaleString()} ads</span>
+                      )}
+                      {cat.product_sub_categories && cat.product_sub_categories.length > 0 && (
+                        <span className="absolute right-4 top-1/2 -translate-y-1/2">
+                          <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                          </svg>
+                        </span>
+                      )}
+                    </Link>
+                  </div>
+                ))}
+            </>
           </div>
-
           {/* Services Section */}
           <div
-            ref={servicesRef}
             onMouseEnter={handleServicesHover}
             onMouseLeave={handleServicesLeave}
             className="relative group mt-4"

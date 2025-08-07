@@ -33,6 +33,8 @@ const Home = ({
   sideBanners
 }: HomeProps) => {
   const [isLoading, setIsLoading] = useState(true);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
   useEffect(() => {
     setIsLoading(false);
   }, []);
@@ -44,12 +46,24 @@ const Home = ({
   return (
  <main className="pt-20 md:pt-22 lg:pt-12">
   <div className="grid grid-cols-1 md:grid-cols-[250px_minmax(0,1fr)] gap-0 relative">
-    <div className="pl-1 hidden md:block flex flex-col gap-4">
+    <button
+      aria-label="Open menu"
+      className="md:hidden p-2 max-w-[50px] rounded-lg bg-white border shadow text-gray-700 mr-1"
+      onClick={() => setMobileOpen(true)}
+    >
+        <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="18" x2="21" y2="18" /></svg>
+      </button>
+    
+    <div className="pl-1 flex flex-col gap-4">
       <Sidebar
         services={serviceCategories}
         productCategories={productCategories}
+        mobileOpen={mobileOpen}
+        setMobileOpen={setMobileOpen}
       />
-      <SideBanners banners={sideBanners} />
+      <div className="hidden md:block">
+        <SideBanners banners={sideBanners} />
+      </div>
     </div>
     <div className="px-4 md:px-6">
       <Hero banners={banners} />

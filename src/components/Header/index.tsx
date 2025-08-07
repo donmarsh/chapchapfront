@@ -124,7 +124,8 @@ const Header = () => {
         stickyMenu && "shadow"
       }` } style={{ background: '#d2d2da' }}
     >
-      <div className="max-w-full mx-auto px-4 sm:px-7.5 xl:px-0">
+      <div className="max-w-full mx-auto px-2 sm:px-7.5 xl:px-0">
+        
         {/* <!-- header top start --> */}
         <div
           className={`flex flex-col lg:flex-row gap-5 items-end lg:items-center xl:justify-between ease-out duration-200 ${
@@ -134,7 +135,8 @@ const Header = () => {
           {/* <!-- header top left --> */}
           <div className="xl:w-auto w-full flex flex-col md:flex-row md:items-center gap-2 md:gap-5">
             {/* Logo */}
-            <div className="flex-shrink-0 flex items-center justify-between md:justify-start w-full md:w-auto ml-4 mb-2 md:mb-0">
+            <div className="flex-shrink-0 flex items-center md:justify-start w-full md:w-auto mb-2 md:mb-0">
+              
               <Link className="flex-shrink-0" href="/">
                 <Image
                   src="/images/logo/chapchaplogored.png"

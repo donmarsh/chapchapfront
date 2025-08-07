@@ -39,7 +39,7 @@ const RestaurantsPage = () => {
         </button>
 
         <h1 className="text-3xl font-bold mb-6">Restaurants</h1>
-        <div className="grid grid-cols-4 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {stores?.map((store) => (
               <RestaurantItem key={store.id} store={store} />
           ))}
