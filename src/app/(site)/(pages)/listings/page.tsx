@@ -147,7 +147,7 @@ const ListingsPage = () => {
           Found {filteredListings.length} listing{filteredListings.length !== 1 ? "s" : ""}
         </p>
 
-        <div className="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-6 xl:grid-cols-6 gap-2">
+        <div className="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2">
           {filteredListings.map((listing) => (
               <Link href={`/listings/${listing.id}`} key={listing.id} className="group">
                 <div className="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-300 group-hover:shadow-lg group-hover:-translate-y-1">
