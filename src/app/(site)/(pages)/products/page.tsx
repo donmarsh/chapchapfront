@@ -1,5 +1,4 @@
 import React from 'react';
-import ProductView from '@/components/Product';
 import ProductItem from '@/components/Common/ProductItem';
 
 async function getProducts(searchParams: { [key: string]: string | string[] | undefined }) {
