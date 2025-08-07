@@ -42,7 +42,7 @@ const Home = ({
   }
 
   return (
- <main className="pt-[72px]">
+ <main className="pt-20 md:pt-22 lg:pt-12">
   <div className="grid grid-cols-1 md:grid-cols-[250px_minmax(0,1fr)] gap-0 relative">
     <div className="pl-1 hidden md:block flex flex-col gap-4">
       <Sidebar
