@@ -174,7 +174,7 @@ const QuickViewModal = () => {
             </div>
 
             <div className="max-w-[445px] w-full">
-              {product.discount && product.discount > 0 && (
+              {Number(product.discount) > 0 && (
                 <span className="inline-block text-custom-xs font-medium text-white py-1 px-3 bg-green mb-6.5">
                   {product.discount_type === 'percentage' ? (
                     `SALE ${product.discount}% OFF`
