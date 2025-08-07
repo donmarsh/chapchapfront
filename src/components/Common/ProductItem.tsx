@@ -149,7 +149,9 @@ const ProductItem = ({ item }: { item: Product }) => {
 
       <span className="flex items-center gap-2 font-medium text-lg">
         <span className="text-orange ml-1.5">KES {item.net_price}</span>
-        <span className="text-dark-4 line-through">KES {item.gross_price}</span>
+        {Number(item.discount) > 0 && (
+          <span className="text-dark-4 line-through">KES {item.gross_price}</span>
+        )}
       </span>
     </div>
   );

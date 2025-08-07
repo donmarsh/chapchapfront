@@ -1,4 +1,6 @@
 export interface FoodItem {
+    ratingsCount: number;
+    averageRating: number;
   id: number;
   store_id: number;
   section_id: number;
@@ -23,4 +25,5 @@ export interface FoodItem {
     id: number;
     name: string;
   };
+
 }

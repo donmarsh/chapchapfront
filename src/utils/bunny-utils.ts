@@ -22,17 +22,8 @@ export function getImageUrl(imageUrl: string, width?: number, height?: number): 
   
   // If it's already a BunnyNet URL, handle resizing if needed
   if (isBunnyNetUrl(imageUrl)) {
-    if (width || height) {
-      const separator = imageUrl.includes('?') ? '&' : '?';
-      let resizeParams = '';
-      if (width) resizeParams += `width=${width}`;
-      if (width && height) resizeParams += '&';
-      if (height) resizeParams += `height=${height}`;
-      return `${imageUrl}${separator}${resizeParams}`;
-    }
     return imageUrl;
   }
-  
   // If it's a local URL (starts with /uploads/), prepend the API URL
   if (imageUrl.startsWith('/uploads/')) {
     return `${process.env.NEXT_PUBLIC_API_URL}${imageUrl}`;

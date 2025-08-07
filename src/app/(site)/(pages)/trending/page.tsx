@@ -35,7 +35,7 @@ export default async function ProductsPage({ searchParams }: PageProps) {
     const products = await getProducts(params);
 
     return (
-        <div className="container mx-auto px-4 pt-24 sm:pt-24 md:pt-24 lg:pt-8">
+        <div className="max-w-[1170px] container mx-auto px-4 pt-24 sm:pt-24 md:pt-24 lg:pt-8">
             <Link href="/" className="inline-block bg-white text-orange px-4 py-2 rounded hover:bg-orange-600">
                 Back
             </Link>
