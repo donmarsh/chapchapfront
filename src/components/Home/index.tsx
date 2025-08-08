@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
+import { HiMenu } from "react-icons/hi";
 import Hero from "./Hero";
 import Categories from "./Categories";
 import FeaturedProducts from "./FeaturedProducts";
@@ -48,11 +49,11 @@ const Home = ({
   <div className="grid grid-cols-1 md:grid-cols-[250px_minmax(0,1fr)] gap-0 relative">
     <button
       aria-label="Open menu"
-      className="md:hidden p-2 max-w-[50px] rounded-lg bg-white border shadow text-gray-700 mr-1"
+      className="md:hidden p-2 w-10 mb-1 h-10 rounded-lg bg-white border shadow text-gray-700 mr-1"
       onClick={() => setMobileOpen(true)}
     >
-        <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="18" x2="21" y2="18" /></svg>
-      </button>
+        <HiMenu className="w-5 h-5" />
+    </button>
     
     <div className="pl-1 flex flex-col gap-4">
       <Sidebar

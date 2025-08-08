@@ -10,10 +10,6 @@ import Image from "next/image";
 import { jwtDecode } from "jwt-decode";
 import CountyDropdown from "@/components/CountyDropdown";
 
-interface County {
-  id: number;
-  countyName: string;
-}
 
 const Header = () => {
   const [searchQuery, setSearchQuery] = useState("");
