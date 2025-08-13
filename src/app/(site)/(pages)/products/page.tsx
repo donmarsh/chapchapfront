@@ -32,33 +32,35 @@ type PageProps = {
 
 export default async function ProductsPage({ searchParams }: PageProps) {
     const params = await searchParams;
-  const products = await getProducts(params);
+    const productsResponse = await getProducts(params);
+    const products = productsResponse.data || [];
+    const pagination = productsResponse.pagination || { total: 0, limit: 0, offset: 0, hasMore: false };
 
-  return (
-    <div className="max-w-[1170px] container mx-auto px-4 py-8 pt-24 sm:pt-36 md:pt-24 lg:pt-8">
-       <Link href="/" className="inline-block bg-white text-orange px-4 py-2 rounded hover:bg-orange-600">
-                &lt;&nbsp;Back
+    return (
+      <div className="max-w-[1170px] container mx-auto px-4 py-8 pt-24 sm:pt-36 md:pt-24 lg:pt-8">
+        <Link href="/" className="inline-block bg-white text-orange px-4 py-2 rounded hover:bg-orange-600">
+          &lt;&nbsp;Back
         </Link>
-      {/* Page Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-dark mb-2">Products</h1>
-        <p className="text-dark-4">
-          Showing {products.length} products
-        </p>
-      </div>
+        {/* Page Header */}
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-dark mb-2">Products</h1>
+          <p className="text-dark-4">
+            Showing {products.length} of {pagination.total} products
+          </p>
+        </div>
 
-      {/* Products Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6 gap-2">
-        {products.length > 0 ? (
-          products.map((product) => (
-            <ProductItem key={product.id} item={product} />
-          ))
-        ) : (
-          <div className="col-span-full text-center py-12">
-            <p className="text-gray-500 text-lg">No products found.</p>
-          </div>
-        )}
+        {/* Products Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6 gap-2">
+          {products.length > 0 ? (
+            products.map((product) => (
+              <ProductItem key={product.id} item={product} />
+            ))
+          ) : (
+            <div className="col-span-full text-center py-12">
+              <p className="text-gray-500 text-lg">No products found.</p>
+            </div>
+          )}
+        </div>
       </div>
-    </div>
-  );
+    );
 }

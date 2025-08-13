@@ -126,7 +126,7 @@ const ProductSingleItem = ({ item }: ProductSingleItemProps) => {
             onClick={handleAddToCart}
             className="flex-1 bg-orange text-white py-2 px-4 rounded hover:bg-blue-dark transition-colors"
           >
-            Add to Cart
+            Buy
           </button>
           <button
             onClick={handleAddToWishlist}

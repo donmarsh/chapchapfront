@@ -97,7 +97,7 @@ const ProductItem = ({ item }: { item: Product }) => {
             onClick={() => handleAddToCart()}
             className="inline-flex font-medium text-custom-sm py-[7px] px-5 rounded-[5px] bg-orange text-white ease-out duration-200 hover:bg-orange-dark"
           >
-            Add to cart
+            Buy
           </button>
 
           <button

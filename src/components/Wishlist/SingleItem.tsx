@@ -102,7 +102,7 @@ const SingleItem = ({ item }: SingleItemProps) => {
             onClick={handleAddToCart}
             className="bg-orange hover:bg-orange-700 text-white px-4 py-1 rounded mt-2"
           >
-            Add to Cart
+            Buy
           </button>
         </div>
       </div>
