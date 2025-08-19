@@ -21,7 +21,9 @@ async function getProduct(id: string): Promise<Product> {
 async function getSimilarProducts(sub_category_id: number, exclude_id: number): Promise<Product[]> {
   const res = await fetch(`${PROXY_API_URL}/api/products?sub_category_id=${sub_category_id}`);
   if (!res.ok) return [];
-  const all = await res.json();
+  const response = await res.json();
+  const all = response.data || [];
+  
   // Exclude the current product
   return Array.isArray(all) ? all.filter((p) => p.id !== exclude_id) : [];
 }
