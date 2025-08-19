@@ -28,6 +28,9 @@ const fetcher = (url: string) =>
     });
 
 const VehiclesPage = () => {
+  // Spare parts pagination state
+  const [sparePartOffset, setSparePartOffset] = useState(0);
+  const [sparePartLimit, setSparePartLimit] = useState(20);
   const router = useRouter();
   const [tab, setTab] = useState<"vehicles" | "spareparts">(() => {
     if (typeof window !== "undefined") {
@@ -68,14 +71,26 @@ const VehiclesPage = () => {
       tab === "spareparts"
           ? `/api/products?category=spare%20parts${
               sparePartQuery ? `&query=${encodeURIComponent(sparePartQuery)}` : ""
-          }`
+            }&offset=${sparePartOffset}&limit=${sparePartLimit}`
           : null;
 
   const {
-    data: spareParts = [],
+    data: sparePartsResponse,
     error: sparePartsError,
     isLoading: sparePartsLoading,
-  } = useSWR<Product[]>(sparePartURL, fetcher);
+  } = useSWR(sparePartURL, fetcher);
+
+  const spareParts = sparePartsResponse?.data || [];
+  const sparePartsPagination = sparePartsResponse?.pagination || { total: 0, limit: sparePartLimit, offset: sparePartOffset, hasMore: false };
+  const sparePartsTotal = sparePartsPagination.total;
+  const hasPrevSpare = sparePartsPagination.offset > 0;
+  const hasNextSpare = sparePartsPagination.hasMore;
+  const handlePrevSpare = () => {
+    if (hasPrevSpare) setSparePartOffset(Math.max(0, sparePartsPagination.offset - sparePartsPagination.limit));
+  };
+  const handleNextSpare = () => {
+    if (hasNextSpare) setSparePartOffset(sparePartsPagination.offset + sparePartsPagination.limit);
+  };
 
   useEffect(() => {
     // Update URL when tab changes
@@ -328,6 +343,29 @@ const VehiclesPage = () => {
                       <p className="text-gray-500 text-lg">No Spare Parts found.</p>
                     </div>
                 )}
+              </div>
+
+              {/* Pagination Controls for Spare Parts */}
+              <div className="mt-6 flex flex-col items-center gap-2">
+                <div className="text-gray-500 text-sm text-center">
+                  Showing {sparePartsPagination.offset + 1} - {Math.min(sparePartsPagination.offset + spareParts.length, sparePartsTotal)} of {sparePartsTotal} spare parts
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    onClick={handlePrevSpare}
+                    disabled={!hasPrevSpare}
+                    className="px-4 py-2 rounded bg-gray-200 text-gray-700 disabled:opacity-50"
+                  >
+                    Previous
+                  </button>
+                  <button
+                    onClick={handleNextSpare}
+                    disabled={!hasNextSpare}
+                    className="px-4 py-2 rounded bg-gray-200 text-gray-700 disabled:opacity-50"
+                  >
+                    Next
+                  </button>
+                </div>
               </div>
 
               {/* No Results */}

@@ -36,6 +36,22 @@ export default async function ProductsPage({ searchParams }: PageProps) {
     const products = productsResponse.data || [];
     const pagination = productsResponse.pagination || { total: 0, limit: 0, offset: 0, hasMore: false };
 
+    // Pagination logic
+    const currentOffset = Number(params.offset) || 0;
+    const currentLimit = Number(params.limit) || pagination.limit || 20;
+    const prevOffset = Math.max(0, currentOffset - currentLimit);
+    const nextOffset = currentOffset + currentLimit;
+    const hasPrev = currentOffset > 0;
+    const hasNext = nextOffset < pagination.total;
+
+    // Preserve other query params
+    const getPageLink = (offset: number) => {
+      const newParams = new URLSearchParams(params as any);
+      newParams.set('offset', String(offset));
+      newParams.set('limit', String(currentLimit));
+      return `/products?${newParams.toString()}`;
+    };
+
     return (
       <div className="max-w-[1170px] container mx-auto px-4 py-8 pt-24 sm:pt-36 md:pt-24 lg:pt-8">
         <Link href="/" className="inline-block bg-white text-orange px-4 py-2 rounded hover:bg-orange-600">
@@ -61,6 +77,31 @@ export default async function ProductsPage({ searchParams }: PageProps) {
             </div>
           )}
         </div>
+
+        {/* Pagination Controls */}
+        {pagination.total > currentLimit && (
+          <div className="mt-6 flex flex-col items-center gap-2">
+            <div className="text-gray-500 text-sm text-center">
+              Showing {currentOffset + 1} - {Math.min(currentOffset + products.length, pagination.total)} of {pagination.total} products
+            </div>
+            <div className="flex gap-2">
+              <Link
+                href={getPageLink(prevOffset)}
+                className={`px-4 py-2 rounded bg-gray-200 text-gray-700 ${!hasPrev ? 'opacity-50 pointer-events-none' : ''}`}
+                aria-disabled={!hasPrev}
+              >
+                Previous
+              </Link>
+              <Link
+                href={getPageLink(nextOffset)}
+                className={`px-4 py-2 rounded bg-gray-200 text-gray-700 ${!hasNext ? 'opacity-50 pointer-events-none' : ''}`}
+                aria-disabled={!hasNext}
+              >
+                Next
+              </Link>
+            </div>
+          </div>
+        )}
       </div>
     );
 }
