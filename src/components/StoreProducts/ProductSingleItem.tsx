@@ -124,7 +124,7 @@ const ProductSingleItem = ({ item }: ProductSingleItemProps) => {
         <div className="flex items-center gap-2">
           <button
             onClick={handleAddToCart}
-            className="flex-1 bg-orange text-white py-2 px-4 rounded hover:bg-blue-dark transition-colors"
+            className="flex-1 bg-orange text-white py-2 px-4 rounded hover:bg-orange-dark transition-colors"
           >
             Buy
           </button>
