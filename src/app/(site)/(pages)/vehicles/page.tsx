@@ -56,16 +56,69 @@ const VehiclesPage = () => {
   if (vehicleYear) vehicleParams.set("year", vehicleYear);
   if (vehicleCondition) vehicleParams.set("vehicle_condition", vehicleCondition);
 
+  // Vehicles pagination state (init from URL if present)
+  const [vehicleOffset, setVehicleOffset] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const p = new URLSearchParams(window.location.search);
+      const v = parseInt(p.get('offset') || '0', 10);
+      return Number.isNaN(v) ? 0 : v;
+    }
+    return 0;
+  });
+  const [vehicleLimit, setVehicleLimit] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const p = new URLSearchParams(window.location.search);
+      const v = parseInt(p.get('limit') || '20', 10);
+      return Number.isNaN(v) ? 20 : v;
+    }
+    return 20;
+  });
+  vehicleParams.set("offset", String(vehicleOffset));
+  vehicleParams.set("limit", String(vehicleLimit));
+
   const vehicleURL =
-      tab === "vehicles" && initialized
-          ? `/api/vehicles${vehicleParams.toString() ? `?${vehicleParams}` : ""}`
-          : null;
+    tab === "vehicles" && initialized
+      ? `/api/vehicles${vehicleParams.toString() ? `?${vehicleParams}` : ""}`
+      : null;
 
   const {
-    data: vehicles = [],
+    data: vehiclesResponse,
     error: vehicleError,
     isLoading: vehicleLoading,
-  } = useSWR<Vehicle[]>(vehicleURL, fetcher);
+  } = useSWR(vehicleURL, fetcher);
+
+  // Ensure vehicles has the correct typed shape from the API response
+  const vehicles = (vehiclesResponse?.data || []) as Vehicle[];
+  const vehiclesPagination = vehiclesResponse?.pagination || { total: 0, limit: vehicleLimit, offset: vehicleOffset, hasMore: false };
+  const vehiclesTotal = vehiclesPagination.total;
+  const hasPrevVehicles = vehiclesPagination.offset > 0;
+  const hasNextVehicles = vehiclesPagination.hasMore;
+  const handlePrevVehicles = () => {
+    if (!hasPrevVehicles) return;
+    const newOffset = Math.max(0, vehiclesPagination.offset - vehiclesPagination.limit);
+    setVehicleOffset(newOffset);
+    // update URL
+    const params = new URLSearchParams(window.location.search);
+    if (vehicleQuery) params.set('query', vehicleQuery);
+    if (vehicleYear) params.set('year', vehicleYear);
+    if (vehicleCondition) params.set('vehicle_condition', vehicleCondition);
+    params.set('offset', String(newOffset));
+    params.set('limit', String(vehiclesPagination.limit));
+    router.replace(`?${params.toString()}`);
+  };
+  const handleNextVehicles = () => {
+    if (!hasNextVehicles) return;
+    const newOffset = vehiclesPagination.offset + vehiclesPagination.limit;
+    setVehicleOffset(newOffset);
+    // update URL
+    const params = new URLSearchParams(window.location.search);
+    if (vehicleQuery) params.set('query', vehicleQuery);
+    if (vehicleYear) params.set('year', vehicleYear);
+    if (vehicleCondition) params.set('vehicle_condition', vehicleCondition);
+    params.set('offset', String(newOffset));
+    params.set('limit', String(vehiclesPagination.limit));
+    router.replace(`?${params.toString()}`);
+  };
 
   const sparePartURL =
       tab === "spareparts"
@@ -142,7 +195,8 @@ const VehiclesPage = () => {
   const loading = tab === "vehicles" ? vehicleLoading : sparePartsLoading;
   const error = tab === "vehicles" ? vehicleError?.message : sparePartsError?.message;
 
-  const allYears = Array.from(new Set(vehicles.map((v) => v.registration_year))).sort((a, b) => b - a);
+  const allYears = Array.from(new Set(vehicles.map((v) => Number(v.registration_year)).filter((n) => !Number.isNaN(n))))
+    .sort((a, b) => b - a);
 
   if (loading) {
     return (
@@ -223,7 +277,7 @@ const VehiclesPage = () => {
                     >
                       <option value="">All Years</option>
                       {allYears.map((year) => (
-                          <option key={year} value={year}>
+                          <option key={String(year)} value={String(year)}>
                             {year}
                           </option>
                       ))}
@@ -251,7 +305,7 @@ const VehiclesPage = () => {
               {/* Results Count */}
               <div className="mb-6">
                 <p className="text-gray-600">
-                  Found {vehicles.length} vehicle{vehicles.length !== 1 ? "s" : ""}
+                  Showing {vehiclesPagination.offset + 1} - {Math.min(vehiclesPagination.offset + vehicles.length, vehiclesTotal)} of {vehiclesTotal} vehicles
                 </p>
               </div>
 
@@ -292,6 +346,31 @@ const VehiclesPage = () => {
                     </Link>
                 ))}
               </div>
+
+              {/* Pagination Controls for Vehicles */}
+              {vehiclesTotal > vehiclesPagination.limit && (
+                <div className="mt-6 flex flex-col items-center gap-2">
+                  <div className="text-gray-500 text-sm text-center">
+                    Showing {vehiclesPagination.offset + 1} - {Math.min(vehiclesPagination.offset + vehicles.length, vehiclesTotal)} of {vehiclesTotal} vehicles
+                  </div>
+                  <div className="flex gap-2">
+                    <button
+                      onClick={handlePrevVehicles}
+                      disabled={!hasPrevVehicles}
+                      className="px-4 py-2 rounded bg-gray-200 text-gray-700 disabled:opacity-50"
+                    >
+                      Previous
+                    </button>
+                    <button
+                      onClick={handleNextVehicles}
+                      disabled={!hasNextVehicles}
+                      className="px-4 py-2 rounded bg-gray-200 text-gray-700 disabled:opacity-50"
+                    >
+                      Next
+                    </button>
+                  </div>
+                </div>
+              )}
 
               {/* No Results */}
               {vehicles.length === 0 && (
