@@ -16,6 +16,7 @@ export async function GET(request: NextRequest) {
       'max_price',
       'page',
       'limit',
+      'offset',
       'county_id',
       'property_type', // Updated to match the new property type field
       'store_id'

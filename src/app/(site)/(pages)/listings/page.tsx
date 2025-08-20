@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect, useMemo } from "react";
-import useSWR from "swr";
+import useSWR, { mutate as globalMutate } from "swr";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -24,6 +24,18 @@ const ListingsPage = () => {
   const [counties, setCounties] = useState<{ id: number; countyName: string }[]>([]);
   const searchParams = useSearchParams();
   const router = useRouter();
+  
+  // Pagination state (sync with URL if present)
+  const [offset, setOffset] = useState(() => {
+    const o = searchParams?.get("offset");
+    const n = o ? parseInt(o, 10) : 0;
+    return Number.isNaN(n) ? 0 : n;
+  });
+  const [limit, setLimit] = useState(() => {
+    const l = searchParams?.get("limit");
+    const n = l ? parseInt(l, 10) : 20;
+    return Number.isNaN(n) ? 20 : n;
+  });
 
   // Build query string for SWR
   const queryString = useMemo(() => {
@@ -33,8 +45,13 @@ const ListingsPage = () => {
     if (propertyType !== "all") params.append("property_type", propertyType);
     if (maxPrice) params.append("max_price", maxPrice);
     if (searchQuery) params.append("query", searchQuery);
+    // pagination
+  // normalize offset so it's always a multiple of limit
+  const normalizedOffset = Math.max(0, Math.floor(offset / limit) * limit);
+  params.append("offset", String(normalizedOffset));
+    params.append("limit", String(limit));
     return params.toString();
-  }, [listingType, county, propertyType, maxPrice, searchQuery]);
+  }, [listingType, county, propertyType, maxPrice, searchQuery, offset, limit]);
 
 
   const { data, error, isLoading, mutate } = useSWR(
@@ -42,12 +59,16 @@ const ListingsPage = () => {
       fetcher
   );
 
-  const listings: Listing[] = (data as { data: Listing[] })?.data ?? [];
+  const listingsResponse = data as { data?: Listing[]; pagination?: any } | undefined;
+  const listings: Listing[] = listingsResponse?.data ?? [];
+  const pagination = listingsResponse?.pagination ?? { total: 0, limit, offset, hasMore: false };
   useEffect(() => {
     const query = searchParams.get("query");
     const type = searchParams.get("type");
     const countyParam = searchParams.get("county_id");
     const propertyTypeParam = searchParams.get("property_type");
+  const offsetParam = searchParams.get("offset");
+  const limitParam = searchParams.get("limit");
     if (query) {
       setSearchQuery(query);
       setPendingSearchQuery(query);
@@ -64,7 +85,35 @@ const ListingsPage = () => {
       setPropertyType(propertyTypeParam);
       setPendingPropertyType(propertyTypeParam);
     }
-  }, [searchParams]);
+    // sync pagination params from the URL so clicking Links updates component state
+    if (offsetParam) {
+      const n = parseInt(offsetParam, 10);
+      setOffset(Number.isNaN(n) ? 0 : n);
+    }
+    if (limitParam) {
+      const n = parseInt(limitParam, 10);
+      setLimit(Number.isNaN(n) ? 20 : n);
+    }
+
+    // Force SWR to revalidate for the new search params (ensures UI updates after Link navigation)
+    try {
+      // use the same query string building logic as the component so keys match
+      const params = new URLSearchParams();
+      if (listingType !== "all") params.append("listing_type", listingType);
+      if (county) params.append("county_id", String(county));
+      if (propertyType !== "all") params.append("property_type", propertyType);
+      if (maxPrice) params.append("max_price", maxPrice);
+      if (searchQuery) params.append("query", searchQuery);
+      const normalizedOffset = Math.max(0, Math.floor(offset / limit) * limit);
+      params.append("offset", String(normalizedOffset));
+      params.append("limit", String(limit));
+      const key = `/api/listings${params.toString() ? `?${params.toString()}` : ''}`;
+      // call global mutate to fetch the exact key
+      globalMutate(key);
+    } catch (e) {
+      // ignore
+    }
+  }, [searchParams, mutate, listingType, county, propertyType, maxPrice, searchQuery, offset, limit]);
 
   useEffect(() => {
     const loadCounties = async () => {
@@ -83,14 +132,19 @@ const ListingsPage = () => {
     setCounty(pendingCounty);
     setPropertyType(pendingPropertyType);
     setMaxPrice(pendingMaxPrice);
-    const url = new URL(window.location.href);
-    url.searchParams.set("query", pendingSearchQuery);
-    url.searchParams.set("type", pendingListingType);
-    pendingCounty ? url.searchParams.set("county_id", String(pendingCounty)) : url.searchParams.delete("county_id");
-    pendingPropertyType ? url.searchParams.set("property_type", pendingPropertyType) : url.searchParams.delete("property_type");
-    pendingMaxPrice ? url.searchParams.set("max_price", pendingMaxPrice) : url.searchParams.delete("max_price");
-    window.history.pushState({}, "", url);
-    mutate(); // revalidate SWR manually
+  // Reset offset to 0 when applying new filters
+  setOffset(0);
+  const url = new URL(window.location.href);
+  url.searchParams.set("query", pendingSearchQuery);
+  url.searchParams.set("type", pendingListingType);
+  pendingCounty ? url.searchParams.set("county_id", String(pendingCounty)) : url.searchParams.delete("county_id");
+  pendingPropertyType ? url.searchParams.set("property_type", pendingPropertyType) : url.searchParams.delete("property_type");
+  pendingMaxPrice ? url.searchParams.set("max_price", pendingMaxPrice) : url.searchParams.delete("max_price");
+  // ensure offset/limit are present and aligned
+  url.searchParams.set('offset', '0');
+  url.searchParams.set('limit', String(limit));
+  window.history.pushState({}, "", url);
+  mutate(); // revalidate SWR manually
   };
 
   if (isLoading) {
@@ -110,14 +164,7 @@ const ListingsPage = () => {
     );
   }
 
-  const filteredListings = listings.filter((listing) => {
-    const q = searchQuery.toLowerCase();
-    return (
-        listing.heading.toLowerCase().includes(q) ||
-        (listing.properties?.address?.toLowerCase().includes(q)) ||
-        (listing.description?.toLowerCase().includes(q))
-    );
-  });
+  // Server does filtering; use listings directly
 
   return (
       <div className="container mx-auto px-4 py-8 pt-24 sm:pt-36 md:pt-24 lg:pt-8">
@@ -144,11 +191,11 @@ const ListingsPage = () => {
         />
 
         <p className="text-gray-600 mb-6">
-          Found {filteredListings.length} listing{filteredListings.length !== 1 ? "s" : ""}
+          Showing {pagination.offset + 1} - {Math.min(pagination.offset + listings.length, pagination.total)} of {pagination.total} listings
         </p>
 
         <div className="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2">
-          {filteredListings.map((listing) => (
+          {listings.map((listing) => (
               <Link href={`/listings/${listing.id}`} key={listing.id} className="group">
                 <div className="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-300 group-hover:shadow-lg group-hover:-translate-y-1">
                   <div className="relative h-48">
@@ -201,11 +248,62 @@ const ListingsPage = () => {
           ))}
         </div>
 
-        {filteredListings.length === 0 && (
+        {listings.length === 0 && (
             <div className="text-center py-12">
               <h3 className="text-xl font-semibold text-gray-800 mb-2">No property listings found</h3>
               <p className="text-gray-600">Try adjusting your search criteria or check back later</p>
             </div>
+        )}
+
+        {/* Pagination controls (Link-based like products page) */}
+        {pagination.total > pagination.limit && (
+          <div className="mt-6 flex flex-col items-center gap-2">
+            <div className="text-gray-500 text-sm text-center">
+              Showing {pagination.offset + 1} - {Math.min(pagination.offset + listings.length, pagination.total)} of {pagination.total} listings
+            </div>
+            <div className="flex gap-2">
+              {(() => {
+                const currentOffset = Number(searchParams.get('offset')) || offset || 0;
+                const currentLimit = Number(searchParams.get('limit')) || pagination.limit || limit;
+                const prevOffset = Math.max(0, currentOffset - currentLimit);
+                const nextOffset = currentOffset + currentLimit;
+                const hasPrev = currentOffset > 0;
+                const hasNext = nextOffset < pagination.total;
+
+                const getPageLink = (newOffset: number) => {
+                  const newParams = new URLSearchParams(searchParams.toString());
+                  if (searchQuery) newParams.set('query', searchQuery);
+                  // use the URL param 'type' so it matches the rest of the page
+                  if (listingType !== 'all') newParams.set('type', listingType);
+                  if (county) newParams.set('county_id', String(county));
+                  if (propertyType !== 'all') newParams.set('property_type', propertyType);
+                  if (maxPrice) newParams.set('max_price', String(maxPrice));
+                  newParams.set('offset', String(newOffset));
+                  newParams.set('limit', String(currentLimit));
+                  return `/listings?${newParams.toString()}`;
+                };
+
+                return (
+                  <>
+                    <Link
+                      href={getPageLink(prevOffset)}
+                      className={`px-4 py-2 rounded bg-gray-200 text-gray-700 ${!hasPrev ? 'opacity-50 pointer-events-none' : ''}`}
+                      aria-disabled={!hasPrev}
+                    >
+                      Previous
+                    </Link>
+                    <Link
+                      href={getPageLink(nextOffset)}
+                      className={`px-4 py-2 rounded bg-gray-200 text-gray-700 ${!hasNext ? 'opacity-50 pointer-events-none' : ''}`}
+                      aria-disabled={!hasNext}
+                    >
+                      Next
+                    </Link>
+                  </>
+                );
+              })()}
+            </div>
+          </div>
         )}
       </div>
   );
