@@ -1,25 +1,59 @@
-'use client';
+"use client";
 import React, { useState } from "react";
 import useSWR from "swr";
 import { fetcher } from "@/utils/fetcher";
 import Image from "next/image";
 import { Store } from "@/types/store";
-import {useRouter} from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import Link from 'next/link';
 
 const ServicesPage = () => {
   const [search, setSearch] = useState("");
-  const [query, setQuery] = useState("");
   const router = useRouter();
+  const searchParams = useSearchParams();
 
-  const baseUrl = "/api/services";
-  const url = query ? `${baseUrl}?query=${encodeURIComponent(query)}` : baseUrl;
+  // initialize input from URL param
+  React.useEffect(() => {
+    const q = searchParams.get('query') || '';
+    setSearch(q);
+  }, [searchParams]);
 
-  const { data: stores, error, isLoading } = useSWR<Store[]>(url, fetcher);
+  const buildApiKey = React.useMemo(() => {
+    const params = new URLSearchParams();
+    searchParams.forEach((value, key) => params.append(key, value));
+    return `/api/services${params.toString() ? `?${params.toString()}` : ''}`;
+  }, [searchParams]);
 
-  const filteredStores = stores ?? [];
+  const { data: response, error, isLoading } = useSWR<{ data?: Store[]; pagination?: any }>(buildApiKey, fetcher);
+  const stores = response?.data ?? [];
+  const pagination = response?.pagination ?? { total: 0, limit: 20, offset: 0, hasMore: false };
+
+  const currentOffset = Number(searchParams.get('offset')) || pagination.offset || 0;
+  const currentLimit = Number(searchParams.get('limit')) || pagination.limit || 20;
 
   const handleSearch = () => {
-    setQuery(search);
+    const newParams = new URLSearchParams();
+    // preserve other params
+    searchParams.forEach((value, key) => newParams.append(key, value));
+    if (search) newParams.set('query', search);
+    else newParams.delete('query');
+    newParams.set('offset', '0');
+    newParams.set('limit', String(currentLimit));
+    router.replace(`/services?${newParams.toString()}`);
+  };
+
+  const prevOffset = Math.max(0, currentOffset - currentLimit);
+  const nextOffset = currentOffset + currentLimit;
+  const hasPrev = currentOffset > 0;
+  const hasNext = nextOffset < pagination.total;
+
+  const getPageLink = (offset: number) => {
+    const newParams = new URLSearchParams();
+    searchParams.forEach((value, key) => newParams.append(key, value));
+    if (search) newParams.set('query', search);
+    newParams.set('offset', String(offset));
+    newParams.set('limit', String(currentLimit));
+    return `/services?${newParams.toString()}`;
   };
 
   return (
@@ -54,12 +88,13 @@ const ServicesPage = () => {
             <div>Loading...</div>
         ) : error ? (
             <div>Failed to load services.</div>
-        ) : filteredStores.length === 0 ? (
+        ) : stores.length === 0 ? (
             <div>No Services found.</div>
         ) : (
+            <>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
-              {filteredStores.map((store) => (
-                  <a
+              {stores.map((store) => (
+                  <Link
                       key={store.id}
                       href={`/services/${store.id}`}
                       className="block p-4 border rounded shadow hover:border-orange hover:shadow-lg transition cursor-pointer"
@@ -86,7 +121,7 @@ const ServicesPage = () => {
                     </h2>
                     <div className="text-sm text-gray-600 mb-2">{store.description}</div>
                     <div className="text-xs text-gray-500 mb-1">County: {store.county?.countyName || "-"}</div>
-                    <div className="text-xs text-gray-500 mb-1">Sub County: {store.sub_county.subCounty}</div>
+                    <div className="text-xs text-gray-500 mb-1">Sub County: {store.sub_county?.subCounty || '-'}</div>
                     <div className="text-xs text-gray-500 mb-1">Services Offered:</div>
                     {store.store_services?.length > 0 && (
                         <div className="flex flex-wrap gap-1 mt-2">
@@ -97,9 +132,34 @@ const ServicesPage = () => {
                           ))}
                         </div>
                     )}
-                  </a>
+                  </Link>
               ))}
             </div>
+
+            {pagination.total > currentLimit && (
+              <div className="mt-6 flex flex-col items-center gap-2">
+                <div className="text-gray-500 text-sm text-center">
+                  Showing {currentOffset + 1} - {Math.min(currentOffset + stores.length, pagination.total)} of {pagination.total} providers
+                </div>
+                <div className="flex gap-2">
+                  <Link
+                    href={getPageLink(prevOffset)}
+                    className={`px-4 py-2 rounded bg-gray-200 text-gray-700 ${!hasPrev ? 'opacity-50 pointer-events-none' : ''}`}
+                    aria-disabled={!hasPrev}
+                  >
+                    Previous
+                  </Link>
+                  <Link
+                    href={getPageLink(nextOffset)}
+                    className={`px-4 py-2 rounded bg-gray-200 text-gray-700 ${!hasNext ? 'opacity-50 pointer-events-none' : ''}`}
+                    aria-disabled={!hasNext}
+                  >
+                    Next
+                  </Link>
+                </div>
+              </div>
+            )}
+            </>
         )}
       </div>
   );

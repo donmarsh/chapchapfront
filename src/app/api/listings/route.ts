@@ -41,8 +41,7 @@ export async function GET(request: NextRequest) {
     // Fetch data from API
     const response = await fetch(apiUrl, {
       method: 'GET',
-      headers,
-      cache: 'no-store'
+      headers
     });
 
     // Parse the response data
