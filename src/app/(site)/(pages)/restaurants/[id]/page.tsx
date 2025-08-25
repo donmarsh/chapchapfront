@@ -1,8 +1,4 @@
 import React from "react";
-import VehicleProduct from "@/components/VehicleProduct";
-import ListingProduct from "@/components/ListingProduct";
-import StoreProducts from "@/components/StoreProducts";
-import { Store } from "@/types/store";
 import FoodProduct from "@/components/FoodProduct";
 
 async function getRestaurantData(id: string) {
