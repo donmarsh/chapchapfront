@@ -414,7 +414,7 @@ const VehiclesPage = () => {
               </div>
 
               {/* Products Grid */}
-              <div className="grid grid-cols-6 sm:grid-cols-3 lg:grid-cols-6 xl:grid-cols-6 gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6 gap-4">
                 {spareParts.length > 0 ? (
                     spareParts.map((product) => <ProductView key={product.id} item={product} />)
                 ) : (

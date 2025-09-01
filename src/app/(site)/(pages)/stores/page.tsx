@@ -88,7 +88,7 @@ const StoresPage = () => {
 
   const stores = (storesResponse as { data: Store[]; pagination?: any })?.data || [];
   const pagination = (storesResponse as { data: Store[]; pagination?: any })?.pagination;
-
+  console.log(stores);
   const handleQueryChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchInput(e.target.value);
   };
@@ -176,11 +176,11 @@ const StoresPage = () => {
       <h1 className="text-3xl font-bold mb-6">Stores</h1>
 
       <div className="grid grid-cols-2 md:grid-cols-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-2">
-        {stores && stores.length > 0 ? (
+        {stores && stores.length > 0 && !isLoading ? (
           stores.map((store) => <StoreItem key={store.id} store={store} />)
         ) : (
           <div className="col-span-full text-center text-gray-500 py-12 text-lg">
-            No stores found matching your criteria.
+            {isLoading ? 'Loading stores...' : 'No stores found matching your criteria.'}
           </div>
         )}
       </div>

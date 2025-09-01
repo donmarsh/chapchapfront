@@ -21,8 +21,8 @@ const StoreItem = ({ store }: { store: Store }) => {
       <h3 className="font-medium text-dark ease-out duration-200 hover:text-blue mb-1.5">{store.name}</h3>
       <p className="text-custom-sm text-gray-600 mb-1">{store.address}</p>
       <p className="text-custom-sm text-gray-600 mb-1">{store.telephone}</p>
-      <p className="text-custom-sm text-gray-600 mb-1">{store.county.countyName}</p>
-      <p className="text-custom-sm text-gray-600 mb-1">{store.sub_county.subCounty}</p>
+      <p className="text-custom-sm text-gray-600 mb-1">{store.county?.countyName || 'N/A'}</p>
+      <p className="text-custom-sm text-gray-600 mb-1">{store.sub_county?.subCounty || 'N/A'}</p>
 
 
       <Link href={`/stores/${store.id}`}>
