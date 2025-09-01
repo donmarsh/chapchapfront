@@ -3,12 +3,35 @@ import React from "react";
 import { Store } from "@/types/store";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from 'next/navigation'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
 
 const StoreItem = ({ store }: { store: Store }) => {
+  const router = useRouter()
+
+  const handleCardClick = (e: React.MouseEvent) => {
+    // if click originated from a link (the button), don't handle here
+    const target = e.target as HTMLElement
+    if (target.closest('a')) return
+    router.push(`/stores/${store.id}`)
+  }
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      router.push(`/stores/${store.id}`)
+    }
+  }
+
   return (
-    <div className="group bg-gray-100 rounded-lg shadow-md p-1 m-1">
+    <div
+      className="group bg-gray-100 rounded-lg shadow-md p-1 m-1 cursor-pointer"
+      role="link"
+      tabIndex={0}
+      onClick={handleCardClick}
+      onKeyDown={handleKeyDown}
+    >
       <div className="relative overflow-hidden flex items-center justify-center rounded-lg bg-white shadow-1 min-h-[180px] mb-2">
         {store.is_verified && (
           <span className="absolute top-2 right-2 z-10 bg-orange text-white text-xs font-semibold px-3 py-1 rounded-full shadow-lg">
@@ -33,7 +56,7 @@ const StoreItem = ({ store }: { store: Store }) => {
         </button>
       </Link>
     </div>
-  );
-};
+  )
+}
 
 export default StoreItem;

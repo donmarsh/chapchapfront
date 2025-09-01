@@ -9,12 +9,14 @@ import StoreTypes from "./StoreTypes";
 import ClickBanners from "./ClickBanners";
 import Sidebar from "./Sidebar";
 import SideBanners from "./SideBanners";
+import FeaturedStores from "./FeaturedStores";
 
 interface HomeProps {
   serviceCategories: any[];
   productCategories: any[];
   brands: any[];
   featuredProducts: any[];
+  featuredStores: any[];
   banners: any[];
   categories: any[];
   clickBanners: any[];
@@ -27,6 +29,7 @@ const Home = ({
   productCategories,
   brands,
   featuredProducts,
+  featuredStores,
   banners,
   categories,
   clickBanners,
@@ -35,7 +38,7 @@ const Home = ({
 }: HomeProps) => {
   const [isLoading, setIsLoading] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
-
+  console.log("Featured Stores:", featuredStores);
   useEffect(() => {
     setIsLoading(false);
   }, []);
@@ -70,7 +73,8 @@ const Home = ({
       <Hero banners={banners} />
       <ClickBanners banners={clickBanners} />
       <StoreTypes />
-       <Categories categories={categories} />
+      <FeaturedStores featuredStores={featuredStores} />
+      <Categories categories={categories} />
       <FeaturedProducts products={featuredProducts} />
       <Brands brands={brands} />
     </div>

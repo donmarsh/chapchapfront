@@ -6,10 +6,15 @@ class Logger {
   private errorFile: string;
 
   constructor() {
-    // Create logs directory if it doesn't exist
+    // Use standard `logs` directory inside project root. Ensure it's created.
     const logsDir = path.join(process.cwd(), 'logs');
-    if (!fs.existsSync(logsDir)) {
-      fs.mkdirSync(logsDir);
+    try {
+      if (!fs.existsSync(logsDir)) {
+        fs.mkdirSync(logsDir, { recursive: true });
+      }
+    } catch (err) {
+      // fallback to process cwd if creation fails
+      console.error('Logger: failed to create logs directory', err);
     }
 
     this.logFile = path.join(logsDir, 'app.log');
