@@ -254,7 +254,7 @@ export default function FeaturedStoreItem({ item }: { item: FeaturedStore }) {
 												key={i}
 												onClick={() => goToPage(i)}
 												aria-label={`Go to page ${i + 1}`}
-												className={`w-3 h-3 rounded-full transition-colors duration-200 focus:outline-none ${
+												className={`w-3 h-3 rounded-full transition-colors duration-100 focus:outline-none ${
 													i === activePage ? 'bg-orange' : 'bg-gray'
 												}`}
 											/>
