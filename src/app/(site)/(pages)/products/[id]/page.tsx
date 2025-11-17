@@ -26,20 +26,21 @@ async function getSimilarProducts(sub_category_id: number, exclude_id: number): 
   return Array.isArray(all) ? all.filter((p) => p.id !== exclude_id) : [];
 }
 
-// ✅ Pre-generate static params
-export async function generateStaticParams() {
-  const res = await fetch(`${PROXY_API_URL}/api/products`, {
-    next: { revalidate: 300 } // refresh product list every 5 min
-  });
-  const data = await res.json();
+// // ✅ Pre-generate static params
+// export async function generateStaticParams() {
+//   const res = await fetch(`${PROXY_API_URL}/api/products`, {
+//     next: { revalidate: 300 } // refresh product list every 5 min
+//   });
+//   const data = await res.json();
 
-  return (data?.data || []).map((p: Product) => ({
-    id: p.id.toString(),
-  }));
-}
+//   return (data?.data || []).map((p: Product) => ({
+//     id: p.id.toString(),
+//   }));
+// }
 
-export default async function ProductPage({ params }: { params: { id: string } }) {
-  const product = await getProduct(params.id);
+export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const product = await getProduct(id);
   const similarProducts = await getSimilarProducts(product.sub_category_id, product.id);
 
   return (
