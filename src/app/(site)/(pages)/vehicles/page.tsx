@@ -310,7 +310,7 @@ const VehiclesPage = () => {
               </div>
 
               {/* Vehicles Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-2">
                 {vehicles.map((vehicle) => (
                     <Link href={`/vehicles/${vehicle.id}`} key={vehicle.id} className="group">
                       <div className="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-300 group-hover:shadow-lg group-hover:-translate-y-1">
@@ -414,7 +414,7 @@ const VehiclesPage = () => {
               </div>
 
               {/* Products Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6 gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4 gap-4">
                 {spareParts.length > 0 ? (
                     spareParts.map((product) => <ProductView key={product.id} item={product} />)
                 ) : (
