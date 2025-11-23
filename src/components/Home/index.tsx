@@ -10,11 +10,13 @@ import ClickBanners from "./ClickBanners";
 import Sidebar from "./Sidebar";
 import SideBanners from "./SideBanners";
 import FeaturedStores from "./FeaturedStores";
+import LatestProducts from "./LatestProducts";
 
 interface HomeProps {
   serviceCategories: any[];
   productCategories: any[];
   brands: any[];
+  latestProducts: any[];
   featuredProducts: any[];
   featuredStores: any[];
   banners: any[];
@@ -28,6 +30,7 @@ const Home = ({
   serviceCategories,
   productCategories,
   brands,
+  latestProducts,
   featuredProducts,
   featuredStores,
   banners,
@@ -73,6 +76,7 @@ const Home = ({
       <Hero banners={banners} />
       <ClickBanners banners={clickBanners} />
       <StoreTypes />
+      <LatestProducts products={latestProducts} />
       <FeaturedStores featuredStores={featuredStores} />
       <Categories categories={categories} />
       <FeaturedProducts products={featuredProducts} />
