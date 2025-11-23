@@ -30,7 +30,7 @@ async function getHomeData() {
     }
 
     // Ensure all required arrays exist
-    const { serviceCategories, productCategories, brands, featuredProducts, featuredStores, topBanners, clickBanners, bottomBanners, categories, sideBanners} = data;
+    const { serviceCategories, productCategories, brands, latestProducts, featuredProducts, featuredStores, topBanners, clickBanners, bottomBanners, categories, sideBanners} = data;
     if (!Array.isArray(brands) || !Array.isArray(featuredProducts) || 
         !Array.isArray(topBanners) || !Array.isArray(categories)) {
     
@@ -45,7 +45,7 @@ async function getHomeData() {
 export default async function HomePage() {
   try {
     
-    const { serviceCategories, productCategories,  brands, featuredProducts, featuredStores, topBanners, clickBanners, bottomBanners, categories, sideBanners } = await getHomeData();
+    const { serviceCategories, productCategories,  brands, latestProducts, featuredProducts, featuredStores, topBanners, clickBanners, bottomBanners, categories, sideBanners } = await getHomeData();
     // Server-side logging with data validation
   console.log('HomePage rendered with featuredStores:', featuredStores);
     return (
@@ -54,6 +54,7 @@ export default async function HomePage() {
           serviceCategories={serviceCategories}
           productCategories={productCategories}
           brands={brands}
+          latestProducts={latestProducts}
           featuredProducts={featuredProducts}
           featuredStores={featuredStores}
           banners={topBanners}

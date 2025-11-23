@@ -6,10 +6,11 @@ export async function GET() {
   try {
     
     // Fetch all data in parallel
-    const [servicesCategoriesResponse, productCategoriesResponse, brandsResponse, featuredProductsResponse, featuredStoresResponse, topBannersResponse, clickBannersResponse,bottomBannersResponse, categoriesResponse, sideBannersResponse] = await Promise.all([
+    const [servicesCategoriesResponse, productCategoriesResponse, brandsResponse, latestProductsResponse, featuredProductsResponse, featuredStoresResponse, topBannersResponse, clickBannersResponse,bottomBannersResponse, categoriesResponse, sideBannersResponse] = await Promise.all([
       fetch(`${API_URL}/services`),
       fetch(`${API_URL}/product-categories`),
       fetch(`${API_URL}/brands?featured=true`),
+      fetch(`${API_URL}/products?latest=true&limit=10`),
       fetch(`${API_URL}/products/featured`),
       fetch(`${API_URL}/featured-stores?include_stores=true`),
       fetch(`${API_URL}/banners?banner_type=1`),
@@ -22,10 +23,11 @@ export async function GET() {
     
 
     // Parse responses
-    const [serviceCategories, productCategories, brands, featuredProducts, featuredStores, topBanners, clickBanners, bottomBanners, categories, sideBanners] = await Promise.all([
+    const [serviceCategories, productCategories, brands, latestProducts, featuredProducts, featuredStores, topBanners, clickBanners, bottomBanners, categories, sideBanners] = await Promise.all([
       servicesCategoriesResponse.json(),
       productCategoriesResponse.json(),
       brandsResponse.json(),
+      latestProductsResponse.json(),
       featuredProductsResponse.json(),
       featuredStoresResponse.json(),
       topBannersResponse.json(),
@@ -39,6 +41,7 @@ export async function GET() {
       serviceCategories,
       productCategories,
       brands,
+      latestProducts: latestProducts.data,
       featuredProducts,
       featuredStores: featuredStores.data,
       topBanners,
