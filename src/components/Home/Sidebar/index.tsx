@@ -237,18 +237,18 @@ const Sidebar: React.FC<SidebarProps> = ({ productCategories, services, mobileOp
         onMouseLeave={scheduleCloseMegaMenu}
       >
         <button
-          className="flex items-center justify-between w-[260px] h-[56px] rounded-2xl bg-[#f7fafd] border shadow-md px-4 text-sm font-semibold text-gray-800 hover:border-[#e67817] hover:text-[#e67817] transition-colors"
+          className="inline-flex items-center gap-2 w-auto h-[44px] rounded-2xl bg-[#f7fafd] border shadow-md px-3 py-1 text-sm font-semibold text-gray-800 hover:border-[#e67817] hover:text-[#e67817] transition-colors"
           aria-expanded={desktopMegaOpen}
           onClick={toggleMegaMenu}
         >
-          <span className="text-left">Categories</span>
+          <span>Categories</span>
           <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
           </svg>
         </button>
 
         {desktopMegaOpen && (
-          <div className="absolute left-0 top-full mt-3 w-[1100px] max-w-[calc(100vw-32px)] max-h-[640px] rounded-2xl border bg-white shadow-2xl overflow-y-auto scrollbar-hide z-[9999]">
+          <div className="absolute left-0 top-full mt-3 w-[900px] max-w-[90vw] max-h-[640px] rounded-2xl border bg-white shadow-2xl overflow-y-auto scrollbar-hide z-[9999]">
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-6">
               {visibleCategories.map((cat) => (
                 <div key={cat.id} className="flex flex-col gap-2">
