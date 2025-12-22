@@ -43,7 +43,6 @@ export default async function HomePage() {
     
     const { serviceCategories, productCategories,  brands, latestProducts, featuredProducts, featuredStores, topBanners, clickBanners, bottomBanners, categories, sideBanners } = await getHomeData();
     // Server-side logging with data validation
-  console.log('HomePage rendered with featuredStores:', featuredStores);
     return (
       <main>
         <Home 

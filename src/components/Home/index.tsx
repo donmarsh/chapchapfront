@@ -41,7 +41,6 @@ const Home = ({
 }: HomeProps) => {
   const [isLoading, setIsLoading] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
-  console.log("Featured Stores:", featuredStores);
   useEffect(() => {
     setIsLoading(false);
   }, []);
@@ -51,40 +50,39 @@ const Home = ({
   }
 
   return (
- <main className="pt-20 md:pt-22 lg:pt-12">
-  <div className="grid grid-cols-1 md:grid-cols-[250px_minmax(0,1fr)] gap-0 relative">
-    <button
-      aria-label="Open menu"
-      className="md:hidden p-2 w-10 mb-1 h-10 rounded-lg bg-white border shadow text-gray-700 mr-1"
-      onClick={() => setMobileOpen(true)}
-    >
-        <HiMenu className="w-5 h-5" />
-    </button>
-    
-    <div className="pl-1 flex flex-col gap-4">
-      <Sidebar
-        services={serviceCategories}
-        productCategories={productCategories}
-        mobileOpen={mobileOpen}
-        setMobileOpen={setMobileOpen}
-      />
-      <div className="hidden md:block">
-        <SideBanners banners={sideBanners} />
-      </div>
-    </div>
-    <div className="px-4 md:px-6">
-      <Hero banners={banners} />
-      <ClickBanners banners={clickBanners} />
-      <StoreTypes />
-      <LatestProducts products={latestProducts} />
-      <FeaturedStores featuredStores={featuredStores} />
-      <Categories categories={categories} />
-      <FeaturedProducts products={featuredProducts} />
-      <Brands brands={brands} />
-    </div>
-  </div>
-</main>
+    <main className="pt-20 md:pt-22 lg:pt-12">
+      <div className="px-2 md:px-6 flex flex-col gap-6 max-w-[1170px] mx-auto">
+        <div className="flex items-start gap-6 px-4 sm:px-4 lg:px-6">
+          <button
+            aria-label="Open menu"
+            className="md:hidden p-2 w-10 h-10 rounded-lg bg-white border shadow text-gray-700"
+            onClick={() => setMobileOpen(true)}
+          >
+            <HiMenu className="w-5 h-5" />
+          </button>
+          <Sidebar
+            services={serviceCategories}
+            productCategories={productCategories}
+            mobileOpen={mobileOpen}
+            setMobileOpen={setMobileOpen}
+          />
+          {/* <div className="hidden md:block">
+            <SideBanners banners={sideBanners} />
+          </div> */}
+        </div>
 
+        <div className="flex flex-col gap-6">
+          <Hero banners={banners} />
+          <ClickBanners banners={clickBanners} />
+          <StoreTypes />
+          <LatestProducts products={latestProducts} />
+          <FeaturedStores featuredStores={featuredStores} />
+          <Categories categories={categories} />
+          <FeaturedProducts products={featuredProducts} />
+          <Brands brands={brands} />
+        </div>
+      </div>
+    </main>
   );
 };
 
