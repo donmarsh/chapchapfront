@@ -10,7 +10,7 @@ interface FeaturedProductsProps {
 const FeaturedProducts = ({ products = [] }: FeaturedProductsProps) => {
   if (!products || products.length === 0) {
     return (
-      <section className="overflow-hidden pt-15">
+      <section className="overflow-hidden pt-4">
         <div className="w-full mx-auto px-2 sm:px-2 xl:px-0">
           <div className="flex flex-wrap -mx-4">
             <div className="w-full px-4">
@@ -28,8 +28,8 @@ const FeaturedProducts = ({ products = [] }: FeaturedProductsProps) => {
   }
 
   return (
-    <section className="overflow-hidden pt-4">
-      <div className="max-w-[1170px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="overflow-hidden pt-2">
+      <div className="max-w-[1170px] mx-auto px-4 sm:px-6 lg:px-0">
       <div className="mb-7 flex items-center justify-between">
           <div>
             <span className="flex items-center gap-2.5 font-medium text-dark mb-1.5">
