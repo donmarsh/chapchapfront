@@ -232,7 +232,7 @@ const Sidebar: React.FC<SidebarProps> = ({ productCategories, services, mobileOp
       {/* Desktop mega menu */}
       <div
         ref={megaMenuRef}
-        className="relative hidden w-full md:block"
+        className="relative hidden w-fit md:block"
         onMouseEnter={openMegaMenu}
         onMouseLeave={scheduleCloseMegaMenu}
       >
