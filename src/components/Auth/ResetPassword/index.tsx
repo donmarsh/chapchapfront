@@ -6,10 +6,7 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import Link from "next/link";
 
-interface FormData {
-  password: string;
-  confirmPassword: string;
-}
+
 
 const schema = yup.object().shape({
   password: yup
@@ -30,15 +27,11 @@ const ResetPassword = () => {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<FormData>({
-    resolver: yupResolver(schema),
-  });
+  const { register, handleSubmit, formState: { errors } } = useForm({
+        resolver: yupResolver(schema),
+      });
 
-  const onSubmit = async (data: FormData) => {
+  const onSubmit = async (formData) => {
     if (!token) {
       setError("Invalid reset token");
       return;
@@ -53,7 +46,7 @@ const ResetPassword = () => {
       const response = await fetch(`${baseUrl}/users/reset-password`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token, newPassword: data.password }),
+        body: JSON.stringify({ token, newPassword: formData.password }),
       });
 
       const responseData = await response.json();

@@ -5,31 +5,22 @@ import * as yup from "yup";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 
-interface FormData {
-  email: string;
-}
 
 const schema = yup.object().shape({
-  email: yup
-    .string()
-    .email("Please enter a valid email address")
-    .required("Email is required"),
+  email: yup.string().email("Invalid email format").required("Email is required"),
 });
+
 
 const ForgotPassword = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<FormData>({
-    resolver: yupResolver(schema),
-  });
+  const { register, handleSubmit, formState: { errors } } = useForm({
+      resolver: yupResolver(schema),
+    });
 
-  const onSubmit = async (data: FormData) => {
+  const onSubmit = async (formData) => {
     setIsLoading(true);
     setError(null);
     setSuccess(null);
@@ -39,7 +30,7 @@ const ForgotPassword = () => {
       const response = await fetch(`${baseUrl}/users/reset-password-request`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: data.email }),
+        body: JSON.stringify({ email: formData.email }),
       });
 
       const responseData = await response.json();
