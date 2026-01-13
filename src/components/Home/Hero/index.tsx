@@ -15,7 +15,7 @@ interface HeroProps {
 
 const Hero = ({ banners }: HeroProps) => {
   return (
-    <section className="overflow-hidden pb-8 sm:pb-12 lg:pb-0 xl:pb-0 bg-white">
+    <section className="overflow-hidden pb-4 sm:pb-2 lg:pb-0 xl:pb-0 bg-white">
       <div className="max-w-[1170px] w-full mx-auto sm:px-4 xl:px-0 pt-0 pb-2">
         <div className="flex flex-wrap gap-5">
           <div className="xl:max-w-[1170px] w-full">

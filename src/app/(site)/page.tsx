@@ -1,7 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
 import Home from "@/components/Home";
-import logger from "@/utils/logger";
 
 export const metadata: Metadata = {
   title: "Home | ChapChap Mall",
@@ -13,7 +12,6 @@ async function getHomeData() {
     // Use absolute URL for server-side fetch
     const host = process.env.NEXT_PUBLIC_HOST_URL;
     const apiUrl = `${host}/api/home`;
-    logger.info("api url", apiUrl);
     const res = await fetch(apiUrl, { 
     });
     
@@ -21,9 +19,7 @@ async function getHomeData() {
       throw new Error(`Failed to fetch home data ${res.statusText}`);
     }
     const data = await res.json();
-    console.log(data);
-    logger.info('Fetched home data:', data);
-    logger.error('Fetched home data:', data);
+    
     // Validate data structure
     if (!data || typeof data !== 'object') {  
       throw new Error('Invalid data structure received from API');
@@ -31,7 +27,7 @@ async function getHomeData() {
 
     // Ensure all required arrays exist
     const { serviceCategories, productCategories, brands, latestProducts, featuredProducts, featuredStores, topBanners, clickBanners, bottomBanners, categories, sideBanners} = data;
-    if (!Array.isArray(brands) || !Array.isArray(featuredProducts) || 
+    if (!Array.isArray(brands) || !Array.isArray(latestProducts) || !Array.isArray(featuredProducts) || 
         !Array.isArray(topBanners) || !Array.isArray(categories)) {
     
       throw new Error('Missing required data arrays');
@@ -47,7 +43,6 @@ export default async function HomePage() {
     
     const { serviceCategories, productCategories,  brands, latestProducts, featuredProducts, featuredStores, topBanners, clickBanners, bottomBanners, categories, sideBanners } = await getHomeData();
     // Server-side logging with data validation
-  console.log('HomePage rendered with featuredStores:', featuredStores);
     return (
       <main>
         <Home 

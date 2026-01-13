@@ -25,7 +25,6 @@ const RestaurantsPage = () => {
   const { data: response, error, isLoading } = useSWR<{ data?: Store[]; pagination?: any }>(queryString, fetcher);
 
   const stores = response?.data ?? [];
-  console.log(stores);
   const pagination = response?.pagination ?? { total: 0, limit: 20, offset: 0, hasMore: false };
 
   // Pagination calculation

@@ -24,7 +24,6 @@ const Signup = () => {
   const router = useRouter();
 
   const handleSignUp = async (formData) => {
-    console.log(formData);
     try {
       // Make API call to register the user
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/users/signup`, {
@@ -42,11 +41,9 @@ const Signup = () => {
       });
 
       const data = await response.json();
-      console.log(data);
       if (!response.ok) {
         throw new Error(data.message || 'Failed to create account');
       }
-      console.log("Redirecting to signin page");
       // Redirect to signin page after successful signup
       router.push('/signin');
     } catch (error) {

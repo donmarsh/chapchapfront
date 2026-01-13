@@ -19,9 +19,7 @@ interface VehicleSingleItemProps {
 }
 
 const VehicleSingleItem: React.FC<VehicleSingleItemProps> = ({ item }) => {
-    console.log(JSON.stringify(item));
     const imageUrl = item.image_urls[0];
-    console.log(imageUrl);
 
     return (
         <Link

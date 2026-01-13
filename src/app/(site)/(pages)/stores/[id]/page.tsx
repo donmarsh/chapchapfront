@@ -1,4 +1,5 @@
 import React from "react";
+
 import VehicleProduct from "@/components/VehicleProduct";
 import ListingProduct from "@/components/ListingProduct";
 import StoreProducts from "@/components/StoreProducts";
@@ -55,10 +56,11 @@ export default async function StorePage({ params, searchParams }: { params: Prom
     const { id } = await params;
     const searchObj = searchParams ? await searchParams : {};
     const search = searchObj.search || "";
-    const { store, products, productType } = await getStoreData(id, search);
+    const { store, products, productType } = await getStoreData(id, search);    
 
     return (
       <main className="container mx-auto px-4 py-8 pt-28 md:pt-22 lg:pt-10">
+        
         <form className="flex items-center gap-2 mb-6 px-4" method="GET">
           <input
             type="text"

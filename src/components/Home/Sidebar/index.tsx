@@ -94,7 +94,7 @@ const Sidebar: React.FC<SidebarProps> = ({ productCategories, services, mobileOp
           `}
           style={{ transform: sidebarAnimatingIn ? 'translateX(0)' : 'translateX(-100%)' }}
         >
-          <div className="flex items-center px-4 py-3 border-b bg-white sticky top-0 z-10">
+          <div className="flex items-center px-2 py-3 border-b bg-white sticky top-0 z-10">
             {activeCategory ? (
               <button
                 aria-label="Back"

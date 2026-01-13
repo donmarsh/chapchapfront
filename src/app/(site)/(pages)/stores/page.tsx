@@ -88,7 +88,6 @@ const StoresPage = () => {
 
   const stores = (storesResponse as { data: Store[]; pagination?: any })?.data || [];
   const pagination = (storesResponse as { data: Store[]; pagination?: any })?.pagination;
-  console.log(stores);
   const handleQueryChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchInput(e.target.value);
   };

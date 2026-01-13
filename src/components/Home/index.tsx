@@ -51,8 +51,8 @@ const Home = ({
 
   return (
     <main className="pt-20 md:pt-22 lg:pt-12">
-      <div className="px-2 md:px-6 flex flex-col gap-6 max-w-[1170px] mx-auto">
-        <div className="flex items-start gap-6 px-4 sm:px-4 lg:px-6">
+      <div className="px-2 md:px-6 flex flex-col gap-2 max-w-[1170px] mx-auto">
+        <div className="flex items-start gap-2 px-4 sm:px-4 lg:px-6">
           <button
             aria-label="Open menu"
             className="md:hidden p-2 w-10 h-10 rounded-lg bg-white border shadow text-gray-700"
@@ -71,7 +71,7 @@ const Home = ({
           </div> */}
         </div>
 
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-2">
           <Hero banners={banners} />
           <ClickBanners banners={clickBanners} />
           <StoreTypes />

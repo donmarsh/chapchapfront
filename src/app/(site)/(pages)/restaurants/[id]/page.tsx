@@ -15,12 +15,10 @@ async function getRestaurantData(id: string) {
     }
 
     const store = await storeResponse.json();
-    console.log(store.product_categories.name);
     // Determine the correct API endpoint based on store's product category
     const productCategory = store.product_categories.name.toLowerCase();
     let apiUrl;
     apiUrl = `${process.env.NEXT_PUBLIC_API_URL}/food-items?store_id=${id}`;
-    console.log(apiUrl);
     const productsResponse = await fetch(apiUrl, {
       cache: 'no-store'
     });
@@ -31,7 +29,6 @@ async function getRestaurantData(id: string) {
 
     var data = await productsResponse.json();
     
-    console.log(data);
     return { 
       store, 
       products: data    };

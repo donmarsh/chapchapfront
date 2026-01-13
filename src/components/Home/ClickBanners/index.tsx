@@ -67,7 +67,7 @@ const ClickBanners: React.FC<ClickBannersProps> = ({ banners }) => {
       {/* Scrollable Banners */}
       <div
         ref={scrollRef}
-        className="flex overflow-x-auto no-scrollbar scroll-smooth gap-3 px-0 sm:px-4"
+        className="flex overflow-x-auto no-scrollbar scroll-smooth gap-2 px-0 sm:px-4"
         style={{ scrollBehavior: "smooth" }}
       >
         {banners.map((banner, idx) => (

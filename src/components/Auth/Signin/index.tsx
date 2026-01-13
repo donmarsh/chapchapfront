@@ -18,9 +18,7 @@ const Signin = () => {
   const router = useRouter();
 
   const handleLogin = async (formData) => {
-    console.log("handling login");
     const baseUrl = process.env.NEXT_PUBLIC_API_URL; 
-    console.log(baseUrl);
     
     try {
       const response = await fetch(`${baseUrl}/customer/login`, {

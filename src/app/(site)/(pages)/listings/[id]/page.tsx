@@ -45,7 +45,6 @@ const ListingDetailsPage = () => {
         }
         
         const data = await response.json();
-        console.log("Listing details fetched:", data);
         setListing(data);
       } catch (error) {
         console.error("Error fetching listing details:", error);

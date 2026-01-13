@@ -300,6 +300,15 @@ const Header = () => {
                         <div className="px-4 py-2 text-sm text-gray-700 border-b">{user.email || user.username}</div>
                         <button
                           onClick={() => {
+                           
+                            router.push('/orders');
+                          }}
+                          className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-red hover:text-white"
+                        >
+                          Orders
+                        </button>
+                        <button
+                          onClick={() => {
                             localStorage.removeItem('token');
                             setUser(null);
                             setShowDropdown(false);

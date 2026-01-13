@@ -32,7 +32,6 @@ export async function GET(request: NextRequest) {
     
     // Build the API URL with query parameters
     const apiUrl = `${process.env.NEXT_PUBLIC_API_URL}/listings?${params.toString()}`;
-    console.log("Fetching listings from:", apiUrl);
     // Set up headers with no auth
     const headers: HeadersInit = {
       'Content-Type': 'application/json',

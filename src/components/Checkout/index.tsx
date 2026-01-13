@@ -22,7 +22,6 @@ const Checkout = () => {
     if (!cartItems.length) return;
     // Group items by store_id (assuming all items are from one store for now)
     const store_id = cartItems[0]?.store_id;
-    console.log(JSON.stringify(cartItems));
     const order_items = cartItems.map((item) => ({
       product_id: item.id,
       quantity: item.quantity,
@@ -35,7 +34,6 @@ const Checkout = () => {
       type: 'section_id' in item ? 'food_item' : 'product',
     }));
     const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
-    console.log(token);
     const res = await fetch("/api/orders", {
       method: "POST",
       headers: {

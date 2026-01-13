@@ -11,7 +11,7 @@ const FeaturedProducts = ({ products = [] }: FeaturedProductsProps) => {
   if (!products || products.length === 0) {
     return (
       <section className="overflow-hidden pt-15">
-        <div className="max-w-[1170px] w-full mx-auto px-2 sm:px-2 xl:px-0">
+        <div className="w-full mx-auto px-2 sm:px-2 xl:px-0">
           <div className="flex flex-wrap -mx-4">
             <div className="w-full px-4">
               <div className="text-center">
@@ -28,7 +28,7 @@ const FeaturedProducts = ({ products = [] }: FeaturedProductsProps) => {
   }
 
   return (
-    <section className="overflow-hidden pt-15">
+    <section className="overflow-hidden pt-4">
       <div className="max-w-[1170px] mx-auto px-4 sm:px-6 lg:px-8">
       <div className="mb-7 flex items-center justify-between">
           <div>
