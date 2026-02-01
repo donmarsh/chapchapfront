@@ -37,7 +37,7 @@ const Categories = ({ categories = [] }: CategoriesProps) => {
   if (!categories || categories.length === 0) {
     return (
       <section className="overflow-hidden pt-15">
-        <div className="max-w-[1170px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap -mx-4">
             <div className="w-full px-4">
               <div className="text-center">
@@ -55,7 +55,7 @@ const Categories = ({ categories = [] }: CategoriesProps) => {
 
   return (
     <section className="overflow-hidden pt-2">
-      <div className="max-w-[1170px] w-full mx-auto px-2 sm:px-2 xl:px-0 pb-4 border-b border-gray-3">
+      <div className="max-w-[1440px] w-full mx-auto px-2 sm:px-2 xl:px-0 pb-4 border-b border-gray-3">
         <div className="swiper categories-carousel common-carousel">
           {/* <!-- section title --> */}
           <div className="mb-4 flex items-center justify-between">

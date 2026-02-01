@@ -51,7 +51,7 @@ const Home = ({
 
   return (
     <main className="pt-20 md:pt-22 lg:pt-12">
-      <div className="px-2 md:px-6 flex flex-col gap-2 max-w-[1170px] mx-auto">
+      <div className="px-2 md:px-6 flex flex-col gap-2 max-w-[1440px] mx-auto">
         <div className="flex items-start gap-2 px-0 lg:px-0 sm:px-4">
           <button
             aria-label="Open menu"

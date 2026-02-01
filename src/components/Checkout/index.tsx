@@ -54,7 +54,7 @@ const Checkout = () => {
   return (
     <>
       <section className="overflow-hidden py-20 bg-gray-2">
-        <div className="max-w-[1170px] w-full mx-auto px-4 sm:px-8 xl:px-0">
+        <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-8 xl:px-0">
           <form onSubmit={handlePlaceOrder}>
             <div className="flex flex-col lg:flex-row gap-7.5 xl:gap-11">
               {/* <!-- checkout left --> */}

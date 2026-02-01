@@ -195,17 +195,17 @@ export default function FeaturedStoreItem({ item }: { item: FeaturedStore }) {
 				</div>
 
 				{/* Right: horizontal list of stores */}
-				<div className="flex-1 min-w-0">
+				<div className="flex-1 min-w-0 w-full">
 
 					<div className="relative">
 						<div
 							ref={containerRef}
-							className="flex gap-3 overflow-x-auto pb-3 scrollbar-hide scroll-snap-x max-w-full"
-							style={{ WebkitOverflowScrolling: 'touch', scrollSnapType: 'x mandatory' }}
+							className="flex gap-3 overflow-x-auto pb-3 scrollbar-hide w-full"
+							style={{ WebkitOverflowScrolling: 'touch' }}
 						>
 							{item.stores && item.stores.length > 0 ? (
 								item.stores.map((s) => (
-									<div key={s.id} style={{ scrollSnapAlign: 'start' }} className="min-w-[50%] sm:min-w-[16rem]">
+									<div key={s.id} className="min-w-[calc(50%-0.375rem)] sm:min-w-[16rem]">
 										<StoreItem  store={s} />
 									</div>
 								))

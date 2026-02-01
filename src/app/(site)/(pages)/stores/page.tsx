@@ -131,7 +131,7 @@ const StoresPage = () => {
   if (storeError) return <div>Error: {storeError.message}</div>;
 
   return (
-    <div className="max-w-[1170px] container mx-auto px-4 py-8 pt-24 sm:pt-36 md:pt-24 lg:pt-8">
+    <div className="max-w-[1440px] container mx-auto px-4 py-8 pt-24 sm:pt-36 md:pt-24 lg:pt-8">
       <button
         onClick={() => router.push("/")}
         className="mb-4 text-orange hover:text-orange-dark font-medium flex items-center"

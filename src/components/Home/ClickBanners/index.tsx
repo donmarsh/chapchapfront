@@ -63,7 +63,7 @@ const ClickBanners: React.FC<ClickBannersProps> = ({ banners }) => {
   };
 
   return (
-    <div className="relative w-full max-w-[1170px] mx-auto">
+    <div className="relative w-full max-w-[1440px] mx-auto">
       {/* Scrollable Banners */}
       <div
         ref={scrollRef}
