@@ -72,12 +72,12 @@ const Home = ({
         </div>
 
         <div className="flex flex-col gap-2">
+          <Categories categories={categories} />
           <Hero banners={banners} />
           <ClickBanners banners={clickBanners} />
           <StoreTypes />
           <LatestProducts products={latestProducts} />
           <FeaturedStores featuredStores={featuredStores} />
-          <Categories categories={categories} />
           <FeaturedProducts products={featuredProducts} />
           <Brands brands={brands} />
         </div>

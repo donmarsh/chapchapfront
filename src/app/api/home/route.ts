@@ -16,7 +16,7 @@ export async function GET() {
       fetch(`${API_URL}/banners?banner_type=1`),
       fetch(`${API_URL}/banners?banner_type=2`),
       fetch(`${API_URL}/banners?banner_type=3`),
-      fetch(`${API_URL}/product-categories?featured=true`),
+      fetch(`${API_URL}/product-categories`),
       fetch(`${API_URL}/banners?banner_type=4`), 
     ]);
 
