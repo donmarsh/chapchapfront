@@ -38,7 +38,7 @@ const ProductsMegaMenu: React.FC<ProductsMegaMenuProps> = ({ closeMenu, categori
                             </div>
                             <h3 className="font-bold text-dark text-[17px] group-hover:text-red transition-colors whitespace-nowrap">
                                 <Link
-                                    href={`/products?category=${category.id}`}
+                                    href={`/products?category=${category.name}`}
                                     onClick={closeMenu}
                                     className="text-gray-500 hover:text-red transition-all duration-200 text-[14px] inline-block hover:translate-x-1"
                                 >
@@ -50,7 +50,7 @@ const ProductsMegaMenu: React.FC<ProductsMegaMenuProps> = ({ closeMenu, categori
                             {category.product_sub_categories?.map((sub, subIndex) => (
                                 <li key={subIndex}>
                                     <Link
-                                        href={`/products?category=${category.id}&subcategory=${sub.id}`}
+                                        href={`/products?category=${category.id}&subcategory=${sub.name}`}
                                         onClick={closeMenu}
                                         className="text-gray-500 hover:text-red transition-all duration-200 text-[14px] inline-block hover:translate-x-1"
                                     >
