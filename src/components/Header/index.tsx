@@ -1,4 +1,5 @@
 "use client";
+import Dropdown from "./Dropdown";
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -9,17 +10,30 @@ import { useCartModalContext } from "@/app/context/CartSidebarModalContext";
 import Image from "next/image";
 import { jwtDecode } from "jwt-decode";
 import CountyDropdown from "@/components/CountyDropdown";
+import ProductsMegaMenu from "./ProductsMegaMenu";
+import ServicesMegaMenu from "./ServicesMegaMenu";
 
+interface HeaderProps {
+  productCategories: any[];
+  serviceCategories: any[];
+}
 
-const Header = () => {
+const Header = ({ productCategories, serviceCategories }: HeaderProps) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [stickyMenu, setStickyMenu] = useState(false);
+  const [navigationOpen, setNavigationOpen] = useState(false);
+
   const [user, setUser] = useState(null);
   const { openCartModal } = useCartModalContext();
   const router = useRouter();
   const [showDropdown, setShowDropdown] = useState(false);
+  const [showProductsMenu, setShowProductsMenu] = useState(false);
+  const [showServicesMenu, setShowServicesMenu] = useState(false);
   const [selectedCounty, setSelectedCounty] = useState<number | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const productsMenuRef = useRef<HTMLLIElement>(null);
+  const servicesMenuRef = useRef<HTMLLIElement>(null);
+  const megaMenuContainerRef = useRef<HTMLDivElement>(null);
 
   const product = useAppSelector((state) => state.cartReducer.items);
   const totalPrice = useSelector(selectTotalPrice);
@@ -77,7 +91,7 @@ const Header = () => {
       router.push(`/products?query=${encodeURIComponent(searchQuery.trim())}${countyParam}`);
     }
   };
-  
+
   const handleCountySelect = (countyId: number | null) => {
     setSelectedCounty(countyId);
   };
@@ -94,7 +108,7 @@ const Header = () => {
   useEffect(() => {
     window.addEventListener("scroll", handleStickyMenu);
   });
-  
+
   // The county fetching is now handled by the CountyDropdown component
 
   // Close dropdown when clicking outside
@@ -114,25 +128,46 @@ const Header = () => {
     };
   }, [showDropdown]);
 
+  // Close mega menus when clicking outside
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      const target = event.target as Node;
+      const isClickInsideProductsButton = productsMenuRef.current?.contains(target);
+      const isClickInsideServicesButton = servicesMenuRef.current?.contains(target);
+      const isClickInsideContainer = megaMenuContainerRef.current?.contains(target);
+
+      if (!isClickInsideProductsButton && !isClickInsideServicesButton && !isClickInsideContainer) {
+        setShowProductsMenu(false);
+        setShowServicesMenu(false);
+      }
+    }
+    if (showProductsMenu || showServicesMenu) {
+      document.addEventListener("mousedown", handleClickOutside);
+    } else {
+      document.removeEventListener("mousedown", handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [showProductsMenu, showServicesMenu]);
+
   return (
     <header
-      className={`fixed left-0 top-0 w-full z-9999 bg-white transition-all ease-in-out duration-300 ${
-        stickyMenu && "shadow"
-      }` } style={{ background: '#d2d2da' }}
+      className={`fixed left-0 top-0 w-full z-9999 bg-white transition-all ease-in-out duration-300 ${stickyMenu && "shadow"
+        }`} style={{ background: '#d2d2da' }}
     >
       <div className="max-w-[1440px] mx-auto px-2 sm:px-7.5 xl:px-0">
-        
+
         {/* <!-- header top start --> */}
         <div
-          className={`flex flex-col lg:flex-row gap-5 items-end lg:items-center xl:justify-between ease-out duration-200 ${
-            stickyMenu ? "py-4" : "py-6"
-          }`}
+          className={`flex flex-col lg:flex-row gap-5 items-end lg:items-center xl:justify-between ease-out duration-200 ${stickyMenu ? "py-4" : "py-6"
+            }`}
         >
           {/* <!-- header top left --> */}
           <div className="xl:w-auto w-full flex flex-col md:flex-row md:items-center gap-2 md:gap-5">
             {/* Logo */}
             <div className="flex-shrink-0 flex items-center md:justify-start w-full md:w-auto mb-2 md:mb-0">
-              
+
               <Link className="flex-shrink-0" href="/">
                 <Image
                   src="/images/logo/chapchaplogored.png"
@@ -148,9 +183,9 @@ const Header = () => {
                 <div className="flex flex-row items-stretch w-full gap-2">
                   {/* County Dropdown */}
                   <div className="flex-shrink-0">
-                    <CountyDropdown 
-                      selectedCounty={selectedCounty} 
-                      onSelectCounty={handleCountySelect} 
+                    <CountyDropdown
+                      selectedCounty={selectedCounty}
+                      onSelectCounty={handleCountySelect}
                     />
                   </div>
                   {/* Search Input */}
@@ -172,7 +207,7 @@ const Header = () => {
                       type="submit"
                       id="search-btn"
                       aria-label="Search"
-                      className="flex items-center justify-center absolute right-3 top-1/2 -translate-y-1/2 ease-in duration-200 hover:text-blue"
+                      className="flex items-center justify-center absolute right-3 top-1/2 -translate-y-1/2 ease-in duration-200 hover:text-orange"
                     >
                       <svg
                         className="fill-current"
@@ -200,13 +235,13 @@ const Header = () => {
             <span className="hidden xl:block w-px h-7.5 bg-gray-4"></span>
 
             {/* Merchant Button - Always visible */}
-            <a 
+            <a
               href={`${process.env.NEXT_PUBLIC_MERCHANT_URL}/merchant/auth/signup`}
-              target="_blank" 
-              rel="noopener noreferrer" 
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center gap-2 px-4 py-2 bg-white text-red rounded-full hover:bg-gray-100 transition-all shadow-md hover:shadow-lg"
             >
-                
+
               <div >
                 <p className="font-medium text-custom-sm">
                   Merchants
@@ -282,7 +317,7 @@ const Header = () => {
                     </p>
                   </div>
                 </button>
-                 {/* Replace user/email display with icon and dropdown */}
+                {/* Replace user/email display with icon and dropdown */}
                 {user ? (
                   <div className="relative mr-4" ref={dropdownRef}>
                     <button
@@ -300,7 +335,7 @@ const Header = () => {
                         <div className="px-4 py-2 text-sm text-gray-700 border-b">{user.email || user.username}</div>
                         <button
                           onClick={() => {
-                           
+
                             router.push('/orders');
                           }}
                           className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-red hover:text-white"
@@ -354,6 +389,101 @@ const Header = () => {
         </div>
         {/* <!-- header top end --> */}
       </div>
+      <div className="border-t border-gray-3">
+        <div className="max-w-[1170px] mx-auto px-4 sm:px-7.5 xl:px-0">
+          <div className="flex items-center justify-between">
+            {/* <!--=== Main Nav Start ===--> */}
+            <div
+              className={`w-[288px] absolute right-4 top-full lg:static lg:w-auto h-0 lg:h-auto invisible lg:visible lg:flex items-center justify-between ${navigationOpen &&
+                `!visible bg-white shadow-lg border border-gray-3 !h-auto max-h-[400px] overflow-y-scroll rounded-md p-5`
+                }`}
+            >
+
+
+              {/* <!-- Main Nav Start --> */}
+              <nav>
+                <ul className="flex lg:items-center flex-col lg:flex-row gap-5 lg:gap-6">
+                  <li className="group relative before:w-0 before:h-[3px] before:bg-orange before:absolute before:left-0 before:top-0 before:rounded-b-[3px] before:ease-out before:duration-200 hover:before:w-full ">
+                    <Link
+                      href="/"
+                      className={`hover:text-orange text-custom-sm font-medium text-dark flex ${stickyMenu ? "xl:py-4" : "xl:py-4"
+                        }`}
+                    >
+                      Home
+                    </Link>
+                  </li>
+
+                  <li className="group relative before:w-0 before:h-[3px] before:bg-orange before:absolute before:left-0 before:top-0 before:rounded-b-[3px] before:ease-out before:duration-200 hover:before:w-full " ref={productsMenuRef}>
+                    <button
+                      onClick={() => {
+                        setShowProductsMenu(!showProductsMenu);
+                        setShowServicesMenu(false);
+                      }}
+                      className={`hover:text-orange text-custom-sm font-medium text-dark flex items-center gap-1 ${stickyMenu ? "xl:py-4" : "xl:py-4"
+                        }`}
+                    >
+                      Products
+                      <svg
+                        className={`transition-transform duration-200 ${showProductsMenu ? "rotate-180" : ""}`}
+                        width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </button>
+                    {/* Mega Menu implementation will be outside of this li */}
+                  </li>
+
+                  <li className="group relative before:w-0 before:h-[3px] before:bg-orange before:absolute before:left-0 before:top-0 before:rounded-b-[3px] before:ease-out before:duration-200 hover:before:w-full " ref={servicesMenuRef}>
+                    <button
+                      onClick={() => {
+                        setShowServicesMenu(!showServicesMenu);
+                        setShowProductsMenu(false);
+                      }}
+                      className={`hover:text-orange text-custom-sm font-medium text-dark flex items-center gap-1 ${stickyMenu ? "xl:py-4" : "xl:py-4"
+                        }`}
+                    >
+                      Services
+                      <svg
+                        className={`transition-transform duration-200 ${showServicesMenu ? "rotate-180" : ""}`}
+                        width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </button>
+                    {/* Mega Menu implementation will be outside of this li */}
+                  </li>
+
+
+
+                  <li className="mt-2 lg:mt-0">
+                    <Link
+                      href="#"
+                      className="inline-flex items-center justify-center bg-orange text-white px-5 py-2 rounded-full text-custom-sm font-semibold hover:bg-opacity-90 transition-all duration-300 shadow-md"
+                    >
+                      Offers
+                    </Link>
+                  </li>
+
+
+                </ul>
+              </nav>
+              {/* //   <!-- Main Nav End --> */}
+            </div>
+            {/* // <!--=== Main Nav End ===--> */}
+
+
+          </div>
+        </div>
+      </div>
+      {(showProductsMenu || showServicesMenu) && (
+        <div
+          ref={megaMenuContainerRef}
+          className="absolute top-full left-1/2 -translate-x-1/2 w-full max-w-[1170px] bg-white shadow-2xl z-999 border border-gray-3 rounded-b-xl overflow-hidden animate-fadeIn"
+        >
+          {showProductsMenu && <ProductsMegaMenu closeMenu={() => setShowProductsMenu(false)} categories={productCategories} />}
+          {showServicesMenu && <ServicesMegaMenu closeMenu={() => setShowServicesMenu(false)} categories={serviceCategories} />}
+        </div>
+      )}
     </header>
   );
 };

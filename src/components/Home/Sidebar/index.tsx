@@ -20,13 +20,11 @@ interface Service {
 
 interface SidebarProps {
   productCategories: Category[];
-  services: Service[];
   mobileOpen: boolean;
   setMobileOpen: (open: boolean) => void;
-
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ productCategories, services, mobileOpen, setMobileOpen }) => {
+const Sidebar: React.FC<SidebarProps> = ({ productCategories, mobileOpen, setMobileOpen }) => {
   const [mobileSidebarVisible, setMobileSidebarVisible] = useState(false);
   const [sidebarAnimatingIn, setSidebarAnimatingIn] = useState(false);
   // For Amazon-style mobile navigation
@@ -44,35 +42,8 @@ const Sidebar: React.FC<SidebarProps> = ({ productCategories, services, mobileOp
       return () => clearTimeout(timeout);
     }
   }, [mobileOpen]);
+
   const sidebarRef = useRef<HTMLDivElement | null>(null);
-  const megaMenuRef = useRef<HTMLDivElement | null>(null);
-  const megaMenuTimeout = useRef<NodeJS.Timeout | null>(null);
-  const [desktopMegaOpen, setDesktopMegaOpen] = useState(false);
-
-  useEffect(() => {
-    return () => {
-      if (megaMenuTimeout.current) clearTimeout(megaMenuTimeout.current);
-    };
-  }, []);
-
-  const openMegaMenu = () => {
-    if (megaMenuTimeout.current) clearTimeout(megaMenuTimeout.current);
-    setDesktopMegaOpen(true);
-  };
-
-  const toggleMegaMenu = () => {
-    if (megaMenuTimeout.current) clearTimeout(megaMenuTimeout.current);
-    setDesktopMegaOpen((prev) => !prev);
-  };
-
-  const scheduleCloseMegaMenu = () => {
-    if (megaMenuTimeout.current) clearTimeout(megaMenuTimeout.current);
-    megaMenuTimeout.current = setTimeout(() => setDesktopMegaOpen(false), 160);
-  };
-
-  const visibleCategories = productCategories.filter(
-    (cat) => !["services", "real estate"].includes(cat.name.toLowerCase())
-  );
 
   return (
     <>
@@ -89,7 +60,7 @@ const Sidebar: React.FC<SidebarProps> = ({ productCategories, services, mobileOp
       {mobileSidebarVisible && (
         <aside
           ref={sidebarRef}
-          className={`fixed top-0 left-0 z-[10000] w-[270px] h-full bg-white border-r shadow-lg transition-transform duration-500 md:hidden flex flex-col
+          className={`fixed top-0 left-0 z-[10000] w-[270px] h-full bg-white border-r shadow-lg transition-transform duration-500 lg:hidden flex flex-col
             ${sidebarAnimatingIn ? 'translate-x-0' : '-translate-x-full'}
           `}
           style={{ transform: sidebarAnimatingIn ? 'translateX(0)' : 'translateX(-100%)' }}
@@ -129,9 +100,8 @@ const Sidebar: React.FC<SidebarProps> = ({ productCategories, services, mobileOp
                     >
                       {cat.product_sub_categories && cat.product_sub_categories.length > 0 ? (
                         <button
-                          className={`flex items-center w-full px-4 py-3 text-sm text-left transition-all relative ${
-                            "hover:bg-[#e3eaf5] text-gray-800"
-                          }`}
+                          className={`flex items-center w-full px-4 py-3 text-sm text-left transition-all relative ${"hover:bg-[#e3eaf5] text-gray-800"
+                            }`}
                           style={{ minHeight: 48 }}
                           onClick={() => setActiveCategory(cat)}
                         >
@@ -229,87 +199,6 @@ const Sidebar: React.FC<SidebarProps> = ({ productCategories, services, mobileOp
           </div>
         </aside>
       )}
-      {/* Desktop mega menu */}
-      <div
-        ref={megaMenuRef}
-        className="relative hidden w-fit md:block"
-        onMouseEnter={openMegaMenu}
-        onMouseLeave={scheduleCloseMegaMenu}
-      >
-        <button
-          className="inline-flex items-center gap-2 w-auto h-[44px] rounded-2xl bg-[#f7fafd] border shadow-md px-3 py-1 text-sm font-semibold text-gray-800 hover:border-[#e67817] hover:text-[#e67817] transition-colors"
-          aria-expanded={desktopMegaOpen}
-          onClick={toggleMegaMenu}
-        >
-          <span>Categories</span>
-          <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-          </svg>
-        </button>
-
-        {desktopMegaOpen && (
-          <div className="absolute left-0 top-full mt-3 w-[900px] max-w-[90vw] max-h-[640px] rounded-2xl border bg-white shadow-2xl overflow-y-auto scrollbar-hide z-[9999]">
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-6">
-              {visibleCategories.map((cat) => (
-                <div key={cat.id} className="flex flex-col gap-2">
-                  <Link
-                    href={`/products?category=${encodeURIComponent(cat.name)}`}
-                    className="flex items-center gap-3 text-base font-semibold text-gray-800 hover:text-[#e67817] transition-colors"
-                  >
-                    {cat.image_url ? (
-                      <Image
-                        src={getImageUrl(cat.image_url)}
-                        alt={cat.name}
-                        width={32}
-                        height={32}
-                        className="h-8 w-8 object-contain rounded-lg"
-                      />
-                    ) : (
-                      <span className="h-8 w-8 rounded-lg bg-[#f3f4f6] inline-flex items-center justify-center text-gray-500 text-sm">{cat.name.charAt(0)}</span>
-                    )}
-                    <span className="truncate">{cat.name}</span>
-                  </Link>
-                  {cat.product_sub_categories && cat.product_sub_categories.length > 0 && (
-                    <div className="grid gap-1">
-                      {cat.product_sub_categories
-                        .filter((sub) => sub.name.toLowerCase() !== "services")
-                        .map((sub) => (
-                          <Link
-                            key={sub.id}
-                            href={`/products/?sub_category_id=${sub.id}`}
-                            className="text-sm text-gray-600 hover:text-[#e67817] transition-colors truncate"
-                          >
-                            {sub.name}
-                          </Link>
-                        ))}
-                    </div>
-                  )}
-                </div>
-              ))}
-
-              {services.length > 0 && (
-                <div className="flex flex-col gap-2">
-                  <div className="flex items-center gap-3 text-base font-semibold text-gray-800">
-                    <span className="h-8 w-8 rounded-lg bg-[#e3f2ff] inline-flex items-center justify-center text-[#1d4ed8] text-sm font-bold">S</span>
-                    <span>Services</span>
-                  </div>
-                  <div className="grid gap-1">
-                    {services.map((service) => (
-                      <Link
-                        key={service.id}
-                        href={`/services?query=${service.name}`}
-                        className="text-sm text-gray-600 hover:text-[#e67817] transition-colors truncate"
-                      >
-                        {service.name}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-      </div>
     </>
   );
 };

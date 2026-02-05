@@ -12,24 +12,24 @@ async function getHomeData() {
     // Use absolute URL for server-side fetch
     const host = process.env.NEXT_PUBLIC_HOST_URL;
     const apiUrl = `${host}/api/home`;
-    const res = await fetch(apiUrl, { 
+    const res = await fetch(apiUrl, {
     });
-    
+
     if (!res.ok) {
       throw new Error(`Failed to fetch home data ${res.statusText}`);
     }
     const data = await res.json();
-    
+
     // Validate data structure
-    if (!data || typeof data !== 'object') {  
+    if (!data || typeof data !== 'object') {
       throw new Error('Invalid data structure received from API');
     }
 
     // Ensure all required arrays exist
-    const { serviceCategories, productCategories, brands, latestProducts, featuredProducts, featuredStores, topBanners, clickBanners, bottomBanners, categories, sideBanners} = data;
-    if (!Array.isArray(brands) || !Array.isArray(latestProducts) || !Array.isArray(featuredProducts) || 
-        !Array.isArray(topBanners) || !Array.isArray(categories)) {
-    
+    const { serviceCategories, productCategories, brands, latestProducts, featuredProducts, featuredStores, topBanners, clickBanners, bottomBanners, categories, sideBanners } = data;
+    if (!Array.isArray(brands) || !Array.isArray(latestProducts) || !Array.isArray(featuredProducts) ||
+      !Array.isArray(topBanners) || !Array.isArray(categories)) {
+
       throw new Error('Missing required data arrays');
     }
     return data;
@@ -40,12 +40,12 @@ async function getHomeData() {
 
 export default async function HomePage() {
   try {
-    
-    const { serviceCategories, productCategories,  brands, latestProducts, featuredProducts, featuredStores, topBanners, clickBanners, bottomBanners, categories, sideBanners } = await getHomeData();
+
+    const { serviceCategories, productCategories, brands, latestProducts, featuredProducts, featuredStores, topBanners, clickBanners, bottomBanners, categories, sideBanners } = await getHomeData();
     // Server-side logging with data validation
     return (
       <main>
-        <Home 
+        <Home
           serviceCategories={serviceCategories}
           productCategories={productCategories}
           brands={brands}
@@ -53,7 +53,7 @@ export default async function HomePage() {
           featuredProducts={featuredProducts}
           featuredStores={featuredStores}
           banners={topBanners}
-          categories={categories} 
+          categories={categories}
           clickBanners={clickBanners}
           bottomBanners={bottomBanners}
           sideBanners={sideBanners}
@@ -64,7 +64,7 @@ export default async function HomePage() {
     // Server-side error logging
     return (
       <main>
-        <div className="text-center py-10">
+        <div className="text-center py-10 mt-[100px]">
           <h1 className="text-2xl font-bold text-red-600">Something went wrong</h1>
           <p className="text-gray-600">Please try again later</p>
         </div>
