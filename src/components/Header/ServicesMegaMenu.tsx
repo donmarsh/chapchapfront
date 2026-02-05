@@ -32,14 +32,20 @@ const ServicesMegaMenu: React.FC<ServicesMegaMenuProps> = ({ closeMenu, categori
                                 )}
                             </div>
                             <h3 className="font-bold text-dark text-[16px] group-hover:text-red transition-colors whitespace-nowrap">
-                                {category.name}
+                                <Link
+                                    href={`/services?category=${category.name}`}
+                                    onClick={closeMenu}
+                                    className="text-gray-500 hover:text-red transition-all duration-200 text-[13px] inline-block hover:translate-x-1"
+                                >
+                                    {category.name}
+                                </Link>
                             </h3>
                         </div>
                         <ul className="flex flex-col gap-1.5 pl-[48px]">
                             {category.sub_services?.map((sub, subIndex) => (
                                 <li key={subIndex}>
                                     <Link
-                                        href={`/services?category=${category.id}&subcategory=${sub.name}`}
+                                        href={`/services?category=${category.name}&subcategory=${sub.name}`}
                                         onClick={closeMenu}
                                         className="text-gray-500 hover:text-red transition-all duration-200 text-[13px] inline-block hover:translate-x-1"
                                     >
