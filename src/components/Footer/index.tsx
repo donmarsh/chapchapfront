@@ -90,7 +90,7 @@ const Footer = () => {
             {/* <!-- Social Links start --> */}
             <div className="flex items-center gap-4 mt-7.5">
               <a
-                href="#"
+                href="https://www.facebook.com/chapchapmallAfrica"
                 aria-label="Facebook Social Link"
                 className="flex ease-out duration-200 hover:text-orange"
               >
@@ -115,7 +115,7 @@ const Footer = () => {
               </a>
 
               <a
-                href="#"
+                href="https://x.com/ChapchapMallAfr"
                 aria-label="Twitter Social Link"
                 className="flex ease-out duration-200 hover:text-orange"
               >
@@ -258,14 +258,14 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <a className="ease-out duration-200 hover:text-orange" href="#">
+                <a className="ease-out duration-200 hover:text-orange" href="/contact">
                   Contact
                 </a>
               </li>
             </ul>
           </div>
 
-          
+
         </div>
         {/* <!-- footer menu end --> */}
       </div>
@@ -290,7 +290,7 @@ const Footer = () => {
                     height={22}
                   />
                 </a>
-                
+
                 <a href="#" aria-label="payment system with master card">
                   <Image
                     src="/images/payment/payment-03.svg"
