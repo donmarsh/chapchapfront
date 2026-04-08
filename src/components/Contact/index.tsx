@@ -1,7 +1,10 @@
-import React from "react";
-import Breadcrumb from "../Common/Breadcrumb";
+"use client";
+import React, { useState } from "react";
+import { Turnstile } from '@marsidev/react-turnstile'
 
 const Contact = () => {
+  const [token, setToken] = useState<string | null>(null);
+
   return (
     <>
 
@@ -160,13 +163,21 @@ const Contact = () => {
                     className="rounded-md border border-gray-3 bg-gray-1 placeholder:text-dark-5 w-full p-5 outline-none duration-200 focus:border-transparent focus:shadow-input focus:ring-2 focus:ring-blue/20"
                   ></textarea>
                 </div>
+                <Turnstile
+                  siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
+                  onSuccess={(token) => setToken(token)}
+                  onError={() => setToken(null)}
+                />
 
+                {/* Hidden input or state management */}
+                <input type="hidden" name="cf-turnstile-response" value={token || ''} />
                 <button
                   type="submit"
                   className="inline-flex font-medium text-white bg-orange py-3 px-7 rounded-md ease-out duration-200 hover:bg-orange-dark"
                 >
                   Send Message
                 </button>
+
               </form>
             </div>
           </div>
