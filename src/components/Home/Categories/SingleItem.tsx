@@ -3,9 +3,13 @@ import React from "react";
 import Image from "next/image";
 import { getImageUrl } from "@/utils/bunny-utils";
 
-const SingleItem = ({ item }: { item: Category }) => {
+const SingleItem = ({ item }: { item: Category & { parent_category_name?: string } }) => {
+  const href = item.parent_category_name 
+    ? `/products?category=${encodeURIComponent(item.parent_category_name)}&sub_category=${encodeURIComponent(item.name)}`
+    : `/products?category=${encodeURIComponent(item.name)}`;
+
   return (
-    <a href={`/products?category=${item.name}`} className="group flex flex-col items-center">
+    <a href={href} className="group flex flex-col items-center">
       <div className="relative w-[80px] h-[80px] sm:w-[100px] sm:h-[100px] bg-[#F2F3F8] rounded-full flex items-center justify-center mb-4 overflow-hidden">
         {item.image_url ? (
           <div className="relative w-[60px] h-[60px] sm:w-[70px] sm:h-[70px]">
@@ -18,7 +22,15 @@ const SingleItem = ({ item }: { item: Category }) => {
             />
           </div>
         ) : (
-          <div className="text-gray-400 text-sm">No Image</div>
+          <div className="relative w-[60px] h-[60px] sm:w-[70px] sm:h-[70px]">
+            <Image 
+              src="/images/logo/favicon.png"
+              alt={item.name || "Category"} 
+              fill
+              className="object-contain"
+              sizes="(max-width: 640px) 60px, 70px"
+            />
+          </div>
         )}
       </div>
 
