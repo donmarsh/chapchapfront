@@ -6,7 +6,7 @@ import { Product } from "@/types/product";
 import { useModalContext } from "@/app/context/QuickViewModalContext";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
-import { getImageUrl } from "@/utils/bunny-utils";
+import { getImageUrl } from "@/utils/image-utils";
 import { addItemToCart } from "@/redux/features/cart-slice";
 import { addItemToWishlist } from "@/redux/features/wishlist-slice";
 import { updateQuickView } from "@/redux/features/quickView-slice";

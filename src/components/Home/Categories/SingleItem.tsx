@@ -1,7 +1,7 @@
 import { Category } from "@/types/category";
 import React from "react";
 import Image from "next/image";
-import { getImageUrl } from "@/utils/bunny-utils";
+import { getImageUrl } from "@/utils/image-utils";
 
 const SingleItem = ({ item }: { item: Category & { parent_category_name?: string } }) => {
   const href = item.parent_category_name 

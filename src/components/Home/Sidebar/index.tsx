@@ -2,7 +2,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { getImageUrl } from "@/utils/bunny-utils";
+import { getImageUrl } from "@/utils/image-utils";
 
 interface Category {
   id: number;

@@ -1,7 +1,7 @@
 import { Brand } from "@/types/brand";
 import React from "react";
 import Image from "next/image";
-import { getImageUrl } from "@/utils/bunny-utils";
+import { getImageUrl } from "@/utils/image-utils";
 
 const SingleItem = ({ item }: { item: Brand }) => {
   return (

@@ -10,7 +10,7 @@ import { usePreviewSlider } from "@/app/context/PreviewSliderContext";
 import { updateproductDetails } from "@/redux/features/product-details";
 import { Product } from "@/types/product";
 import { FoodItem } from "@/types/FoodItem";
-import { getImageUrl } from "@/utils/bunny-utils";
+import { getImageUrl } from "@/utils/image-utils";
 
 // Type guard to check if an item is a Product
 const isProduct = (item: Product | FoodItem): item is Product => {
@@ -23,7 +23,7 @@ const isFoodItem = (item: Product | FoodItem): item is FoodItem => {
 };
 
 // Helper function to get images array from either product or food item
-// Uses Bunny CDN utility to process the image URLs
+// Uses the image URL utility to process image URLs
 const getImages = (item: Product | FoodItem): string[] => {
   if (isProduct(item) && item.image_urls && item.image_urls.length > 0) {
     return item.image_urls.map(url => getImageUrl(url));
